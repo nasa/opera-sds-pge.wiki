@@ -52,7 +52,7 @@ We're now ready to execute the DSWx-HLS Interface. Run the following the command
       -i --tty opera/dswx_hls:interface \
       sh -ci "python3 DSWx-HLS-0.1/bin/dswx_hls.py runconfig/runconfig_dswx_hls.yaml --log output_dir/<DATASET>.log"
 
-Where `\<DATASET\>` is one of `l30_greenland` or `s30_louisiana`.
+Where `<DATASET>` is one of `l30_greenland` or `s30_louisiana`.
 
 You should see console output from the executing SAS container. Execution should only take roughly 20 minutes per dataset. Once execution is complete, you should see a `dswx_hls.tif` and `<DATASET>.log` file.
 
