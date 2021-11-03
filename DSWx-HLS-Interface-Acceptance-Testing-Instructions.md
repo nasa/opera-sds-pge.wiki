@@ -12,7 +12,7 @@ Download both images to a location on your local machine. This location will be 
 
 The first step in running the DSWx-HLS image is to load it into Docker via the following command:
 
-    docker load -i <DSWx Dir>/dockerimg_dswx_hls_interface.tar
+    docker load -i <DSWx_DIR>/dockerimg_dswx_hls_interface.tar
 
 This should add the Docker image to your local repository with the name `opera/dswx_hls` and the tag `interface`. 
 
@@ -20,9 +20,9 @@ This should add the Docker image to your local repository with the name `opera/d
 
 Once the `test_datasets.tar.gz` file is downloaded to your local machine, unpack it to `<DSWx_DIR>`:
 
-    tar -xzf test_datasets.tar.gz --directory=<DSWx Dir>
+    tar -xzf test_datasets.tar.gz --directory=<DSWx_DIR>
 
-This will create a `test_datasets` directory within `<DSWx Dir>` containing two test datasets, `l30_greenland` and `s30_louisiana`. Within each dataset are the following files/directories:
+This will create a `test_datasets` directory within `<DSWx_DIR>` containing two test datasets, `l30_greenland` and `s30_louisiana`. Within each dataset are the following files/directories:
 
 * expected_output/
 * input_files_hls_v2.0/
