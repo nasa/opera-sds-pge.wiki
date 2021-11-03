@@ -94,4 +94,4 @@ The QA console output should appear on screen, with statistics calculated for ea
 
 A copy of the output should also be available under `<DSWX_DIR>/test_datasets/<DATASET>/output_dir/qa_check.log`. 
 
-The expected results for this Acceptance Test are for all 10 bands to return values of `0` for `STATISTICS_MAXIMUM`, `STATISTICS_MEAN`, and `STATISTICS_MINIMUM` for both datasets.
+The expected results for this Acceptance Test are for all 10 bands to return values of `0` for `STATISTICS_MAXIMUM`, `STATISTICS_MEAN`, and `STATISTICS_MINIMUM` for both datasets. If the actual results differ, the output products from the Acceptance Test, as well as the diff files should be provided to ADT for diagnostics.
