@@ -161,4 +161,8 @@ The pytest results are available within `pytest.log`. To see the current code co
 
 Lastly, `pytest-junit.xml` is only used by the Jenkins CI pipelines, and may be ignored for the purposes of this article.
 
+## Adding Build/Test scripts for new PGE's
+This section covers how to integrate Docker image build/test scripts for new PGE additions.
+
+<TBD until code refactoring takes place to better accomodate multiple PGE builds>
 
