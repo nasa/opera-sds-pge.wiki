@@ -39,7 +39,7 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
 2. Create a directory for the SAS container to write its outputs to, separate from the `expected_outputs` directory:
 
-    `mkdir -p <DSWx_DIR>/test_datasets/output_dir`
+    `mkdir -p <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/output_dir`
 
 # Executing the DSWx-HLS container on the sample datasets
 
