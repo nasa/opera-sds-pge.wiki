@@ -42,8 +42,8 @@ Update the `__version__` field, then commit the changes with a message about the
 Once all required updates have been made to the release branch, create a release tag and push both the branch and the tag to `origin`:
 
     git push --set-upstream origin release/1.2.3
-    git tag v1.2.3
-    git push origin refs/tags/v1.2.3
+    git tag 1.2.3
+    git push origin refs/tags/1.2.3
 
 Once the branch is pushed to `origin`, the CI system should detect the new release branch and kick off the build-test-deploy pipeline for it within an hour. Consult the dashboard for the OPERA PGE CI/CD system to track the status of the pipeline.
 
@@ -58,5 +58,5 @@ Once the release page is complete, and the release branch has passed all pipelin
 ## Updating a released branch
 Usually, once a release has been pushed to `origin` and tagged, there should be no further changes to the commit history for that branch. In circumstances where changes or fixes are required, ensure that all commits are pushed to the release branch on `origin`, and that the release tag is reset to the new `HEAD` commit.
 
-    git tag -f -a v1.2.3 HEAD
-    git push -f origin refs/tags/v1.2.3
+    git tag -f -a 1.2.3 HEAD
+    git push -f origin refs/tags/1.2.3
