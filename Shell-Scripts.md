@@ -2,7 +2,7 @@ This page contains descriptions of shell scripts.
 
 ## _**/opera_pge/.ci/scripts/util.sh**_
 
-<dl><dd>Contains utility scripts that may be used by various other shell scripts</dd></dl>
+Contains utility scripts that may be used by various other shell scripts
 ### <dl><dd>_metrics_collection_start <container_name>_ </dd></dl>
 
 
