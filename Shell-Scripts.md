@@ -5,7 +5,7 @@ This page contains descriptions and instructions on how to run shell scripts.
 Contains utility scripts that may be used by various other shell scripts
 ### metrics_collection_start(<container_name>)
 
-:   Begins collection of Docker Statistics and other operating system statistics for an executing Docker image.
+<dl><dd>Begins collection of Docker Statistics and other operating system statistics for an executing Docker image.</dd></dl>
 
 ### metrics_collection_end(<container_name>, <exit_code>)
 
