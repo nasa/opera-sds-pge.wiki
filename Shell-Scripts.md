@@ -8,7 +8,7 @@ Contains utility scripts that may be used by various other shell scripts
 
 <dl><dd>Begins collection of Docker Statistics and other operating system statistics for an executing Docker image.</dd></dl>
 
-### metrics_collection_end(<container_name>, <exit_code>)
+### <dl><dd>metrics_collection_end(<container_name>, <exit_code>)</dd></dl>
 
 
 <dl><dd>Completes the collection of statistics for an executing Docker image.</dd></dl>
