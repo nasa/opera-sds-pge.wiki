@@ -39,6 +39,10 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
     `cp <CSLC_DIR>/delivery_cslc_s1_interface/runconfig_cslc_t64_iw2_b204_20220501.yaml <CSLC_DIR>/delivery_cslc_s1_interface/runconfig/cslc_s1.yaml`
 
+* Make sure the input and scratch directories have write permissions set
+
+    `chmod ga+w output_s1_cslc/ scratch_s1_clsc/`
+
 
 # Executing the CSLC-S1 container on the sample datasets
 
@@ -47,7 +51,7 @@ We're now ready to execute the CSLC-S1 Interface. Run the following the command 
     docker run --rm -u 1000:1000 \
       -w /home/compass_user \
       -v <CSLC_DIR>/delivery_cslc_s1_interface/runconfig:/home/compass_user/runconfig:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface/input_data:/home/compass_user/input_dir:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_interface/input_data:/home/compass_user/input_data:ro \
       -v <CSLC_DIR>/delivery_cslc_s1_interface/output_s1_cslc:/home/compass_user/output_s1_cslc \
       -v <CSLC_DIR>/delivery_cslc_s1_interface/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
       -i --tty opera/cslc_s1:interface -- runconfig/cslc_s1.yaml
