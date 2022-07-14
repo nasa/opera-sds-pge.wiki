@@ -18,9 +18,9 @@ Contains utility scripts that may be used by various other shell scripts
 example: 
 run_metrics DSWX_HLS_PGE dswx_hls.yaml /Users/..../l30_greenland opera/proteus:mid_may_2022
 
-Wraps a 'docker run' command with metrics_collection_start() and metrics_collection_end() function calls
-This script begin collection of statistics then run the docker file the terminate the collection of statisics
-CSV file are generated with the results.
+Wraps a 'docker run' command with metrics_collection_start() and metrics_collection_end() function calls.
+This script begin collection of statistics, then runs the docker file as statistics are gathering.  
+When the docker file completes the collection of statistics is stopped, and CSV files remain with the results.
 
 
 
