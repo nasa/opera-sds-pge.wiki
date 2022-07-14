@@ -15,6 +15,13 @@ Contains utility scripts that may be used by various other shell scripts
 
 ## _**/opera_pge/.ci/scripts/run_metrics.sh <pge> <run config_fn> (file name only) <data_dir> (full path) <image name>**_
 
+example: 
+run_metrics DSWX_HLS_PGE dswx_hls.yaml /Users/..../l30_greenland opera/proteus:mid_may_2022
+
 Wraps a 'docker run' command with metrics_collection_start() and metrics_collection_end() function calls
+This script begin collection of statistics then run the docker file the terminate the collection of statisics
+CSV file are generated with the results.
+
+
 
 
