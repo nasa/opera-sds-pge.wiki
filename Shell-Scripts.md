@@ -13,7 +13,12 @@ Contains utility scripts that may be used by various other shell scripts
 
 <dl><dd>Completes the collection of statistics for an executing Docker image.</dd></dl>
 
-## _**/opera_pge/.ci/scripts/run_metrics.sh <pge> <run config_fn> (file name only) <data_dir> (full path) <image name>**_
+## _**/run_metrics.sh 
+            Arguments:
+            <pge_name> 
+            <run config_fn> (file name only) 
+            <data_dir> (full path) 
+            <image name>**_
 
 example:
 <pre> 
