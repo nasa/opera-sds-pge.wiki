@@ -81,8 +81,8 @@ The first step is to create a script that will compute difference images between
     for dswx_band in "${dswx_bands[@]}"; do
         echo "Comparing results for $DATASET:$dswx_band"
         docker run --rm -u $UID:$(id -g) \
-          -v $WORKING_DIR/acceptance_test/$DATASET/output_dir:/home/conda/output_dir:ro \
-          -v $WORKING_DIR/test_datasets/$DATASET/expected_output_dir:/home/conda/expected_output_dir:ro \
+          -v $WORKING_DIR/$DATASET/output_dir:/home/conda/output_dir:ro \
+          -v $WORKING_DIR/$DATASET/expected_output_dir:/home/conda/expected_output_dir:ro \
           -i --tty opera/proteus:beta \
           sh -ci "python3 proteus-0.1/bin/dswx_compare.py output_dir/$dswx_band expected_output_dir/$dswx_band"
     done
