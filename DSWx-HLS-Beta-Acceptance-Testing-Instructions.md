@@ -49,7 +49,7 @@ We're now ready to execute the DSWx-HLS Beta. Run the following the command to k
 
     docker run --rm -u $UID:$(id -g) \
       -v <DSWx_DIR>/test_datasets/<DATASET>/runconfig:/home/conda/runconfig:ro \
-      -v <DSWx_DIR>/test_datasets/<DATASET>/input_files:/home/conda/input_dir:ro \
+      -v <DSWx_DIR>/test_datasets/<DATASET>/input_dir:/home/conda/input_dir:ro \
       -v <DSWx_DIR>/test_datasets/<DATASET>/output_dir:/home/conda/output_dir \
       -i --tty opera/proteus:beta \
       sh -ci "python3 proteus-0.1/bin/dswx_hls.py runconfig/dswx_hls.yaml --log output_dir/<DATASET>.log"
