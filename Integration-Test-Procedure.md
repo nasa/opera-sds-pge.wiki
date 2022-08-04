@@ -26,9 +26,9 @@ The test tarball and yaml file need to be uploaded to the S3 bucket.
 
 The following commands can be used to add test data and a test yaml file to the s3 bucket:
 
-`aws s3 cp <test data tarball> s3://operasds-dev-pge/dswx_hls/`
+`aws s3 cp delivery_2.1_mid_may.zip s3://operasds-dev-pge/dswx_hls/`
 
-`aws s3 cp <yaml file> s3://operasds-dev-pge/dswx_hls/`
+`aws s3 cp opera_pge_dswx_hls_delivery_2.1_mid_may_runconfig.yaml s3://operasds-dev-pge/dswx_hls/`
 
 # Execution
 The DSWX integration test can be run from the command line on opera-dev-pge by setting $DOCKER_TAG to match the tag 
