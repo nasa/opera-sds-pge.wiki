@@ -35,7 +35,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 * Create a directory named `runconfig`, and copy the existing runconfig YAML file into it:
 
-    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_interface/runconfig`
+    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig`
 
     `cp <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig_cslc_t64_135524_iw2.yaml <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig/cslc_s1.yaml`
 
