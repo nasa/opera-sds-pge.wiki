@@ -76,11 +76,11 @@ Where `--ref-product` and `--ref-metadata` should point to the expected versions
 
 The following console output should be returned:
 
-Comparing CSLC number of bands ...
-Comparing geo transform arrays ...
-Check mean real part difference between CSLC products is < 1.0e-5
-Check mean imaginary part difference between CSLC products is < 1.0e-5
-All CSLC product checks have passed
-All CSLC metadata checks have passed
+    Comparing CSLC number of bands ...
+    Comparing geo transform arrays ...
+    Check mean real part difference between CSLC products is < 1.0e-5
+    Check mean imaginary part difference between CSLC products is < 1.0e-5
+    All CSLC product checks have passed
+    All CSLC metadata checks have passed
 
 The expected results for this Acceptance Test are to see the `All CSLC product checks have passed` and `All CSLC metadata checks have passed` messages returned from the validation script. If the actual results differ, the output products from the Acceptance Test, as well as the results of the comparison script should be provided to ADT for diagnostics.
