@@ -4,7 +4,7 @@ This page contains instructions for performing Acceptance Testing for the CSLC-S
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r2/interface/dockerimg_cslc_s1_interface.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r2/interface/delivery_cslc_s1_interface.zip`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r2.1/interface/dockerimg_cslc_s1_interface_0.1.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r2.1/interface/delivery_cslc_s1_interface_0.1.zip`.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<CSLC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
@@ -13,15 +13,15 @@ Note that the sample data is quite large, so the download from AF can take some 
 
 The first step in running the CSLC-S1 image is to load it into Docker via the following command:
 
-    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_interface.tar
+    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_interface_0.1.tar
 
-This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `interface`. 
+This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `interface_0.1`. 
 
 # Preparing the test data
 
-Once the `delivery_cslc_s1_interface.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
+Once the `delivery_cslc_s1_interface_0.1.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
 
-    cd <CSLC_DIR>; unzip delivery_cslc_s1_interface.zip
+    cd <CSLC_DIR>; unzip delivery_cslc_s1_interface_0.1.zip
 
 This will create a `delivery_cslc_s1_interface` directory within `<CSLC_DIR>` containing the following files/directories:
 
@@ -31,7 +31,7 @@ This will create a `delivery_cslc_s1_interface` directory within `<CSLC_DIR>` co
 * scratch_s1_cslc/
 * runconfig_cslc_t64_iw2_b204_20220501.yaml
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_interface` directory:
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_interface` directory:
 
 * Create a directory named `runconfig`, and copy the existing runconfig YAML file into it:
 
