@@ -23,23 +23,23 @@ Once the `delivery_cslc_s1_interface_0.1.zip` file is downloaded to your local m
 
     cd <CSLC_DIR>; unzip delivery_cslc_s1_interface_0.1.zip
 
-This will create a `delivery_cslc_s1_interface` directory within `<CSLC_DIR>` containing the following files/directories:
+This will create a `delivery_cslc_s1_interface_0.1` directory within `<CSLC_DIR>` containing the following files/directories:
 
-* expected_output_dir/
+* expected_output/
 * input_data/
 * output_s1_cslc/
 * scratch_s1_cslc/
-* runconfig_cslc_t64_iw2_b204_20220501.yaml
+* runconfig_cslc_t64_135524_iw2.yaml
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_interface` directory:
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_interface_0.1` directory:
 
 * Create a directory named `runconfig`, and copy the existing runconfig YAML file into it:
 
     `mkdir -p <CSLC_DIR>/delivery_cslc_s1_interface/runconfig`
 
-    `cp <CSLC_DIR>/delivery_cslc_s1_interface/runconfig_cslc_t64_iw2_b204_20220501.yaml <CSLC_DIR>/delivery_cslc_s1_interface/runconfig/cslc_s1.yaml`
+    `cp <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig_cslc_t64_135524_iw2.yaml <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig/cslc_s1.yaml`
 
-* Make sure the input and scratch directories have write permissions set
+* Make sure the output and scratch directories have write permissions set
 
     `chmod ga+w output_s1_cslc/ scratch_s1_clsc/`
 
@@ -50,14 +50,14 @@ We're now ready to execute the CSLC-S1 Interface. Run the following the command 
 
     docker run --rm -u 1000:1000 \
       -w /home/compass_user \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface/runconfig:/home/compass_user/runconfig:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface/input_data:/home/compass_user/input_data:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface/output_s1_cslc:/home/compass_user/output_s1_cslc \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
-      -i --tty opera/cslc_s1:interface -- runconfig/cslc_s1.yaml
+      -v <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig:/home/compass_user/runconfig:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_interface_0.1/input_data:/home/compass_user/input_data:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_interface_0.1/output_s1_cslc:/home/compass_user/output_s1_cslc \
+      -v <CSLC_DIR>/delivery_cslc_s1_interface_0.1/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
+      -i --tty opera/cslc_s1:interface_0.1 -- runconfig/cslc_s1.yaml
 
 
-Note that the interface delivery does not produce any console output until processing has completed. Execution should only take roughly 5-10 minutes. Once execution is complete, you should see `t64_iw2_b204_20220501_VV.slc` and `t64_iw2_b204_20220501_VV.json` files within the `<CSLC_DIR>/delivery_cslc_s1_interface/output_s1_cslc/output_s1_cslc/t64_iw2_b204/20220501` directory.
+Note that the interface delivery does not produce any console output until processing has completed. Execution should only take roughly 5-10 minutes. Once execution is complete, you should see `t64_135524_iw2_20220501_VV.slc` and `t64_135524_iw2_20220501_VV.json` files within the `<CSLC_DIR>/delivery_cslc_s1_interface_0.1/output_s1_cslc/output_s1_cslc/t64_135524_iw2/20220501` directory.
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
