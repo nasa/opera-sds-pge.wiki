@@ -34,7 +34,7 @@ This will create a `delivery_1_interface_0.1` directory within `<RTC_DIR>` conta
       |_ rtc_s1.yaml
       |_ scratch_dir/
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_interface_0.1` directory:
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_1_interface_0.1` directory:
 
 * Create a directory named `input_dir`, and copy the expected input files into it:
 
