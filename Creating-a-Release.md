@@ -14,7 +14,14 @@ Create and checkout a new branch named `release/<semantic version num>`, in this
 Note that the branch **must** start with `release/` in order for the CI/CD system to pick up the branch and prepare the delivery.
 
 ## Preparing the Release Branch
-At this point, the any modifications needed to tailor the release branch prior to deployment should be made. At a minimum, this should entail updating the version number stored by the repository to match what was assigned for `<semantic version num>`.
+At this point, the any modifications needed to tailor the release branch prior to deployment should be made. 
+
+At a minimum, this should include the following:
+* Updating the repository version number
+* Updating applicable PGE/SAS version numbers
+* Updating example RunConfigs
+
+### Updating the Repository Version Number
 
 The version number for the PGE repository is stored within the [_package.py](https://github.com/nasa/opera-sds-pge/blob/main/src/opera/_package.py) module within the `src/opera` directory:
 
@@ -34,10 +41,24 @@ __author__ = "California Institute of Technology"
 __copyright__ = f"2021-2022 {__author__}"
 ```
 
-Update the `__version__` field, then commit the changes with a message about the version change:
+This version typically tracks with the **latest** OPERA Release (for example, R2 releases such as `2.0.0-er.1.0` are considered "later" than R1 releases such as `1.0.0-rc.1.0`). The repository version becomes the default version used for all PGE's which do not manually define a version number in their `Executor` class.
+
+### Updating PGE/SAS versions
+
+Each PGE module defines the configured SAS version number, and an optional PGE version number, within its specific `Executor` class. [Here is an example from the DSWx-HLS module.](https://github.com/nasa/opera-sds-pge/blob/develop-R2/src/opera/pge/dswx_hls/dswx_hls_pge.py#L526)
+
+If `PGE_VERSION` is defined, it overrides the default version stored in `_pacakge.py`. `SAS_VERSION` should always be specified. Update one or both of these versions as necessary for the release.
+
+### Updating Example RunConfigs
+
+At the top level of the repository within the `examples` directory we store a representative RunConfig file which should reflect the latest version of the corresponding release. At a minimum, the version number within the file name should be updated, if necessary, to match any updated PGE's in the release. If there have been any changes to either the PGE or SAS schema that affects existing fields or default values, they should also be updated to ensure the sample RunConfig is compatible with the latest release.
+
+### Committing the Repository Updates
+
+Once all updates have been made, commit the changes with a message summarizing the changes:
 
     git add src/opera/_package.py
-    git commit -m "Rolled version number to 1.2.3"
+    git commit -m "Rolled version numbers to 1.2.3"
 
 Once all required updates have been made to the release branch, create a release tag and push both the branch and the tag to `origin`:
 
