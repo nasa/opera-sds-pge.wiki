@@ -19,6 +19,7 @@ At this point, the any modifications needed to tailor the release branch prior t
 At a minimum, this should include the following:
 * Updating the repository version number
 * Updating applicable PGE/SAS version numbers
+* Updating Artifactory links for container build scripts
 * Updating example RunConfigs
 
 ### Updating the Repository Version Number
@@ -52,6 +53,10 @@ If `PGE_VERSION` is defined, it overrides the default version stored in `_pacakg
 ### Updating Example RunConfigs
 
 At the top level of the repository within the `examples` directory we store a representative RunConfig file which should reflect the latest version of the corresponding release. At a minimum, the version number within the file name should be updated, if necessary, to match any updated PGE's in the release. If there have been any changes to either the PGE or SAS schema that affects existing fields or default values, they should also be updated to ensure the sample RunConfig is compatible with the latest release.
+
+### Updating Artifactory Links for Container builds
+
+Under the `.ci/scripts` directory of the repository there are a number shell scripts to build the combined PGE/SAS docker images which are delivered to Artifactory. If a release needs to incorporate a new delivered SAS image, the corresponding link needs to be updated in the applicable build script. An example link location for the DSWx-HLS build script is available [here](https://github.com/nasa/opera-sds-pge/blob/develop-R2/.ci/scripts/build_dswx_hls.sh#L27).
 
 ### Committing the Repository Updates
 
