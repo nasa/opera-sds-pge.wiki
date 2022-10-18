@@ -71,7 +71,40 @@ Once all required updates have been made to the release branch, create a release
     git tag 1.2.3
     git push origin refs/tags/1.2.3
 
-Once the branch is pushed to `origin`, the CI system should detect the new release branch and kick off the build-test-deploy pipeline for it within an hour. Consult the dashboard for the OPERA PGE CI/CD system to track the status of the pipeline.
+Once the branch is pushed to `origin`, the CI system should detect the new release branch and create a build-test-deploy pipeline for it within an hour. Instructions to actually invoke the pipeline follow.
+
+## Running the Build/Test/Deploy Pipeline in Jenkins
+
+The Jenkins CI/CD pipelines can be found at https://opera-pge-ci.jpl.nasa.gov. Note that accessing this page requires JPL firewall access, as well as a set of JPL credentials to log in with.
+
+To run the build/test/deploy pipeline for the release branch created earlier, click the **OPERA PGE Release Pipeline** from the main dashboard.
+
+<img width="1043" alt="Screen Shot 2022-10-18 at 2 18 36 PM" src="https://user-images.githubusercontent.com/72415379/196547566-b94e116e-0b64-45d3-933f-f9a3a0304209.png">
+
+From here you should see a list of the available release branches found in the last repository scan made by Jenkins. If your branch has not shown up yet, click the **Scan Repository Now** option from the left-hand menu, and the branch should show up shortly after.
+
+<img width="1414" alt="Screen Shot 2022-10-18 at 2 19 57 PM" src="https://user-images.githubusercontent.com/72415379/196547980-e3e5605a-fae1-43f9-aaa5-8a7b24ba8d21.png">
+
+**NOTE**: Occasionally the repository scan can get hung up due to throttling on the number of API requests Jenkins is allowed to make on the github repository. When this occurs, it can sometimes take up to ~45 minutes before Jenkins is allowed to scan again.
+
+Once you've selected the pipeline for the appropriate release branch (1.0.0-rc.5.0 in this example), the next step is click the **Build Now** option from the left-hand menu to initialize the pipeline.
+
+<img width="1081" alt="Screen Shot 2022-10-18 at 2 21 26 PM" src="https://user-images.githubusercontent.com/72415379/196548369-017c0c26-125c-4bdd-a8cd-b862f92cd258.png">
+
+Because a Jenkins pipeline must be run at least once to pull in the corresponding Jenkinsfile from the github repository, the first build attempt for any release pipeline is **expected to fail**. You should see something similar to the screenshot below shortly after clicking the Build Now option:
+
+<img width="1312" alt="Screen Shot 2022-10-18 at 2 30 27 PM" src="https://user-images.githubusercontent.com/72415379/196548866-cab87a00-5322-4331-92f1-39e3a7700de7.png">
+
+Also take note that the Build Now option has become **Build With Parameters**, this indicates that Jenkins has now initialize the pipeline according to the Jenkinsfile, so we can now kick off the full pipeline for real. Click the Build With Parameters option to load the following menu:
+
+<img width="1277" alt="Screen Shot 2022-10-18 at 2 33 38 PM" src="https://user-images.githubusercontent.com/72415379/196549474-daa6b2a5-a9ee-4eec-b4ce-a142459bba99.png">
+
+For a typical release, the only parameters that should need modification are **DOCKER_IMAGE_SUFFIXES** and the **Publish docs** checkbox.
+By default, DOCKER_IMAGE_SUFFIXES is populated with suffix identifiers for all available PGE's, meaning all PGE's would be built, released to Artifactory, and tagged with the identifier used for the branch name. This field should be modified to include only those PGE's which are part of the release in question.
+
+The Publish docs checkbox may be unchecked to skip generation of Sphinx code documentation and upload to github pages. Typically, we only publish a new set of docs when the repository version has been incremented.
+
+If all parameters look correct, click the Build button at the bottom of the Parameters menu to kick off the pipeline.
 
 ## Create the GitHub release page
 After the release branch and tag are created and pushed to `origin`, the next step is to create a release page on GitHub [here](https://github.com/nasa/opera-sds-pge/releases/new).
