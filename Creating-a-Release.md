@@ -73,7 +73,7 @@ Once all required updates have been made to the release branch, create a release
 
 Once the branch is pushed to `origin`, the CI system should detect the new release branch and create a build-test-deploy pipeline for it within an hour. Instructions to actually invoke the pipeline follow.
 
-## Running the Build/Test/Deploy Pipeline in Jenkins
+## Running the Release Pipeline in Jenkins
 
 The Jenkins CI/CD pipelines can be found at https://opera-pge-ci.jpl.nasa.gov. Note that accessing this page requires JPL firewall access, as well as a set of JPL credentials to log in with.
 
