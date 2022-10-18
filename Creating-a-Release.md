@@ -104,7 +104,11 @@ By default, DOCKER_IMAGE_SUFFIXES is populated with suffix identifiers for all a
 
 The Publish docs checkbox may be unchecked to skip generation of Sphinx code documentation and upload to github pages. Typically, we only publish a new set of docs when the repository version has been incremented.
 
-If all parameters look correct, click the Build button at the bottom of the Parameters menu to kick off the pipeline.
+If all parameters look correct, click the Build button at the bottom of the Parameters menu to kick off the pipeline. The release process usually takes about 15-30 minutes per configured PGE. Once the pipeline has completed successfully, you should see something similar to the screenshot below (Publish docs was disabled for this build):
+
+<img width="1148" alt="Screen Shot 2022-10-18 at 2 57 33 PM" src="https://user-images.githubusercontent.com/72415379/196552841-ca67aaca-cd32-4eb6-bb7f-88e4220ef1a8.png">
+
+The build artifacts should now be available within Artifactory-FN under the paths configured by the pipeline.
 
 ## Create the GitHub release page
 After the release branch and tag are created and pushed to `origin`, the next step is to create a release page on GitHub [here](https://github.com/nasa/opera-sds-pge/releases/new).
