@@ -6,7 +6,7 @@ Using a clone of the PGE repository, make sure the local revision history is up 
     git checkout main
     git pull
 
-Next, checkout the primary "release" branch for the PGE(s) to be released. The branch name should be of the form `release=R<#>`. As an example, we'll be creating a release for the DSWx-HLS PGE, which is part of R1:
+Next, checkout the "primary" release branch for the PGE(s) to be released. The branch name should be of the form `release=R<#>`. As an example, we'll be creating a release for the DSWx-HLS PGE, which is part of R1:
 
     git checkout release-R1
 
@@ -27,6 +27,10 @@ At a minimum, this should include the following:
 * Updating applicable PGE/SAS version numbers
 * Updating Artifactory links for container build scripts
 * Updating example RunConfigs
+
+### Cherry picking commits from main
+
+Typically a new release branch may need to incorporate some number of commits made to `main` to ensure up-to-date functionality or bug fixes are available. The necessary cherry picks or branch rebasing should be performed at this time before making any further updates to the release branch.
 
 ### Updating the Repository Version Number
 
