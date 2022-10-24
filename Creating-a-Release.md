@@ -1,15 +1,20 @@
 The following are steps to create a release branch for the OPERA PGE repository that triggers the CI/CD pipeline for building, testing and deploying a release.
 
 ## Creating the Release Branch
-Using a clone of the PGE repository, make sure the local revision history is up to date with the "develop" branch for the current release (currently `develop-R2`):
+Using a clone of the PGE repository, make sure the local revision history is up to date with the "main" branch:
 
-    git checkout develop-R2
+    git checkout main
     git pull
 
-Create and checkout a new branch named `release/<semantic version num>`, in this example we'll be using a fictional `release/1.2.3` branch. `<semantic version num>` should follow proper semantic versioning rules (see [here](https://semver.org/)). 
+Next, checkout the primary "release" branch for the PGE(s) to be released. The branch name should be of the form `release=R<#>`. As an example, we'll be creating a release for the DSWx-HLS PGE, which is part of R1:
 
-    git branch release/1.2.3
-    git checkout release/1.2.3
+    git checkout release-R1
+
+From here, you can create a new branch off of the primary release branch, which is where all updates made in the following steps should occur.
+Create and checkout a new branch named `release/<semantic version num>`, in this example we'll be using `release/1.0.0-rc.5.0` branch. `<semantic version num>` should follow proper semantic versioning rules (see [here](https://semver.org/)). 
+
+    git branch release/1.0.0-rc.5.0
+    git checkout release/1.0.0-rc.5.0
 
 Note that the branch **must** start with `release/` in order for the CI/CD system to pick up the branch and prepare the delivery.
 
@@ -17,6 +22,7 @@ Note that the branch **must** start with `release/` in order for the CI/CD syste
 At this point, the any modifications needed to tailor the release branch prior to deployment should be made. 
 
 At a minimum, this should include the following:
+* Cherry picking any relevant commits from the `main` branch
 * Updating the repository version number
 * Updating applicable PGE/SAS version numbers
 * Updating Artifactory links for container build scripts
@@ -34,7 +40,7 @@ _package.py
 Package information for the OPERA PGE repository.
 """
 
-__version__ = "1.2.3"
+__version__ = "1.0.0.rc.5.0"
 __title__ = "opera-sds-pge"
 __summary__ = "OPERA SDS Product Generation Executable (PGE) Repository"
 __uri__ = "https://github.com/nasa/opera-sds-pge"
@@ -63,13 +69,13 @@ Under the `.ci/scripts` directory of the repository there are a number shell scr
 Once all updates have been made, commit the changes with a message summarizing the changes:
 
     git add src/opera/_package.py
-    git commit -m "Rolled version numbers to 1.2.3"
+    git commit -m "Rolled version numbers to 1.0.0-rc.5.0"
 
 Once all required updates have been made to the release branch, create a release tag and push both the branch and the tag to `origin`:
 
-    git push --set-upstream origin release/1.2.3
-    git tag 1.2.3
-    git push origin refs/tags/1.2.3
+    git push --set-upstream origin release/1.0.0-rc.5.0
+    git tag 1.0.0-rc.5.0
+    git push origin refs/tags/1.0.0-rc.5.0
 
 Once the branch is pushed to `origin`, the CI system should detect the new release branch and create a build-test-deploy pipeline for it within an hour. Instructions to actually invoke the pipeline follow.
 
@@ -115,11 +121,14 @@ After the release branch and tag are created and pushed to `origin`, the next st
 
 Select the tag created and pushed earlier from the drop down, and give the release an appropriate title and description. Ensure the **"Auto-generate release notes"** button is selected to add change notes based on commit history for the release. If the release is an Engineering Release (ER), makes sure the **"This is a pre-release"** box is checked.
 
-## Merge the release branch back into the develop or main branch
-Once the release page is complete, and the release branch has passed all pipeline steps of the CI/CD system, any changes made to the release branch should be merged back into the develop branch (for Engineering Releases or Release Candidates) or the main branch (for formal releases) . This can be accomplished by opening a Pull Request for the release branch. These PR's are typically merged immediately since the changes are usually trivial. If more complicated updates were made, feel free to request reviews from OPERA PGE developers.
+## Merge the release branch back into the primary release branch
+Once the release page is complete, and the release branch has passed all pipeline steps of the CI/CD system, any changes made to the release branch should be merged back into the primary release branch (which in this example was `release-R1`). This can be accomplished by opening a Pull Request for the release branch. These PR's are typically merged immediately since the changes are usually trivial. If more complicated updates were made, feel free to request reviews from OPERA PGE developers.
+
+Once the release branch is merged, if there are commits or fixes that should be applied to the `main` branch, they should be cherry picked onto the main branch at this time.
+
 
 ## Updating a released branch
 Usually, once a release has been pushed to `origin` and tagged, there should be no further changes to the commit history for that branch. In circumstances where changes or fixes are required, ensure that all commits are pushed to the release branch on `origin`, and that the release tag is reset to the new `HEAD` commit.
 
-    git tag -f -a 1.2.3 HEAD
-    git push -f origin refs/tags/1.2.3
+    git tag -f -a 1.0.0-rc.5.0 HEAD
+    git push -f origin refs/tags/1.0.0-rc.5.0
