@@ -103,4 +103,123 @@ Note that the interface delivery does not produce any console output until proce
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
 
-TBD - Need to determine QA procedure from ADT
+For the current interface delivery, the comparison routine is only available as a stand-alone script to be run outside of the RTC container. The current script can be obtained here: https://github.com/opera-adt/RTC/blob/main/app/rtc_compare.py
+
+The `rtc_compare.py` script compares a single pair of expected/output products at a time, so the following shell script can be used to automated the comparisons across all burst-based products:
+
+```
+#!/bin/bash
+
+declare -a burst_ids=( "t069_147170_iw1"
+                        "t069_147170_iw3"
+                        "t069_147171_iw1"
+                        "t069_147171_iw2"
+                        "t069_147171_iw3"
+                        "t069_147172_iw1"
+                        "t069_147172_iw2"
+                        "t069_147172_iw3"
+                        "t069_147173_iw1"
+                        "t069_147173_iw2"
+                        "t069_147173_iw3"
+                        "t069_147174_iw1"
+                        "t069_147174_iw2"
+                        "t069_147174_iw3"
+                        "t069_147175_iw1"
+                        "t069_147175_iw2"
+                        "t069_147175_iw3"
+                        "t069_147176_iw1"
+                        "t069_147176_iw2"
+                        "t069_147176_iw3"
+                        "t069_147177_iw1"
+                        "t069_147177_iw2"
+                        "t069_147177_iw3"
+                        "t069_147178_iw1"
+                        "t069_147178_iw2"
+                        "t069_147178_iw3"
+                        "t069_147179_iw2"
+                        "t069_147179_iw3")
+
+expected_dir=$1
+output_dir=$2
+
+for burst_id in "${burst_ids[@]}"; do
+  echo "Comparing results for $burst_id"
+  python3 rtc_compare.py $expected_dir/$burst_id/rtc_product.nc $output_dir/$burst_id/rtc_product.nc
+done
+```
+
+After giving the script a name, such as `rtc_compare_products.sh` and making it executable, you can compare all expected/actual products with the following command:
+
+`rtc_compare_products.sh <RTC_DIR>/delivery_1_interface_0.1/peru/expected_output_dir <RTC_DIR>/delivery_1_interface_0.1/peru/output_dir`
+
+The rtc_compare.py script performs a number of checks on both the image layers and metadata within each RTC NetCDF product. All tests should be marked as PASSED, or WARNING for some instances of metadata where we expect a mismatch between input file paths, time stamps etc...
+
+An example report for a single burst product is provided below.
+
+```
+Comparing results for t069_147170_iw1
+Checking the dataset.
+PASSED.  Dataset 1 of 46: //science/CSAR/RTC/grids/frequencyA/rangeBandwidth
+PASSED.  Dataset 2 of 46: //science/CSAR/RTC/metadata/orbit/interpMethod
+PASSED.  Dataset 3 of 46: //science/CSAR/RTC/metadata/processingInformation/algorithms/radiometricTerrainCorrection
+PASSED.  Dataset 4 of 46: //science/CSAR/RTC/grids/frequencyA/VV
+PASSED.  Dataset 5 of 46: //science/CSAR/RTC/grids/frequencyA/localIncidenceAngle
+PASSED.  Dataset 6 of 46: //science/CSAR/identification/zeroDopplerStartTime
+PASSED.  Dataset 7 of 46: //science/CSAR/RTC/grids/frequencyA/polarizationOrientationFlag
+PASSED.  Dataset 8 of 46: //science/CSAR/RTC/grids/frequencyA/xCoordinateSpacing
+PASSED.  Dataset 9 of 46: //science/CSAR/RTC/metadata/orbit/time
+PASSED.  Dataset 10 of 46: //science/CSAR/RTC/grids/frequencyA/faradayRotationFlag
+PASSED.  Dataset 11 of 46: //science/CSAR/RTC/grids/frequencyA/radiometricTerrainCorrectionFlag
+WARNING. Dataset 12 of 46: //science/CSAR/RTC/metadata/processingInformation/inputs/orbitFiles
+    Ignoring the comparison result based on the exclusion list provided.
+PASSED.  Dataset 13 of 46: //science/CSAR/RTC/grids/frequencyA/VH
+PASSED.  Dataset 14 of 46: //science/CSAR/identification/processingType
+PASSED.  Dataset 15 of 46: //science/CSAR/RTC/grids/frequencyA/xCoordinates
+PASSED.  Dataset 16 of 46: //science/CSAR/identification/missionId
+PASSED.  Dataset 17 of 46: //science/CSAR/identification/productType
+PASSED.  Dataset 18 of 46: //science/CSAR/RTC/metadata/processingInformation/inputs/l1SlcGranules
+PASSED.  Dataset 19 of 46: //science/CSAR/RTC/metadata/orbit/orbitType
+WARNING. Dataset 20 of 46: //science/CSAR/RTC/metadata/processingInformation/algorithms/ISCEVersion
+    Ignoring the comparison result based on the exclusion list provided.
+PASSED.  Dataset 21 of 46: //science/CSAR/RTC/grids/frequencyA/zeroDopplerTimeSpacing
+PASSED.  Dataset 22 of 46: //science/CSAR/identification/isGeocoded
+PASSED.  Dataset 23 of 46: //science/CSAR/identification/lookDirection
+PASSED.  Dataset 24 of 46: //science/CSAR/identification/zeroDopplerEndTime
+WARNING. Dataset 25 of 46: //science/CSAR/RTC/metadata/processingInformation/inputs/auxcalFiles
+    Ignoring the comparison result based on the exclusion list provided.
+PASSED.  Dataset 26 of 46: //science/CSAR/RTC/grids/frequencyA/projection
+PASSED.  Dataset 27 of 46: //science/CSAR/identification/trackNumber
+WARNING. Dataset 28 of 46: //science/CSAR/RTC/metadata/processingInformation/inputs/configFiles
+    Ignoring the comparison result based on the exclusion list provided.
+PASSED.  Dataset 29 of 46: //science/CSAR/RTC/metadata/processingInformation/algorithms/geocoding
+PASSED.  Dataset 30 of 46: //science/CSAR/identification/absoluteOrbitNumber
+PASSED.  Dataset 31 of 46: //science/CSAR/identification/listOfFrequencies
+PASSED.  Dataset 32 of 46: //science/CSAR/RTC/metadata/orbit/velocity
+PASSED.  Dataset 33 of 46: //science/CSAR/identification/orbitPassDirection
+PASSED.  Dataset 34 of 46: //science/CSAR/RTC/grids/frequencyA/slantRangeSpacing
+PASSED.  Dataset 35 of 46: //science/CSAR/identification/diagnosticModeFlag
+PASSED.  Dataset 36 of 46: //science/CSAR/RTC/metadata/orbit/position
+PASSED.  Dataset 37 of 46: //science/CSAR/identification/isUrgentObservation
+PASSED.  Dataset 38 of 46: //science/CSAR/RTC/grids/frequencyA/numberOfLooks
+WARNING. Dataset 39 of 46: //science/CSAR/RTC/metadata/processingInformation/inputs/demFiles
+    Ignoring the comparison result based on the exclusion list provided.
+PASSED.  Dataset 40 of 46: //science/CSAR/RTC/grids/frequencyA/listOfPolarizations
+PASSED.  Dataset 41 of 46: //science/CSAR/RTC/grids/frequencyA/incidenceAngle
+PASSED.  Dataset 42 of 46: //science/CSAR/RTC/grids/frequencyA/yCoordinateSpacing
+PASSED.  Dataset 43 of 46: //science/CSAR/RTC/grids/frequencyA/areaNormalizationFactor
+PASSED.  Dataset 44 of 46: //science/CSAR/RTC/grids/frequencyA/yCoordinates
+PASSED.  Dataset 45 of 46: //science/CSAR/RTC/metadata/processingInformation/algorithms/demInterpolation
+PASSED.  Dataset 46 of 46: //science/CSAR/RTC/grids/frequencyA/centerFrequency
+
+Checking the attributes.
+
+Test summary:
+    PASSED: Same dataset structure confirmed.
+    PASSED: Same attributes structure confirmed.
+    PASSED: The datasets of the two HDF files are the same within the tolerance.
+            Relative tolerance = 0.0001, Absolute tolerance = 1e-05
+    PASSED: The attributes of the two HDF files are the same within the tolerance
+            Relative tolerance = 0.0001, Absolute tolerance = 1e-05
+```
+
+For the Acceptance Test to pass, the test summary across all burst products should display PASSED for each catagory.
