@@ -103,7 +103,7 @@ Note that the interface delivery does not produce any console output until proce
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
 
-For the current interface delivery, the comparison routine is only available as a stand-alone script to be run outside of the RTC container. The current script can be obtained here: https://github.com/opera-adt/RTC/blob/main/app/rtc_compare.py
+For the current interface delivery, the comparison routine is only available as a stand-alone script to be run outside of the RTC container. The script used with this AT can be obtained here: https://github.com/opera-adt/RTC/blob/432c37cf3fde2d9258a107bcd5c3422ee506ef35/app/rtc_compare.py
 
 The `rtc_compare.py` script compares a single pair of expected/output products at a time, so the following shell script can be used to automated the comparisons across all burst-based products:
 
