@@ -33,7 +33,7 @@ This will create a `delivery_cslc_s1_interface_0.1` directory within `<CSLC_DIR>
 
 In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_interface_0.1` directory:
 
-* Create a directory named `runconfig`, and copy the existing runconfig YAML file into it:
+* Create a directory named `runconfig`, and copy and rename the existing runconfig YAML file into it:
 
     `mkdir -p <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig`
 
