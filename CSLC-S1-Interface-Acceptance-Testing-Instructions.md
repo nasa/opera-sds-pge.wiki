@@ -62,7 +62,7 @@ Note that the interface delivery does not produce any console output until proce
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
 
-Download a copy of the following python script to `<CSLC_DIR>`: https://raw.githubusercontent.com/vbrancat/COMPASS/validate_cslc/src/compass/utils/validate_cslc.py
+Download a copy of the following python script to `<CSLC_DIR>`: https://raw.githubusercontent.com/opera-adt/COMPASS/main/src/compass/utils/validate_cslc.py
 
 Now execute the QA script to compare both the .slc and .json products against the expected. Note that this requires a Python environment with both `numpy` and `osgeo` installed: 
 
