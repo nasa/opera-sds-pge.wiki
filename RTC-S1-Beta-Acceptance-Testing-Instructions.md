@@ -243,4 +243,4 @@ Comparing RTC-S1 bands...
 *******************************************************
 ```
 
-For the Acceptance Test to pass, the "Overall results" section for each burst product should display PASS for all three test categories.
+For the Acceptance Test to pass, the "Overall results" section for each burst product should display `PASS` for all three test categories.
