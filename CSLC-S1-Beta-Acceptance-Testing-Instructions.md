@@ -128,13 +128,14 @@ After giving the script a name, such as `cslc_compare_products.sh` and making it
 A similar console output should be returned for each of the burst products:
 
     -------------------------------------
-    Comparing results for t064_135518_iw1
+    Comparing results for t064_135526_iw2
     Comparing CSLC number of bands ...
+    Comparing CSLC projection ...
     Comparing geo transform arrays ...
-    Check mean real part difference between CSLC products is < 1.0e-5
-    Check mean imaginary part difference between CSLC products is < 1.0e-5
+    Check that the percentage of pixels in the difference between referenceand secondary products real parts above the threshold 1.0e-5 is below 0.1 %
+    Check that the percentage of pixels in the difference between referenceand secondary products imaginary parts above the threshold 1.0e-5 is below 0.1 %
     All CSLC product checks have passed
     All CSLC metadata checks have passed
     ...
 
-The expected results for this Acceptance Test are to see the `All CSLC product checks have passed` and `All CSLC metadata checks have passed` messages returned from the validation script. If the actual results differ, the output products from the Acceptance Test, as well as the results of the comparison script should be provided to ADT for diagnostics.
+The expected results for this Acceptance Test are to see the `All CSLC product checks have passed` and `All CSLC metadata checks have passed` messages returned from the validation script for each burst product. If any actual results differ, the output products from the Acceptance Test, as well as the results of the comparison script should be provided to ADT for diagnostics.
