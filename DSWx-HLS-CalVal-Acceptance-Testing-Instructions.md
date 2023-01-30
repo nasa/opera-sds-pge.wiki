@@ -4,7 +4,7 @@ This page contains instructions for performing Acceptance Testing for the DSWx-H
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/dswx_hls/r3.3/cal_val/dockerimg_proteus_cal_val_3.3.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/dswx_hls/r3.3/cal_val/C`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/dswx_hls/r3.3/cal_val/dockerimg_proteus_cal_val_3.3.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/dswx_hls/r3.3/cal_val/`.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DSWx_DIR>`
 
