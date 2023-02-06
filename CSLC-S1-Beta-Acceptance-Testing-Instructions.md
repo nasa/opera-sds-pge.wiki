@@ -70,7 +70,7 @@ Execution should only take roughly 50 minutes. Once execution is complete, you s
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
 
-Download a copy of the following python script to `<CSLC_DIR>`: https://raw.githubusercontent.com/opera-adt/COMPASS/c77b1a681e85d44c19baf2cf1eaf88f901b12bc9/src/compass/utils/validate_cslc.py
+Download a copy of the following python script to `<CSLC_DIR>`: https://raw.githubusercontent.com/opera-adt/COMPASS/main/src/compass/utils/validate_cslc.py
 
 The following shell script can be used to automated the comparisons across all burst-based products:
 
