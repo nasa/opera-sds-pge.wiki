@@ -1,6 +1,6 @@
 This page contains instructions for performing Acceptance Testing for the CSLC-S1 Beta delivery from the OPERA-ADT team. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine.
 
-# Acquiring the CSLC-S1 Interface Docker Image
+# Acquiring the CSLC-S1 Beta Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
