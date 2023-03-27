@@ -1,6 +1,6 @@
 This page contains instructions for performing Acceptance Testing for the DSWx-S1 Interface delivery from the OPERA-ADT team. These instructions assume the user has access to the JPL FN-Artifactory, and Docker is installed on their local machine. Optionally, access to the opera-pge-ci-ol8 AWS machine allows for significantly faster downloads from Artifactory.
 
-# Acquiring the CSLC-S1 Interface Docker Image
+# Acquiring the DSWx-S1 Interface Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
@@ -11,7 +11,7 @@ Note that the sample data is quite large, so the download from Artifactory can t
 
 # Loading the image into Docker
 
-The first step in running the DSWX-S1 image is to load it into Docker via the following command:
+The first step in running the DSWx-S1 image is to load it into Docker via the following command:
 
         docker load -i <DSWX-S1_DIR>/dockerimg_dswx_s1_interface_0.1.tar
 
@@ -45,7 +45,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
         `chmod ga+w output_dir/ scratch/`
 
-# Executing the DSWX-S1 container on the sample datasets
+# Executing the DSWx-S1 container on the sample datasets
 
 We're now ready to execute the DSWX-S1 Interface. Run the following the command to kick off execution with the test assets:
 
