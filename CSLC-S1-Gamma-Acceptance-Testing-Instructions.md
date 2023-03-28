@@ -47,7 +47,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
     `mkdir -p <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig`
 
-    `cp <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig_cslc_gamma.yaml <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig/runconfig_cslc_beta.yaml`
+    `cp <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig_cslc_gamma.yaml <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig/runconfig_cslc_gamma.yaml`
 
 * In the copied version of the runconfig, modify the following sections to change relative paths for `input_data` to the absolute path:
 
