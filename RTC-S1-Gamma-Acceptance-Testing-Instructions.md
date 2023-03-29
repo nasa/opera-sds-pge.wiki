@@ -19,7 +19,7 @@ This should add the Docker image to your local repository with the name `opera/r
 
 # Preparing the test data
 
-Once the `delivery_2_beta_0.2.zip` file is downloaded to your local machine, unpack it to `<RTC_DIR>`:
+Once the `delivery_2_gamma_0.3.zip` file is downloaded to your local machine, unpack it to `<RTC_DIR>`:
 
     cd <RTC_DIR>; unzip delivery_3_gamma_0.3.zip
 
@@ -85,126 +85,138 @@ We're now ready to execute the RTC-S1 Gamma. Run the following the command to ki
 
 Note that for the Gamma release, the mounted `runconfig` directory **must not** be configured with the read-only flag (`:ro`). This is because the SAS attempts to read the RunConfig file in `r+` mode.
 
-Running on the OPERA PGE Dev/CI machine, execution on all bursts took roughly 150 minutes. Once execution is complete, you should see a number of directories within the `<RTC_DIR>/delivery_3_gamma_0.3/output_dir/` directory, one for each burst ID processed. There should be 28 sub-directories, each containing three output products:
+Running on the OPERA PGE Dev/CI machine, execution on all bursts took roughly 150 minutes. Once execution is complete, you should see a number of directories within the `<RTC_DIR>/delivery_3_gamma_0.3/output_dir/` directory, one for each burst ID processed. There should be 28 sub-directories, each containing several output products:
 
-* `rtc_product_v0.2.h5`     : HDF5 file containing the metadata for the product(s)
-* `rtc_product_v0.2_VH.tif` : GeoTIFF containing the RTC raster layer for the VH polarization channel
-* `rtc_product_v0.2_VV.tif` : GeoTIFF containing the RTC raster layer for the VV polarization channel
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3.h5` : HDF5 file containing the metadata for the product(s)
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3_VH.tif` : GeoTIFF containing the RTC raster layer for the VH polarization channel
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3_VV.tif` : GeoTIFF containing the RTC raster layer for the VV polarization channel
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3_incidence_angle.tif` : GeoTIFF containing the "incidence angle" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3_layover_shadow_mask.tif` : GeoTIFF containing the "layover shadow mask" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3_local_incidence_angle.tif` : GeoTIFF containing the "local incidence angle" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3_nlooks.tif` : GeoTIFF containing the "nlooks" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3_rtc_anf.tif` : GeoTIFF containing the "rtc anf" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.3.png` : PNG "browse" preview image for the dataset
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
 
-For the current beta delivery, the comparison script (rtc_compare.py) is available within container, and can be invoked via a `docker run` command to compare a single set of burst-based products at a time. The script expects the paths to the expected and output HD5 metadata product, from which it can find the GeoTIFF layers to compare automatically.
+For the current Gamma delivery, the comparison script ([rtc_compare.py](https://github.com/opera-adt/RTC/blob/main/app/rtc_compare.py)) must be downloaded to `<RTC_DIR>`, and then invoked with the following shell script to compare a single set of burst-based products at a time. `rtc_compare.py` expects the paths to the expected and output HD5 metadata product, from which it can find the GeoTIFF layers to compare automatically.
 
 The following shell script can be used to automated the comparisons across all burst-based products:
 
 ```
 #!/bin/bash
 
-declare -a burst_ids=(  "t069_147169_iw3"
-                        "t069_147170_iw1"
-                        "t069_147170_iw2"
-                        "t069_147170_iw3"
-                        "t069_147171_iw1"
-                        "t069_147171_iw2"
-                        "t069_147171_iw3"
-                        "t069_147172_iw1"
-                        "t069_147172_iw2"
-                        "t069_147172_iw3"
-                        "t069_147173_iw1"
-                        "t069_147173_iw2"
-                        "t069_147173_iw3"
-                        "t069_147174_iw1"
-                        "t069_147174_iw2"
-                        "t069_147174_iw3"
-                        "t069_147175_iw1"
-                        "t069_147175_iw2"
-                        "t069_147175_iw3"
-                        "t069_147176_iw1"
-                        "t069_147176_iw2"
-                        "t069_147176_iw3"
-                        "t069_147177_iw1"
-                        "t069_147177_iw2"
-                        "t069_147177_iw3"
-                        "t069_147178_iw1"
-                        "t069_147178_iw2"
-                        "t069_147178_iw3")
-
-expected_dir=$1
-output_dir=$2
+declare -a burst_ids=("t069_147169_iw3"
+                      "t069_147170_iw1"
+                      "t069_147170_iw2"
+                      "t069_147170_iw3"
+                      "t069_147171_iw1"
+                      "t069_147171_iw2"
+                      "t069_147171_iw3"
+                      "t069_147172_iw1"
+                      "t069_147172_iw2"
+                      "t069_147172_iw3"
+                      "t069_147173_iw1"
+                      "t069_147173_iw2"
+                      "t069_147173_iw3"
+                      "t069_147174_iw1"
+                      "t069_147174_iw2"
+                      "t069_147174_iw3"
+                      "t069_147175_iw1"
+                      "t069_147175_iw2"
+                      "t069_147175_iw3"
+                      "t069_147176_iw1"
+                      "t069_147176_iw2"
+                      "t069_147176_iw3"
+                      "t069_147177_iw1"
+                      "t069_147177_iw2"
+                      "t069_147177_iw3"
+                      "t069_147178_iw1"
+                      "t069_147178_iw2"
+                      "t069_147178_iw3")
 
 for burst_id in "${burst_ids[@]}"; do
   echo "-------------------------------------"
-  echo "Comparing results for $burst_id"
-  docker run --rm -w /home/rtc_user \
-      -v $expected_dir:/home/rtc_user/expected_output_dir \
-      -v $output_dir:/home/rtc_user/output_dir \
-      -i --tty --entrypoint /bin/bash opera/rtc:beta_0.2 \
-      "-i" "-c" "python3 /home/rtc_user/OPERA/RTC/app/rtc_compare.py output_dir/$burst_id/rtc_product_v0.2.h5 expected_output_dir/$burst_id/rtc_product_v0.2.h5"
+  echo "Comparing results for ${burst_id}"
+  
+  burst_id_uppercase=${burst_id^^}
+  burst_id_replace_underscores=${burst_id_uppercase//_/-}
+  burst_id_replace_T=${burst_id_replace_underscores//T/}
+  burst_id_pattern="*_${burst_id_replace_T}_*.h5"
+  
+  output_file=$(ls ./delivery_3_gamma_0.3/output_dir/${burst_id}/${burst_id_pattern})
+  expected_file=$(ls ./delivery_3_gamma_0.3/expected_output_dir/${burst_id}/${burst_id_pattern})
+
+  python3 rtc_compare.py ${expected_file} ${output_file}
 done
 ```
 
-After giving the script a name, such as `rtc_compare_products.sh` and making it executable, you can compare all expected/actual products with the following command:
+After saving a copy of the script to `<RTC_DIR>` with a name such as `rtc_compare_products_gamma_0.3.sh`, and making it executable, you can compare all expected/actual products with the following command:
 
-`rtc_compare_products.sh <RTC_DIR>/delivery_2_beta_0.2/expected_output_dir <RTC_DIR>/delivery_2_beta_0.2/output_dir`
+`./rtc_compare_products_gamma_0.3.sh`
+
+Note that the local Python environment needs GDAL, NumPy and h5py installed in order to run `rtc_compare.py`.
 
 The rtc_compare.py script performs a number of checks on both the image layers and metadata for each burst-based set of products. All tests should be marked as `PASS`, or `WARNING` for some instances of metadata where we expect a mismatch between input file paths, time stamps etc...
 
 An example report for a single burst product is provided below.
 
 ```
--------------------------------
+-------------------------------------
 Comparing results for t069_147169_iw3
 *******************************************************
 ************      TESTING (HDF5 file)      ************
 *******************************************************
-*** file 1: output_dir/t069_147169_iw3/rtc_product_v0.2.h5
-*** file 2: expected_output_dir/t069_147169_iw3/rtc_product_v0.2.h5
+*** file 1: ./delivery_3_gamma_0.3/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_069-147169-IW3_v0.3.h5
+*** file 2: ./delivery_3_gamma_0.3/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_069-147169-IW3_v0.3.h5
 -------------------------------------------------------
 Checking the dataset.
-[PASS]   Dataset 1 of 47: //science/SENTINEL1/identification/productVersion
-[PASS]   Dataset 2 of 47: //science/SENTINEL1/RTC/metadata/processingInformation/inputs/demSource
-[PASS]   Dataset 3 of 47: //science/SENTINEL1/RTC/metadata/processingInformation/algorithms/demInterpolation
-[PASS]   Dataset 5 of 47: //science/SENTINEL1/RTC/grids/frequencyA/zeroDopplerTimeSpacing
-[PASS]   Dataset 6 of 47: //science/SENTINEL1/identification/isUrgentObservation
-[PASS]   Dataset 7 of 47: //science/SENTINEL1/RTC/metadata/processingInformation/algorithms/radiometricTerrainCorrection
-[PASS]   Dataset 8 of 47: //science/SENTINEL1/identification/burstID
-[PASS]   Dataset 9 of 47: //science/SENTINEL1/RTC/grids/frequencyA/listOfPolarizations
-[PASS]   Dataset 10 of 47: //science/SENTINEL1/RTC/metadata/orbit/referenceEpoch
-[PASS]   Dataset 11 of 47: //science/SENTINEL1/identification/processingType
-[PASS]   Dataset 12 of 47: //science/SENTINEL1/RTC/metadata/processingInformation/algorithms/RTCVersion
-[PASS]   Dataset 13 of 47: //science/SENTINEL1/RTC/grids/frequencyA/xCoordinateSpacing
-[PASS]   Dataset 14 of 47: //science/SENTINEL1/identification/diagnosticModeFlag
-[PASS]   Dataset 15 of 47: //science/SENTINEL1/RTC/grids/frequencyA/xCoordinates
-[PASS]   Dataset 17 of 47: //science/SENTINEL1/RTC/grids/frequencyA/faradayRotationFlag
-[PASS]   Dataset 18 of 47: //science/SENTINEL1/RTC/grids/frequencyA/yCoordinates
-[PASS]   Dataset 19 of 47: //science/SENTINEL1/RTC/metadata/processingInformation/inputs/l1SlcGranules
-[PASS]   Dataset 20 of 47: //science/SENTINEL1/RTC/metadata/orbit/interpMethod
-[PASS]   Dataset 21 of 47: //science/SENTINEL1/RTC/metadata/processingInformation/algorithms/S1ReaderVersion
-[PASS]   Dataset 22 of 47: //science/SENTINEL1/RTC/grids/frequencyA/polarizationOrientationFlag
-[PASS]   Dataset 23 of 47: //science/SENTINEL1/identification/zeroDopplerEndTime
-[PASS]   Dataset 24 of 47: //science/SENTINEL1/identification/productType
-[PASS]   Dataset 26 of 47: //science/SENTINEL1/RTC/grids/frequencyA/slantRangeSpacing
-[PASS]   Dataset 27 of 47: //science/SENTINEL1/RTC/grids/frequencyA/rangeBandwidth
-[PASS]   Dataset 28 of 47: //science/SENTINEL1/RTC/grids/frequencyA/projection
-[PASS]   Dataset 29 of 47: //science/SENTINEL1/RTC/metadata/orbit/velocity
-[PASS]   Dataset 30 of 47: //science/SENTINEL1/identification/listOfFrequencies
-[PASS]   Dataset 31 of 47: //science/SENTINEL1/identification/trackNumber
-[PASS]   Dataset 32 of 47: //science/SENTINEL1/RTC/metadata/orbit/position
-[PASS]   Dataset 33 of 47: //science/SENTINEL1/RTC/metadata/processingInformation/algorithms/geocoding
-[PASS]   Dataset 35 of 47: //science/SENTINEL1/RTC/metadata/orbit/orbitType
-[PASS]   Dataset 36 of 47: //science/SENTINEL1/identification/lookDirection
-[PASS]   Dataset 37 of 47: //science/SENTINEL1/identification/missionId
-[PASS]   Dataset 38 of 47: //science/SENTINEL1/identification/boundingPolygon
-[PASS]   Dataset 39 of 47: //science/SENTINEL1/RTC/metadata/orbit/time
-[PASS]   Dataset 40 of 47: //science/SENTINEL1/identification/absoluteOrbitNumber
-[PASS]   Dataset 41 of 47: //science/SENTINEL1/identification/zeroDopplerStartTime
-[PASS]   Dataset 42 of 47: //science/SENTINEL1/RTC/grids/frequencyA/layoverShadowMask
-[PASS]   Dataset 43 of 47: //science/SENTINEL1/RTC/grids/frequencyA/radiometricTerrainCorrectionFlag
-[PASS]   Dataset 44 of 47: //science/SENTINEL1/RTC/grids/frequencyA/centerFrequency
-[PASS]   Dataset 45 of 47: //science/SENTINEL1/identification/orbitPassDirection
-[PASS]   Dataset 46 of 47: //science/SENTINEL1/RTC/grids/frequencyA/yCoordinateSpacing
-[PASS]   Dataset 47 of 47: //science/SENTINEL1/identification/isGeocoded
+[PASS]   Dataset 1 of 51: //science/SENTINEL1/RTC/grids/frequencyA/slantRangeSpacing
+[PASS]   Dataset 2 of 51: //science/SENTINEL1/identification/boundingPolygon
+[PASS]   Dataset 3 of 51: //science/SENTINEL1/identification/absoluteOrbitNumber
+[PASS]   Dataset 4 of 51: //science/SENTINEL1/RTC/metadata/orbit/position
+[PASS]   Dataset 5 of 51: //science/SENTINEL1/identification/beamID
+[PASS]   Dataset 6 of 51: //science/SENTINEL1/identification/productType
+[PASS]   Dataset 7 of 51: //science/SENTINEL1/identification/project
+[PASS]   Dataset 9 of 51: //science/SENTINEL1/RTC/grids/frequencyA/xCoordinates
+[PASS]   Dataset 10 of 51: //science/SENTINEL1/RTC/grids/frequencyA/listOfPolarizations
+[PASS]   Dataset 12 of 51: //science/SENTINEL1/RTC/grids/frequencyA/rangeBandwidth
+[PASS]   Dataset 13 of 51: //science/SENTINEL1/RTC/grids/frequencyA/xCoordinateSpacing
+[PASS]   Dataset 14 of 51: //science/SENTINEL1/RTC/metadata/processingInformation/inputs/demSource
+[PASS]   Dataset 15 of 51: //science/SENTINEL1/identification/platform
+[PASS]   Dataset 16 of 51: //science/SENTINEL1/RTC/metadata/orbit/interpMethod
+[PASS]   Dataset 17 of 51: //science/SENTINEL1/identification/lookDirection
+[PASS]   Dataset 18 of 51: //science/SENTINEL1/identification/productID
+[PASS]   Dataset 19 of 51: //science/SENTINEL1/identification/sensor
+[PASS]   Dataset 20 of 51: //science/SENTINEL1/identification/productVersion
+[PASS]   Dataset 21 of 51: //science/SENTINEL1/identification/productLevel
+[PASS]   Dataset 22 of 51: //science/SENTINEL1/RTC/grids/frequencyA/projection
+[PASS]   Dataset 23 of 51: //science/SENTINEL1/RTC/metadata/orbit/orbitType
+[PASS]   Dataset 24 of 51: //science/SENTINEL1/RTC/metadata/processingInformation/algorithms/demInterpolation
+[PASS]   Dataset 25 of 51: //science/SENTINEL1/identification/isUrgentObservation
+[PASS]   Dataset 26 of 51: //science/SENTINEL1/identification/orbitPassDirection
+[PASS]   Dataset 28 of 51: //science/SENTINEL1/identification/trackNumber
+[PASS]   Dataset 29 of 51: //science/SENTINEL1/RTC/metadata/orbit/velocity
+[PASS]   Dataset 30 of 51: //science/SENTINEL1/identification/listOfFrequencies
+[PASS]   Dataset 31 of 51: //science/SENTINEL1/RTC/grids/frequencyA/yCoordinateSpacing
+[PASS]   Dataset 32 of 51: //science/SENTINEL1/RTC/grids/frequencyA/zeroDopplerTimeSpacing
+[PASS]   Dataset 34 of 51: //science/SENTINEL1/RTC/metadata/processingInformation/algorithms/geocoding
+[PASS]   Dataset 35 of 51: //science/SENTINEL1/RTC/metadata/processingInformation/inputs/l1SLCGranules
+[PASS]   Dataset 36 of 51: //science/SENTINEL1/identification/diagnosticModeFlag
+[PASS]   Dataset 38 of 51: //science/SENTINEL1/identification/zeroDopplerStartTime
+[PASS]   Dataset 39 of 51: //science/SENTINEL1/RTC/grids/frequencyA/yCoordinates
+[PASS]   Dataset 40 of 51: //science/SENTINEL1/RTC/grids/frequencyA/centerFrequency
+[PASS]   Dataset 41 of 51: //science/SENTINEL1/RTC/metadata/processingInformation/algorithms/radiometricTerrainCorrection
+[PASS]   Dataset 43 of 51: //science/SENTINEL1/identification/acquisitionMode
+[PASS]   Dataset 44 of 51: //science/SENTINEL1/identification/isGeocoded
+[PASS]   Dataset 45 of 51: //science/SENTINEL1/RTC/grids/frequencyA/radiometricTerrainCorrectionFlag
+[PASS]   Dataset 46 of 51: //science/SENTINEL1/RTC/metadata/orbit/time
+[PASS]   Dataset 47 of 51: //science/SENTINEL1/identification/softwareVersion
+[PASS]   Dataset 48 of 51: //science/SENTINEL1/identification/zeroDopplerEndTime
+[PASS]   Dataset 49 of 51: //science/SENTINEL1/RTC/metadata/orbit/referenceEpoch
+[PASS]   Dataset 50 of 51: //science/SENTINEL1/identification/burstID
+[PASS]   Dataset 51 of 51: //science/SENTINEL1/identification/processingType
 
 Checking the attributes.
 
@@ -218,23 +230,23 @@ HDF5 test summary:
 *******************************************************
 ************   TESTING (VH polarization)   ************
 *******************************************************
-*** file 1: output_dir/t069_147169_iw3/rtc_product_v0.2_VH.tif
-*** file 2: expected_output_dir/t069_147169_iw3/rtc_product_v0.2_VH.tif
+*** file 1: ./delivery_3_gamma_0.3/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_069-147169-IW3_v0.3_VH.tif
+*** file 2: ./delivery_3_gamma_0.3/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_069-147169-IW3_v0.3_VH.tif
 -------------------------------------------------------
 [PASS]  Comparing number of bands
 Comparing RTC-S1 bands...
-[PASS]       Band 1 - "
+[PASS]       Band 1 - RTC-S1 radar backscatter gamma0 (VH)"
 [PASS]  Comparing geotransform
 [PASS]  Comparing metadata
 *******************************************************
 ************   TESTING (VV polarization)   ************
 *******************************************************
-*** file 1: output_dir/t069_147169_iw3/rtc_product_v0.2_VV.tif
-*** file 2: expected_output_dir/t069_147169_iw3/rtc_product_v0.2_VV.tif
+*** file 1: ./delivery_3_gamma_0.3/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_069-147169-IW3_v0.3_VV.tif
+*** file 2: ./delivery_3_gamma_0.3/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_069-147169-IW3_v0.3_VV.tif
 -------------------------------------------------------
 [PASS]  Comparing number of bands
 Comparing RTC-S1 bands...
-[PASS]       Band 1 - "
+[PASS]       Band 1 - RTC-S1 radar backscatter gamma0 (VV)"
 [PASS]  Comparing geotransform
 [PASS]  Comparing metadata
 *******************************************************
@@ -247,3 +259,9 @@ Comparing RTC-S1 bands...
 ```
 
 For the Acceptance Test to pass, the "Overall results" section for each burst product should display `PASS` for all three test categories.
+
+# Known issues
+
+* When running the docker container, the local directory containing the runconfig must be mounted as docker volume without read-only permission set. This is because the SAS opens the runconfig file in `r+` mode (reading and writing). Typically, the runconfig should not be modified during PGE/SAS execution.
+* The file names assigned to output products by the SAS do not include the upper-case "T" in the burst ID. This has been included with burst-based products in the past.
+* The `--log` argument to the SAS container does not support including any path components (i.e. joined with "/"), since it takes this path and appends it to the burst ID for each per-burst log. This confuses the operating system when the SAS attempts to create the log file and results in an error. This makes it impossible to specify that logs should be written to anywhere else than the current working directory, which causes complications with write permissions if the `docker run` command tries to reassign the working directory (via `-w` flag).
