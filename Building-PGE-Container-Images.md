@@ -26,7 +26,10 @@ Within your home directory, copy (or append) the following contents to `~/.docke
 }
 ```
 
-Once added, run `docker login atifactory-fn.jpl.nasa.gov:16001`, and provide your Artifactory-FN username and password (typically the same as your JPL LDAP credentials). This will authenticate Docker to the Artifactory endpoint for pulling images, and the credentials should become cached locally so `docker login` does not need to be rerun before every build attempt.
+Once added, run `docker login atifactory-fn.jpl.nasa.gov:16001`, and provide your Artifactory-FN username and password (typically the same as your JPL LDAP credentials). This will authenticate Docker to the Artifactory endpoint for pulling images, and the credentials should become cached locally so `docker login` does not need to be rerun before every build attempt.  
+
+NOTE: When your jpl password changes the docker login will fail.  This is easily remedied by logging in as described above with your new password.
+
 
 ## Build Scripts Layout
 The Docker build scripts and configuration files are bundled with the opera-sds-pge repository, under the top-level `.ci` directory. At a high level, this directory contains the following sub-directories:
