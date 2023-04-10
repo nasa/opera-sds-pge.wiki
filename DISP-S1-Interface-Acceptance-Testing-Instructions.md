@@ -23,15 +23,13 @@ Once the `delivery_data_dolphin_fullframe.zip` file is downloaded to your local 
 
     cd ${DISP_DIR}; unzip delivery_data_dolphin_fullframe.zip
 
-TODO TODO TODO Update Below once data finishes downloading
+This will create a `delivery_data_dolphin_fullframe` directory within `${DISP_DIR}` containing the following files/directories:
 
-This will create a `delivery_cslc_s1_interface_0.1` directory within `${DISP_DIR}` containing the following files/directories:
-
-* expected_output/
-* input_data/
-* output_s1_cslc/
-* scratch_s1_cslc/
-* runconfig_cslc_t64_135524_iw2.yaml
+* algorithm_parameters.yaml
+* dynamic_ancillary/
+* golden_output/
+* input_slcs/
+* runconfig.yaml
 
 In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_interface_0.1` directory:
 
