@@ -44,17 +44,14 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
     `chmod ga+w output_s1_cslc/ scratch_s1_clsc/`
 
 
-# Executing the CSLC-S1 container on the sample datasets
+# Executing the DISP-S1 container on the sample datasets
 
-We're now ready to execute the CSLC-S1 Interface. Run the following the command to kick off execution with the test assets:
+We're now ready to execute the DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
 
-    docker run --rm -u 1000:1000 \
-      -w /home/compass_user \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig:/home/compass_user/runconfig:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface_0.1/input_data:/home/compass_user/input_data:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface_0.1/output_s1_cslc:/home/compass_user/output_s1_cslc \
-      -v <CSLC_DIR>/delivery_cslc_s1_interface_0.1/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
-      -i --tty opera/cslc_s1:interface_0.1 -- runconfig/cslc_s1.yaml
+    docker run --rm --user $(id -u):$(id -g) 
+        --volume ${DISP_DIR}:/work
+        opera-adt/disp-s1:0.1 dolphin run --pge runconfig.yaml
+
 
 
 Note that the interface delivery does not produce any console output until processing has completed. Execution should only take roughly 5-10 minutes. Once execution is complete, you should see `t64_135524_iw2_20220501_VV.slc` and `t64_135524_iw2_20220501_VV.json` files within the `<CSLC_DIR>/delivery_cslc_s1_interface_0.1/output_s1_cslc/output_s1_cslc/t64_135524_iw2/20220501` directory.
