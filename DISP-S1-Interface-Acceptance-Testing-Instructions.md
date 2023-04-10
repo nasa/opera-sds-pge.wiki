@@ -50,7 +50,7 @@ We're now ready to execute the DISP-S1 Interface. Run the following the command 
 
     docker run --rm --user $(id -u):$(id -g) 
         --volume ${DISP_DIR}:/work
-        opera-adt/disp-s1:0.1 dolphin run --pge runconfig.yaml
+        opera/disp-s1:0.1 dolphin run --pge runconfig.yaml
 
 
 
