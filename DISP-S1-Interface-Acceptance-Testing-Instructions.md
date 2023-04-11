@@ -9,7 +9,8 @@ Once you have access, the container tarball delivery is available under `general
 Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r2/interface/delivery_data_dolphin_fullframe.zip`.
 
 Download both files to a location on your local machine. This location will be referred to throughout this instructions as `${DISP_DIR}`
-Note that the sample data is quite large, so the download from AF can take some time. 
+
+Note that the sample data is quite large, so the download from AF can take some time.
 
 # Loading the image into Docker
 
@@ -83,7 +84,7 @@ For example, if the SAS was run using the example command above and the result i
         /dolphin/scripts/release/validate_product.py \
         golden_output/20180101_20180716.unw.nc output/20180101_20180716.unw.nc
 
-The validate_product.py program took less than a minute to run and produced some informational messages while exeucting.
+The validate_product.py program took less than a minute to run and produced some informational messages while executing.
 
 The last message displayed should show that the output and expected files match:
 
