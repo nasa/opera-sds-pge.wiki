@@ -31,18 +31,6 @@ This will create a `delivery_data_dolphin_fullframe` directory within `${DISP_DI
 * input_slcs/
 * runconfig.yaml
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_interface_0.1` directory:
-
-* Create a directory named `runconfig`, and copy and rename the existing runconfig YAML file into it:
-
-    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig`
-
-    `cp <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig_cslc_t64_135524_iw2.yaml <CSLC_DIR>/delivery_cslc_s1_interface_0.1/runconfig/cslc_s1.yaml`
-
-* Make sure the output and scratch directories have write permissions set
-
-    `chmod ga+w output_s1_cslc/ scratch_s1_clsc/`
-
 
 # Executing the DISP-S1 container on the sample datasets
 
@@ -52,9 +40,16 @@ We're now ready to execute the DISP-S1 Interface. Run the following the command 
         --volume ${DISP_DIR}:/work
         opera/disp-s1:0.1 dolphin run --pge runconfig.yaml
 
+Execution took 13 hours on opera-dev-pge.
+
+When the docker run is finished, a scratch/ and output/ directory will have been created.
+
+-rw-r--r-- 1 dinglish cloud-user 160166606 Apr 11 10:23 20180101_20180716.unw.nc
+drwxr-xr-x 2 dinglish cloud-user      4096 Apr 11 10:29 compressed_slcs
+-rw-r--r-- 1 dinglish cloud-user     17271 Apr 11 10:29 pge_logfile.log
 
 
-Note that the interface delivery does not produce any console output until processing has completed. Execution should only take roughly 5-10 minutes. Once execution is complete, you should see `t64_135524_iw2_20220501_VV.slc` and `t64_135524_iw2_20220501_VV.json` files within the `<CSLC_DIR>/delivery_cslc_s1_interface_0.1/output_s1_cslc/output_s1_cslc/t64_135524_iw2/20220501` directory.
+
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
