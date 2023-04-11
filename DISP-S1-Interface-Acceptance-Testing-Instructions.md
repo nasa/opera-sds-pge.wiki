@@ -40,7 +40,19 @@ We're now ready to execute the DISP-S1 Interface. Run the following the command 
         --volume ${DISP_DIR}:/work
         opera/disp-s1:0.1 dolphin run --pge runconfig.yaml
 
-Execution took 13 hours on opera-dev-pge.
+The docker container will output progress messages as it runs, e.g.:
+
+[2023-04-10 21:40:59] INFO     Found SLC files from 27 bursts      s1_disp.py:61
+...
+
+
+Execution took nearly 13 hours on opera-dev-pge:
+
+[2023-04-11 10:29:52] INFO     Total elapsed time for                _log.py:114
+                               dolphin.workflows.s1_disp.run :
+                               768.88 minutes (46132.66 seconds)
+                      INFO     Maximum memory usage: 6.74 GB      _cli_run.py:58
+
 
 When the docker run is finished, a scratch/ and output/ directory will have been created.
 
