@@ -1,10 +1,10 @@
-This page contains instructions for performing Acceptance Testing for the CSLC-S1 Gamma delivery from the OPERA-ADT team. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-pge-ci-ol8 AWS machine allows for significantly faster downloads from Artifactory.
+This page contains instructions for performing Acceptance Testing for the CSLC-S1 Gamma delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Gamma release, currently **v4.1**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-pge-ci-ol8 AWS machine allows for significantly faster downloads from Artifactory.
 
 # Acquiring the CSLC-S1 Gamma Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/dockerimg_cslc_s1_gamma_0.1.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/delivery_cslc_s1_gamma_0.1.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/documents`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.1/gamma/dockerimg_cslc_s1_gamma_0.2.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/delivery_cslc_s1_gamma_0.1.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/documents`.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<CSLC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
@@ -13,9 +13,9 @@ Note that the sample data is quite large, so the download from AF can take some 
 
 The first step in running the CSLC-S1 image is to load it into Docker via the following command:
 
-    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_gamma_0.1.tar
+    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_gamma_0.2.tar
 
-This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `gamma_0.1`. 
+This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `gamma_0.2`. 
 
 # Preparing the test data
 
@@ -86,7 +86,7 @@ We're now ready to execute the CSLC-S1 Gamma. Run the following the command to k
       -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/input_data:/home/compass_user/input_data:ro \
       -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/output_s1_cslc:/home/compass_user/output_s1_cslc \
       -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
-      -i --tty opera/cslc_s1:gamma_0.1 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_gamma.yaml
+      -i --tty opera/cslc_s1:gamma_0.2 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_gamma.yaml
 
 
 Execution should only take roughly 120 minutes. Once execution is complete, you should see 28 sub-directories within the `scratch_s1_cslc/output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains a single `.h5` file for the burst and a single `.png` for the "browse" preview image.
@@ -139,7 +139,7 @@ for burst_id in "${burst_ids[@]}"; do
   docker run --rm -u $(id -u):$(id -g) -it \
     -v $(pwd)/delivery_cslc_s1_gamma_0.1/expected_output_dir:/home/compass_user/expected_output_dir:ro \
     -v $(pwd)/delivery_cslc_s1_gamma_0.1/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
-    opera/cslc_s1:gamma_0.1 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
+    opera/cslc_s1:gamma_0.2 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
     -r /home/compass_user/expected_output_dir/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -p CSLC
@@ -147,9 +147,9 @@ done
 
 ```
 
-After giving the script a name, such as `cslc_compare_products_gamma_0.1.sh` and making it executable, you can compare all expected/actual products with the following command. The script must also be stored within `<CSLC_DIR>`. 
+After giving the script a name, such as `cslc_compare_products_gamma_0.2.sh` and making it executable, you can compare all expected/actual products with the following command. The script must also be stored within `<CSLC_DIR>`. 
 
-    <CSLC_DIR>/cslc_compare_products_gamma_0.1.sh 
+    <CSLC_DIR>/cslc_compare_products_gamma_0.2.sh 
 
 A similar console output should be returned for each of the burst products:
 
@@ -167,3 +167,4 @@ The expected results for this Acceptance Test are to see the `All CSLC product c
 # Known issues
 
 * This delivery utilizes the [RAiDER](https://github.com/dbekaert/RAiDER) library as a dependency within the container, and this library will by default [output its log file to the current working directory](https://github.com/dbekaert/RAiDER/blob/dev/tools/RAiDER/logger.py#L17) set by the container (either by default or via the -w argument). This causes permission issues when trying to set the working directory to areas other than a scratch directory or location with write permissions set (such as `/home/compass_user`). This logging location should be set by COMPASS to use the designated scratch directory set by the runconfig.
+* For the 4.1 point delivery, we are still waiting on a new set of expected outputs. With the expected outputs from v4.0, all raster array comparisons are expected to fail.
