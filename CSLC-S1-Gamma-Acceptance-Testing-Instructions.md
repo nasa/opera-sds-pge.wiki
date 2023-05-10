@@ -4,9 +4,9 @@ This page contains instructions for performing Acceptance Testing for the CSLC-S
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.1/gamma/dockerimg_cslc_s1_gamma_0.2.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/delivery_cslc_s1_gamma_0.1.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/documents`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.1/gamma/dockerimg_cslc_s1_gamma_0.2.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/delivery_cslc_s1_gamma_0.1.zip`, but for the current release **the expected outputs are in a separate archive** under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.1/gamma/delivery_cslc_s1_gamma_0.2.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/documents`.
 
-Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<CSLC_DIR>`
+Download all archives to a location on your local machine. This location will be referred to throughout this instructions as `<CSLC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
 
 # Loading the image into Docker
@@ -23,7 +23,7 @@ Once the `delivery_cslc_s1_gamma_0.1.zip` file is downloaded to your local machi
 
     cd <CSLC_DIR>; unzip delivery_cslc_s1_gamma_0.1.zip
 
-This will create a `delivery_cslc_s1_gamma_0.1.zip` directory within `<CSLC_DIR>` containing the following files/directories:
+This will create a `delivery_cslc_s1_gamma_0.1` directory within `<CSLC_DIR>` containing the following files/directories:
 
     * expected_output_dir/
       |_ t064_135518_iw1/
@@ -41,13 +41,27 @@ This will create a `delivery_cslc_s1_gamma_0.1.zip` directory within `<CSLC_DIR>
     * scratch_s1_cslc/
     * runconfig_cslc_gamma.yaml
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_gamma_0.1` directory:
+Once the `delivery_cslc_s1_gamma_0.2.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
+
+    cd <CSLC_DIR>; unzip delivery_cslc_s1_gamma_0.2.zip
+
+This will create a `delivery_cslc_s1_gamma_0.2` directory within `<CSLC_DIR>` containing the following files/directories:
+
+    * expected_output_dir/
+      |_ t064_135518_iw1/
+         |_ 20220501/
+            |_ t064_135518_iw1_20220501.h5
+            |_ static_layers_t064_135518_iw1.h5
+            |_ t064_135518_iw1_20220501.png
+      |_ <Additional per-burst directories with similar structure>
+
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_gamma_0.2` directory:
 
 * Create a directory named `runconfig`, and copy and rename the existing runconfig YAML file into it:
 
-    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig`
+    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/runconfig`
 
-    `cp <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig_cslc_gamma.yaml <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig/runconfig_cslc_gamma.yaml`
+    `cp <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig_cslc_gamma.yaml <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/runconfig/runconfig_cslc_gamma.yaml`
 
 * In the copied version of the runconfig, modify the following sections to change relative paths for `input_data` to the absolute path:
 
@@ -71,10 +85,23 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
       burst_database_file: /home/compass_user/input_data/opera_burst_database_deploy_2022_1212.sqlite3
 ```
 
+Also make sure static layer generation is enabled by setting the `rdr2geo` field to `True` under the `processing` section of the SAS config:
+
+```
+      processing:
+          polarization: co-pol
+          ...
+          rdr2geo:
+              enabled: True  # Set this flag to True to enable static layer generation
+```
+
+* Move the `input_data`, `output_s1_slc` and `scratch_s1_slc` directories from `delivery_cslc_s1_gamma_0.1` to `delivery_cslc_s1_gamma_0.2`:
+
+    `mv <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/{input_data,output_s1_slc,scratch_s1_slc} <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/`
+
 * Make sure the output and scratch directories have write permissions set
 
     `chmod ga+w output_s1_cslc/ scratch_s1_clsc/`
-
 
 # Executing the CSLC-S1 container on the sample datasets
 
@@ -82,21 +109,21 @@ We're now ready to execute the CSLC-S1 Gamma. Run the following the command to k
 
     docker run --rm -u $(id -u):$(id -g) \
       -w /home/compass_user/scratch_s1_cslc \
-      -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/runconfig:/home/compass_user/runconfig:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/input_data:/home/compass_user/input_data:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/output_s1_cslc:/home/compass_user/output_s1_cslc \
-      -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
+      -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/runconfig:/home/compass_user/runconfig:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/input_data:/home/compass_user/input_data:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/output_s1_cslc:/home/compass_user/output_s1_cslc \
+      -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
       -i --tty opera/cslc_s1:gamma_0.2 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_gamma.yaml
 
 
-Execution should only take roughly 120 minutes. Once execution is complete, you should see 28 sub-directories within the `scratch_s1_cslc/output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains a single `.h5` file for the burst and a single `.png` for the "browse" preview image.
+Execution should only take roughly 120 minutes. Once execution is complete, you should see 28 sub-directories within the `scratch_s1_cslc/output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains an `.h5` file for the burst, an `.h5` file for the static layers, and a single `.png` for the "browse" preview image.
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
 
 Copy the set of output files generated within the `scratch_s1_cslc/output_s1_cslc` to the top-level `output_s1_cslc` directory:
 
-    cp -r <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/scratch_s1_cslc/output_s1_cslc/* <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/output_s1_cslc
+    cp -r <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/scratch_s1_cslc/output_s1_cslc/* <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/output_s1_cslc
 
 The following shell script can be used to automated the comparisons across all burst-based products:
 
@@ -135,14 +162,22 @@ declare -a burst_ids=(  "t064_135518_iw1"
 for burst_id in "${burst_ids[@]}"; do
   echo "-------------------------------------"
   echo "Comparing results for ${burst_id}"
-    
+
   docker run --rm -u $(id -u):$(id -g) -it \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.1/expected_output_dir:/home/compass_user/expected_output_dir:ro \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.1/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
+    -v $(pwd)/delivery_cslc_s1_gamma_0.2/expected_output_dir:/home/compass_user/expected_output_dir:ro \
+    -v $(pwd)/delivery_cslc_s1_gamma_0.2/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
     opera/cslc_s1:gamma_0.2 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
     -r /home/compass_user/expected_output_dir/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -p CSLC
+
+  docker run --rm -u $(id -u):$(id -g) -it \
+    -v $(pwd)/delivery_cslc_s1_gamma_0.2/expected_output_dir:/home/compass_user/expected_output_dir:ro \
+    -v $(pwd)/delivery_cslc_s1_gamma_0.2/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
+    opera/cslc_s1:gamma_0.2 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
+    -r /home/compass_user/expected_output_dir/${burst_id}/20220501/static_layers_${burst_id}.h5 \
+    -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/static_layers_${burst_id}.h5 \
+    -p static_layers
 done
 
 ```
@@ -160,11 +195,15 @@ A similar console output should be returned for each of the burst products:
     Comparing raster arrays...
     All CSLC product checks have passed
     All CSLC metadata checks have passed
+    Comparing static_layers projection ...
+    Comparing geo transform arrays ...
+    Comparing raster arrays...
+    All CSLC product checks have passed
+    All CSLC metadata checks have passed
     ...
 
-The expected results for this Acceptance Test are to see the `All CSLC product checks have passed` and `All CSLC metadata checks have passed` messages returned from the validation script for each burst product. If any actual results differ, the output products from the Acceptance Test, as well as the results of the comparison script should be provided to ADT for diagnostics.
+The expected results for this Acceptance Test are to see the `All CSLC product checks have passed` and `All CSLC metadata checks have passed` messages returned from the validation script for each burst product and for each static layers product. If any actual results differ, the output products from the Acceptance Test, as well as the results of the comparison script should be provided to ADT for diagnostics.
 
 # Known issues
 
 * This delivery utilizes the [RAiDER](https://github.com/dbekaert/RAiDER) library as a dependency within the container, and this library will by default [output its log file to the current working directory](https://github.com/dbekaert/RAiDER/blob/dev/tools/RAiDER/logger.py#L17) set by the container (either by default or via the -w argument). This causes permission issues when trying to set the working directory to areas other than a scratch directory or location with write permissions set (such as `/home/compass_user`). This logging location should be set by COMPASS to use the designated scratch directory set by the runconfig.
-* For the 4.1 point delivery, we are still waiting on a new set of expected outputs. With the expected outputs from v4.0, all raster array comparisons are expected to fail.
