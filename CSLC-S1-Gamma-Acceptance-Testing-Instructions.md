@@ -164,16 +164,16 @@ for burst_id in "${burst_ids[@]}"; do
   echo "Comparing results for ${burst_id}"
 
   docker run --rm -u $(id -u):$(id -g) -it \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.2/expected_output_dir:/home/compass_user/expected_output_dir:ro \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.2/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
+    -v $(pwd)/delivery_cslc_s1_gamma_0.2.1/expected_output_dir:/home/compass_user/expected_output_dir:ro \
+    -v $(pwd)/delivery_cslc_s1_gamma_0.2.1/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
     opera/cslc_s1:gamma_0.2 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
     -r /home/compass_user/expected_output_dir/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -p CSLC
 
   docker run --rm -u $(id -u):$(id -g) -it \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.2/expected_output_dir:/home/compass_user/expected_output_dir:ro \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.2/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
+    -v $(pwd)/delivery_cslc_s1_gamma_0.2.1/expected_output_dir:/home/compass_user/expected_output_dir:ro \
+    -v $(pwd)/delivery_cslc_s1_gamma_0.2.1/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
     opera/cslc_s1:gamma_0.2 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
     -r /home/compass_user/expected_output_dir/${burst_id}/20220501/static_layers_${burst_id}.h5 \
     -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/static_layers_${burst_id}.h5 \
@@ -182,9 +182,9 @@ done
 
 ```
 
-After giving the script a name, such as `cslc_compare_products_gamma_0.2.sh` and making it executable, you can compare all expected/actual products with the following command. The script must also be stored within `<CSLC_DIR>`. 
+After giving the script a name, such as `cslc_compare_products_gamma_0.2.1.sh` and making it executable, you can compare all expected/actual products with the following command. The script must also be stored within `<CSLC_DIR>`. 
 
-    <CSLC_DIR>/cslc_compare_products_gamma_0.2.sh 
+    <CSLC_DIR>/cslc_compare_products_gamma_0.2.1.sh 
 
 A similar console output should be returned for each of the burst products:
 
