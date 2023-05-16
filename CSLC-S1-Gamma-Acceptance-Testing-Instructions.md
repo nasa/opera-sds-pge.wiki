@@ -1,10 +1,10 @@
-This page contains instructions for performing Acceptance Testing for the CSLC-S1 Gamma delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Gamma release, currently **v4.1**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-pge-ci-ol8 AWS machine allows for significantly faster downloads from Artifactory.
+This page contains instructions for performing Acceptance Testing for the CSLC-S1 Gamma delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Gamma release, currently **v4.2**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-pge-ci-ol8 AWS machine allows for significantly faster downloads from Artifactory.
 
 # Acquiring the CSLC-S1 Gamma Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.1/gamma/dockerimg_cslc_s1_gamma_0.2.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/delivery_cslc_s1_gamma_0.1.zip`, but for the current release **the expected outputs are in a separate archive** under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.1/gamma/delivery_cslc_s1_gamma_0.2.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/documents`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.2/gamma/dockerimg_cslc_s1_gamma_0.2.1.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/delivery_cslc_s1_gamma_0.1.zip`, but for the current release **the expected outputs are in a separate archive** under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.1/gamma/delivery_cslc_s1_gamma_0.2.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/documents`.
 
 Download all archives to a location on your local machine. This location will be referred to throughout this instructions as `<CSLC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
@@ -13,9 +13,9 @@ Note that the sample data is quite large, so the download from AF can take some 
 
 The first step in running the CSLC-S1 image is to load it into Docker via the following command:
 
-    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_gamma_0.2.tar
+    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_gamma_0.2.1.tar
 
-This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `gamma_0.2`. 
+This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `gamma_0.2.1`. 
 
 # Preparing the test data
 
@@ -113,10 +113,10 @@ We're now ready to execute the CSLC-S1 Gamma. Run the following the command to k
       -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/input_data:/home/compass_user/input_data:ro \
       -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/output_s1_cslc:/home/compass_user/output_s1_cslc \
       -v <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
-      -i --tty opera/cslc_s1:gamma_0.2 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_gamma.yaml
+      -i --tty opera/cslc_s1:gamma_0.2.1 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_gamma.yaml
 
 
-Execution should only take roughly 120 minutes. Once execution is complete, you should see 28 sub-directories within the `scratch_s1_cslc/output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains an `.h5` file for the burst, an `.h5` file for the static layers, and a single `.png` for the "browse" preview image.
+Execution should take roughly 120 minutes. Once execution is complete, you should see 28 sub-directories within the `scratch_s1_cslc/output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains an `.h5` file for the burst, an `.h5` file for the static layers, and a single `.png` for the "browse" preview image.
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
