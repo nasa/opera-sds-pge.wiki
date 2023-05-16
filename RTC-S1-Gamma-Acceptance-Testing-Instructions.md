@@ -1,10 +1,10 @@
-This page contains instructions for performing Acceptance Testing for the RTC-S1 Gamma delivery from the OPERA-ADT team. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-pge-ci-ol8 AWS machine allows for significantly faster downloads from Artifactory.
+This page contains instructions for performing Acceptance Testing for the RTC-S1 Gamma delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Gamma release, currently **v3.1**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
 
 # Acquiring the RTC-S1 Gamma Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3/gamma/dockerimg_rtc_gamma_0.3.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3/gamma/delivery_3_gamma_0.3.zip`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3.1/gamma/dockerimg_rtc_gamma_0.3.1.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3/gamma/delivery_3_gamma_0.3.zip`.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<RTC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
@@ -13,13 +13,13 @@ Note that the sample data is quite large, so the download from AF can take some 
 
 The first step in running the RTC-S1 image is to load it into Docker via the following command:
 
-    docker load -i <RTC_DIR>/dockerimg_rtc_gamma_0.3.tar
+    docker load -i <RTC_DIR>/dockerimg_rtc_gamma_0.3.1.tar
 
-This should add the Docker image to your local repository with the name `opera/rtc` and the tag `gamma_0.3`. 
+This should add the Docker image to your local repository with the name `opera/rtc` and the tag `gamma_0.3.1`. 
 
 # Preparing the test data
 
-Once the `delivery_2_gamma_0.3.zip` file is downloaded to your local machine, unpack it to `<RTC_DIR>`:
+Once the `delivery_3_gamma_0.3.zip` file is downloaded to your local machine, unpack it to `<RTC_DIR>`:
 
     cd <RTC_DIR>; unzip delivery_3_gamma_0.3.zip
 
@@ -69,7 +69,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 * Make sure the runconfig, output and scratch directories have write permissions set
 
-    `chmod ga+w runconfig/ output_dir/ scratch_dir/`
+    `chmod ga+w runconfig/rtc_s1_gamma.yaml output_dir/ scratch_dir/`
 
 # Executing the RTC-S1 container on the sample datasets
 
@@ -81,11 +81,11 @@ We're now ready to execute the RTC-S1 Gamma. Run the following the command to ki
       -v <RTC_DIR>/delivery_3_gamma_0.3/input_dir:/home/rtc_user/input_dir:ro \
       -v <RTC_DIR>/delivery_3_gamma_0.3/output_dir:/home/rtc_user/output_dir \
       -v <RTC_DIR>/delivery_3_gamma_0.3/scratch_dir:/home/rtc_user/scratch_dir \
-      -i --tty opera/rtc:gamma_0.3 "sh -ci rtc_s1.py /home/rtc_user/runconfig/rtc_s1_gamma.yaml" 2>&1 | tee <RTC_DIR>/rtc_at.log
+      -i --tty opera/rtc:gamma_0.3.1 rtc_s1.py /home/rtc_user/runconfig/rtc_s1_gamma.yaml 2>&1 | tee <RTC_DIR>/rtc_at.log
 
 Note that for the Gamma release, the mounted `runconfig` directory **must not** be configured with the read-only flag (`:ro`). This is because the SAS attempts to read the RunConfig file in `r+` mode.
 
-Running on the OPERA PGE Dev/CI machine, execution on all bursts took roughly 150 minutes. Once execution is complete, you should see a number of directories within the `<RTC_DIR>/delivery_3_gamma_0.3/output_dir/` directory, one for each burst ID processed. There should be 28 sub-directories, each containing several output products:
+Running on the OPERA PGE Dev machine, execution on all bursts took roughly 115 minutes. Once execution is complete, you should see a number of directories within the `<RTC_DIR>/delivery_3_gamma_0.3/output_dir/` directory, one for each burst ID processed. There should be 28 sub-directories, each containing several output products:
 
 * `OPERA_L2_RTC-S1_<BURST-ID>_v0.3.h5` : HDF5 file containing the metadata for the product(s)
 * `OPERA_L2_RTC-S1_<BURST-ID>_v0.3_VH.tif` : GeoTIFF containing the RTC raster layer for the VH polarization channel
@@ -152,9 +152,9 @@ for burst_id in "${burst_ids[@]}"; do
 done
 ```
 
-After saving a copy of the script to `<RTC_DIR>` with a name such as `rtc_compare_products_gamma_0.3.sh`, and making it executable, you can compare all expected/actual products with the following command:
+After saving a copy of the script to `<RTC_DIR>` with a name such as `rtc_compare_products_gamma_0.3.1.sh`, and making it executable, you can compare all expected/actual products with the following command:
 
-`./rtc_compare_products_gamma_0.3.sh`
+`./rtc_compare_products_gamma_0.3.1.sh`
 
 Note that the local Python environment needs GDAL, NumPy and h5py installed in order to run `rtc_compare.py`.
 
