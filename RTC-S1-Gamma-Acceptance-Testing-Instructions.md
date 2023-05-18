@@ -4,7 +4,7 @@ This page contains instructions for performing Acceptance Testing for the RTC-S1
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3.1/gamma/dockerimg_rtc_gamma_0.3.1.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3/gamma/delivery_3_gamma_0.3.zip`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3.1/gamma/dockerimg_rtc_gamma_0.3.1.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3/gamma/delivery_3_gamma_0.3.zip`,  but for the current release **the expected outputs are in a separate archive** under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3.1/gamma/expected_output_dir_3.1_gamma_0.3.1.zip`.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<RTC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
@@ -30,7 +30,17 @@ This will create a `delivery_3_gamma_0.3` directory within `<RTC_DIR>` containin
       |_ dem.tif
       |_ S1B_IW_SLC__1SDV_20180504T104507_20180504T104535_010770_013AEE_919F.zip
       |_ S1B_OPER_AUX_POEORB_OPOD_20180524T110543_V20180503T225942_20180505T005942.EOF
-    - expected_output_dir/
+    - expected_output_dir/  # Ignore this version
+    - rtc_s1_gamma.yaml
+    - scratch_dir/
+
+Once the `expected_output_dir_3.1_gamma_0.3.1.zip` file is downloaded to your local machine, unpack it to `<RTC_DIR>`:
+
+    cd <RTC_DIR>; unzip expected_output_dir_3.1_gamma_0.3.1.zip
+
+This will create a `expected_output_dir` directory within `<RTC_DIR>` containing the following files/directories:
+
+    * expected_output_dir/
       |_ log_docker.log
       |_ t069_147169_iw3
          |_ OPERA_L2_RTC-S1_069-147169-IW3_v0.3_incidence_angle.tif
@@ -44,9 +54,6 @@ This will create a `delivery_3_gamma_0.3` directory within `<RTC_DIR>` containin
          |_ OPERA_L2_RTC-S1_069-147169-IW3_v0.3.png
       |_ t069_147169_iw3.log_docker.log
       |_ <additional subdirs and log files for each burst from the input SLC>
-    - output_dir/
-    - rtc_s1_gamma.yaml
-    - scratch_dir/
 
 In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_3_gamma_0.3` directory:
 
@@ -66,6 +73,10 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
         product_id: OPERA_L2_RTC-S1_{burst_id}
         ...
 ```
+
+* Move the `expected_output_dir` extracted from `unzip expected_output_dir_3.1_gamma_0.3.1.zip` into the `delivery_3_gamma_0.3` directory:
+
+    `mv <RTC_DIR>/expected_output_dir <RTC_DIR>/delivery_3_gamma_0.3/`
 
 * Make sure the runconfig, output and scratch directories have write permissions set
 
