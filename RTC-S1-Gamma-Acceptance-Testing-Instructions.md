@@ -6,7 +6,7 @@ The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN acce
 
 Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3.1/gamma/dockerimg_rtc_gamma_0.3.1.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3/gamma/delivery_3_gamma_0.3.zip`,  but for the current release **the expected outputs are in a separate archive** under `general/gov/nasa/jpl/opera/adt/rtc_s1/r3.1/gamma/expected_output_dir_3.1_gamma_0.3.1.zip`.
 
-Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<RTC_DIR>`
+Download all images/archives to a location on your local machine. This location will be referred to throughout this instructions as `<RTC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
 
 # Loading the image into Docker
