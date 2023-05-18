@@ -4,7 +4,7 @@ This page contains instructions for performing Acceptance Testing for the CSLC-S
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.2/gamma/dockerimg_cslc_s1_gamma_0.2.1.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/delivery_cslc_s1_gamma_0.1.zip`, but for the current release **the expected outputs are in a separate archive** under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.1/gamma/delivery_cslc_s1_gamma_0.2.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/documents`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.2/gamma/dockerimg_cslc_s1_gamma_0.2.1.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/delivery_cslc_s1_gamma_0.1.zip`, but for the current release **the expected outputs are in a separate archive** under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4.2/gamma/expected_output_dir_cslc_s1_gamma_0.2.1.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r4/gamma/documents`.
 
 Download all archives to a location on your local machine. This location will be referred to throughout this instructions as `<CSLC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
@@ -41,11 +41,11 @@ This will create a `delivery_cslc_s1_gamma_0.1` directory within `<CSLC_DIR>` co
     * scratch_s1_cslc/
     * runconfig_cslc_gamma.yaml
 
-Once the `delivery_cslc_s1_gamma_0.2.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
+Once the `expected_output_dir_cslc_s1_gamma_0.2.1.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
 
-    cd <CSLC_DIR>; unzip delivery_cslc_s1_gamma_0.2.zip
+    cd <CSLC_DIR>; unzip expected_output_dir_cslc_s1_gamma_0.2.1.zip
 
-This will create a `delivery_cslc_s1_gamma_0.2` directory within `<CSLC_DIR>` containing the following files/directories:
+This will create a `expected_output_dir` directory within `<CSLC_DIR>` containing the following files/directories:
 
     * expected_output_dir/
       |_ t064_135518_iw1/
@@ -95,9 +95,17 @@ Also make sure static layer generation is enabled by setting the `rdr2geo` field
               enabled: True  # Set this flag to True to enable static layer generation
 ```
 
+* Create a `delivery_cslc_s1_gamma_0.2` directory under `<CSLC_DIR>`
+
+    `mkdir <CSLC_DIR>/delivery_cslc_s1_gamma_0.2`
+
 * Move the `input_data`, `output_s1_slc` and `scratch_s1_slc` directories from `delivery_cslc_s1_gamma_0.1` to `delivery_cslc_s1_gamma_0.2`:
 
     `mv <CSLC_DIR>/delivery_cslc_s1_gamma_0.1/{input_data,output_s1_slc,scratch_s1_slc} <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/`
+
+* Move the `expected_output_dir` extracted from `expected_output_dir_cslc_s1_gamma_0.2.1.zip` into the `delivery_cslc_s1_gamma_0.2` directory:
+
+    `mv <CSLC_DIR>/expected_output_dir <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/`
 
 * Make sure the output and scratch directories have write permissions set
 
