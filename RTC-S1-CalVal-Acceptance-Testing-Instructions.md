@@ -1,0 +1,295 @@
+This page contains instructions for performing Acceptance Testing for the RTC-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently **v4.0**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
+
+# Acquiring the RTC-S1 CalVal Docker Image
+
+The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
+
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r4/calval/dockerimg_rtc_calval_0.4.0.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r4/calval/delivery_4_calval_0.4.zip`.
+
+Download all images/archives to a location on your local machine. This location will be referred to throughout this instructions as `<RTC_DIR>` 
+
+# Loading the image into Docker
+
+The first step in running the RTC-S1 image is to load it into Docker via the following command:
+
+    docker load -i <RTC_DIR>/dockerimg_rtc_calval_0.4.0.tar
+
+This should add the Docker image to your local repository with the name `opera/rtc` and the tag `calval_0.4.0`. 
+
+# Preparing the test data
+
+Once the `delivery_4_calval_0.4.zip` file is downloaded to your local machine, unpack it to `<RTC_DIR>`:
+
+    cd <RTC_DIR>; unzip delivery_4_calval_0.4.zip
+
+This will create a `delivery_4_calval_0.4` directory within `<RTC_DIR>` containing the following files/directories:
+
+    - input_dir/
+      |_ opera_burst_database_deploy_2022_1212.sqlite3
+      |_ dem.tif
+      |_ S1B_IW_SLC__1SDV_20180504T104507_20180504T104535_010770_013AEE_919F.zip
+      |_ S1B_OPER_AUX_POEORB_OPOD_20180524T110543_V20180503T225942_20180505T005942.EOF
+    - expected_output_dir/
+      |_ t069_147169_iw3
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_incidence_angle.tif
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_layover_shadow_mask.tif
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_local_incidence_angle.tif
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_nlooks.tif
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_rtc_anf_gamma0_to_beta0.tif
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VH.tif
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VV.tif
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4.h5
+         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4.png
+      |_ <additional subdirs and log files for each burst from the input SLC>
+    - rtc_s1.yaml
+    - scratch_dir/
+    - output_dir/
+
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_4_calval_0.4` directory:
+
+* Create a directory named `runconfig`, and copy the existing runconfig YAML file into it:
+
+    `mkdir -p <RTC_DIR>/delivery_4_calval_0.4/runconfig`
+
+    `cp <RTC_DIR>/delivery_4_calval_0.4/rtc_s1.yaml <RTC_DIR>/delivery_4_calval_0.4/runconfig/rtc_s1.yaml`
+
+* Modify the copied runconfig to point the input products to the location we will be mounting to within the container (**/home/rtc_user/input_dir**). The sections of the `input_file_group` should be modified to match the following:
+
+```
+    input_file_group:
+          safe_file_path: [/home/rtc_user/input_dir/S1B_IW_SLC__1SDV_20180504T104507_20180504T104535_010770_013AEE_919F.zip]
+          orbit_file_path: [/home/rtc_user/input_dir/S1B_OPER_AUX_POEORB_OPOD_20180524T110543_V20180503T225942_20180505T005942.EOF]
+          burst_id:
+
+      static_ancillary_file_group:
+          burst_database_file: /home/rtc_user/input_dir/opera_burst_database_deploy_2022_1212.sqlite3
+
+      dynamic_ancillary_file_group:
+          dem_file: /home/rtc_user/input_dir/dem.tif
+```
+
+* Modify the copied runconfig to point the `product_path` value under `product_group` to "output_dir". This is required since we will invoking the SAS image using a different working directory than its default. The `product_path` section of the RunConfig should be modified to match the following:
+
+```
+    product_group:
+        product_path: output_dir  # <- update to point at output_dir
+        scratch_path: scratch_dir
+        output_dir: output_dir
+        product_id: OPERA_L2_RTC-S1_{burst_id}
+        ...
+```
+
+* Make sure the runconfig, output and scratch directories have write permissions set
+
+    `chmod ga+w runconfig/rtc_s1.yaml output_dir/ scratch_dir/`
+
+# Executing the RTC-S1 container on the sample datasets
+
+We're now ready to execute the RTC-S1 CalVal delivery. Run the following the command to kick off execution with the test assets:
+
+    docker run --rm -u $(id -u):$(id -g) \
+      -w /home/rtc_user \
+      -v <RTC_DIR>/delivery_4_calval_0.4/runconfig:/home/rtc_user/runconfig \
+      -v <RTC_DIR>/delivery_4_calval_0.4/input_dir:/home/rtc_user/input_dir:ro \
+      -v <RTC_DIR>/delivery_4_calval_0.4/output_dir:/home/rtc_user/output_dir \
+      -v <RTC_DIR>/delivery_4_calval_0.4/scratch_dir:/home/rtc_user/scratch_dir \
+      -i --tty opera/rtc:calval_0.4.0 rtc_s1.py /home/rtc_user/runconfig/rtc_s1.yaml 2>&1 | tee <RTC_DIR>/rtc_at.log
+
+Running on the OPERA PGE Dev machine, execution on all bursts took roughly 110 minutes. Once execution is complete, you should see a number of directories within the `<RTC_DIR>/delivery_4_calval_0.4/output_dir/` directory, one for each burst ID processed. There should be 28 sub-directories, each containing several output products:
+
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4.h5` : HDF5 file containing the metadata for the product(s)
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_VH.tif` : GeoTIFF containing the RTC raster layer for the VH polarization channel
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_VV.tif` : GeoTIFF containing the RTC raster layer for the VV polarization channel
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_incidence_angle.tif` : GeoTIFF containing the "incidence angle" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_layover_shadow_mask.tif` : GeoTIFF containing the "layover shadow mask" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_local_incidence_angle.tif` : GeoTIFF containing the "local incidence angle" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_nlooks.tif` : GeoTIFF containing the "nlooks" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_rtc_anf_gamma0_to_beta0.tif` : GeoTIFF containing the "rtc anf" static layer
+* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4.png` : PNG "browse" preview image for the dataset
+
+# Running the Quality Assurance test
+Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
+
+For the current CalVal delivery, the comparison script ([rtc_compare.py](https://github.com/opera-adt/RTC/blob/main/app/rtc_compare.py)) must be downloaded to `<RTC_DIR>`, and then invoked with the following shell script to compare a single set of burst-based products at a time. `rtc_compare.py` expects the paths to the expected and output HD5 metadata product, from which it can find the GeoTIFF layers to compare automatically.
+
+The following shell script can be used to automated the comparisons across all burst-based products:
+
+```
+#!/bin/bash
+
+declare -a burst_ids=("t069_147169_iw3"
+                      "t069_147170_iw1"
+                      "t069_147170_iw2"
+                      "t069_147170_iw3"
+                      "t069_147171_iw1"
+                      "t069_147171_iw2"
+                      "t069_147171_iw3"
+                      "t069_147172_iw1"
+                      "t069_147172_iw2"
+                      "t069_147172_iw3"
+                      "t069_147173_iw1"
+                      "t069_147173_iw2"
+                      "t069_147173_iw3"
+                      "t069_147174_iw1"
+                      "t069_147174_iw2"
+                      "t069_147174_iw3"
+                      "t069_147175_iw1"
+                      "t069_147175_iw2"
+                      "t069_147175_iw3"
+                      "t069_147176_iw1"
+                      "t069_147176_iw2"
+                      "t069_147176_iw3"
+                      "t069_147177_iw1"
+                      "t069_147177_iw2"
+                      "t069_147177_iw3"
+                      "t069_147178_iw1"
+                      "t069_147178_iw2"
+                      "t069_147178_iw3")
+
+for burst_id in "${burst_ids[@]}"; do
+  echo "-------------------------------------"
+  echo "Comparing results for ${burst_id}"
+  
+  burst_id_uppercase=${burst_id^^}
+  burst_id_replace_underscores=${burst_id_uppercase//_/-}
+  burst_id_pattern="*_${burst_id_replace_underscores}_*.h5"
+  
+  output_file=$(ls ./delivery_4_calval_0.4/output_dir/${burst_id}/${burst_id_pattern})
+  expected_file=$(ls ./delivery_4_calval_0.4/expected_output_dir/${burst_id}/${burst_id_pattern})
+
+  python3 rtc_compare.py ${expected_file} ${output_file}
+done
+```
+
+After saving a copy of the script to `<RTC_DIR>` with a name such as `rtc_compare_products_calval_0.4.0.sh`, and making it executable, you can compare all expected/actual products with the following command:
+
+`./rtc_compare_products_calval_0.4.0.sh`
+
+Note that the local Python environment needs GDAL, NumPy and h5py installed in order to run `rtc_compare.py`.
+
+The rtc_compare.py script performs a number of checks on both the image layers and metadata for each burst-based set of products. All tests should be marked as `PASS`, or `WARNING` for some instances of metadata where we expect a mismatch between input file paths, time stamps etc...
+
+An example report for a single burst product is provided below.
+
+```
+-------------------------------------
+Comparing results for t069_147169_iw3
+*******************************************************
+************      TESTING (HDF5 file)      ************
+*******************************************************
+*** file 1: ./delivery_4_calval_0.4/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4.h5
+*** file 2: ./delivery_4_calval_0.4/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4.h5
+-------------------------------------------------------
+Checking the dataset.
+[PASS]   Dataset 1 of 76: //metadata/processingInformation/algorithms/radiometricTerrainCorrectionAlgorithmReference
+[PASS]   Dataset 3 of 76: //identification/institution
+[PASS]   Dataset 4 of 76: //metadata/sourceData/nearRangeIncidenceAngle
+[PASS]   Dataset 5 of 76: //identification/isGeocoded
+[PASS]   Dataset 6 of 76: //identification/productLevel
+[PASS]   Dataset 7 of 76: //metadata/sourceData/centerFrequency
+[PASS]   Dataset 8 of 76: //identification/processingType
+[PASS]   Dataset 9 of 76: //identification/platform
+[PASS]   Dataset 10 of 76: //data/yCoordinateSpacing
+[PASS]   Dataset 11 of 76: //identification/orbitPassDirection
+[PASS]   Dataset 12 of 76: //metadata/processingInformation/algorithms/demInterpolation
+[PASS]   Dataset 13 of 76: //metadata/processingInformation/algorithms/geocodingAlgorithmReference
+[PASS]   Dataset 14 of 76: //identification/boundingPolygon
+[PASS]   Dataset 15 of 76: //identification/lookDirection
+[PASS]   Dataset 16 of 76: //identification/productType
+[PASS]   Dataset 17 of 76: //metadata/processingInformation/parameters/dryTroposphericGeolocationCorrectionApplied
+[PASS]   Dataset 18 of 76: //metadata/processingInformation/parameters/postProcessingFilteringApplied
+[PASS]   Dataset 19 of 76: //metadata/processingInformation/parameters/noiseCorrectionApplied
+[PASS]   Dataset 20 of 76: //metadata/processingInformation/parameters/radiometricTerrainCorrectionApplied
+[PASS]   Dataset 21 of 76: //metadata/processingInformation/parameters/bistaticDelayCorrectionApplied
+[PASS]   Dataset 22 of 76: //metadata/sourceData/institution
+[PASS]   Dataset 23 of 76: //metadata/processingInformation/algorithms/radiometricTerrainCorrection
+[PASS]   Dataset 24 of 76: //metadata/processingInformation/inputs/demSource
+[PASS]   Dataset 25 of 76: //data/projection
+[PASS]   Dataset 26 of 76: //metadata/processingInformation/algorithms/softwareVersion
+[PASS]   Dataset 27 of 76: //metadata/sourceData/slantRangeLooks
+[PASS]   Dataset 28 of 76: //identification/trackNumber
+[PASS]   Dataset 29 of 76: //identification/absoluteOrbitNumber
+[PASS]   Dataset 30 of 76: //data/xCoordinateSpacing
+[PASS]   Dataset 31 of 76: //identification/boundingBox
+[PASS]   Dataset 32 of 76: //metadata/sourceData/azimuthLooks
+[PASS]   Dataset 33 of 76: //metadata/sourceData/farRangeIncidenceAngle
+[PASS]   Dataset 36 of 76: //metadata/sourceData/maxNoiseEquivalentSigmaZero
+[PASS]   Dataset 37 of 76: //metadata/sourceData/slantRangeStart
+[PASS]   Dataset 38 of 76: //metadata/sourceData/softwareVersion
+[PASS]   Dataset 39 of 76: //metadata/sourceData/numberOfAcquisitions
+[PASS]   Dataset 40 of 76: //data/xCoordinates
+[PASS]   Dataset 41 of 76: //metadata/orbit/orbitType
+[PASS]   Dataset 42 of 76: //metadata/orbit/interpMethod
+[PASS]   Dataset 43 of 76: //metadata/orbit/position
+[PASS]   Dataset 44 of 76: //metadata/orbit/referenceEpoch
+[PASS]   Dataset 45 of 76: //metadata/sourceData/zeroDopplerStartTime
+[PASS]   Dataset 46 of 76: //identification/project
+[PASS]   Dataset 47 of 76: //metadata/QA/rfiInformation/isRfiInfoAvailable
+[PASS]   Dataset 48 of 76: //metadata/orbit/time
+[PASS]   Dataset 49 of 76: //data/yCoordinates
+[PASS]   Dataset 50 of 76: //metadata/processingInformation/parameters/wetTroposphericGeolocationCorrectionApplied
+[PASS]   Dataset 51 of 76: //metadata/processingInformation/algorithms/geocoding
+[PASS]   Dataset 52 of 76: //identification/burstID
+[PASS]   Dataset 54 of 76: //metadata/sourceData/numberOfRangeSamples
+[PASS]   Dataset 55 of 76: //identification/productSpecificationVersion
+[PASS]   Dataset 56 of 76: //identification/beamID
+[PASS]   Dataset 57 of 76: //identification/radarBand
+[PASS]   Dataset 58 of 76: //metadata/sourceData/zeroDopplerEndTime
+[PASS]   Dataset 59 of 76: //metadata/processingInformation/inputs/l1SLCGranules
+[PASS]   Dataset 60 of 76: //identification/zeroDopplerStartTime
+[PASS]   Dataset 61 of 76: //metadata/sourceData/zeroDopplerTimeSpacing
+[PASS]   Dataset 62 of 76: //metadata/sourceData/numberOfAzimuthLines
+[PASS]   Dataset 63 of 76: //metadata/sourceData/processingCenter
+[PASS]   Dataset 64 of 76: //identification/diagnosticModeFlag
+[PASS]   Dataset 65 of 76: //metadata/sourceData/productLevel
+[PASS]   Dataset 66 of 76: //identification/instrumentName
+[PASS]   Dataset 68 of 76: //identification/productVersion
+[PASS]   Dataset 69 of 76: //identification/zeroDopplerEndTime
+[PASS]   Dataset 70 of 76: //metadata/orbit/velocity
+[PASS]   Dataset 71 of 76: //identification/acquisitionMode
+[PASS]   Dataset 72 of 76: //identification/productID
+[PASS]   Dataset 73 of 76: //data/listOfPolarizations
+[PASS]   Dataset 74 of 76: //metadata/processingInformation/algorithms/noiseCorrectionAlgorithmReference
+[PASS]   Dataset 75 of 76: //metadata/sourceData/slantRangeSpacing
+
+Checking the attributes.
+
+HDF5 test summary:
+    [PASS]  Same dataset structure confirmed.
+    [PASS]  Same attributes structure confirmed.
+    [PASS]  The datasets of the two HDF files are the same within the tolerance.
+            Relative tolerance = 0.001, Absolute tolerance = 0.0001
+    [PASS]  The attributes of the two HDF files are the same within the tolerance
+            Relative tolerance = 0.001, Absolute tolerance = 0.0001
+*******************************************************
+************   TESTING (VH polarization)   ************
+*******************************************************
+*** file 1: ./delivery_4_calval_0.4/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VH.tif
+*** file 2: ./delivery_4_calval_0.4/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VH.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - RTC-S1 VH Backscatter (Gamma0)"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
+*******************************************************
+************   TESTING (VV polarization)   ************
+*******************************************************
+*** file 1: ./delivery_4_calval_0.4/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VV.tif
+*** file 2: ./delivery_4_calval_0.4/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VV.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - RTC-S1 VV Backscatter (Gamma0)"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
+*******************************************************
+************         Overall results       ************
+*******************************************************
+[PASS]   HDF5 test
+[PASS]   VH polarization test
+[PASS]   VV polarization test
+*******************************************************
+```
+
+For the Acceptance Test to pass, the "Overall results" section for each burst product should display `PASS` for all three test categories.
