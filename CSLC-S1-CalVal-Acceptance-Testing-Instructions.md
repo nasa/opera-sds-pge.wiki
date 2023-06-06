@@ -92,14 +92,10 @@ We're now ready to execute the CSLC-S1 Gamma. Run the following the command to k
       -i --tty opera/cslc_s1:calval_0.3.1 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_calval.yaml
 
 
-Execution should take roughly 120 minutes. Once execution is complete, you should see 28 sub-directories within the `output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains an `.h5` file for the burst, an `.h5` file for the static layers, and a single `.png` for the "browse" preview image.
+With static layers enabled, execution should take roughly 5 hours on the opera-dev-pge machine. Once execution is complete, you should see 28 sub-directories within the `output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains an `.h5` file for the burst, an `.h5` file for the static layers, and a single `.png` for the "browse" preview image.
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
-
-Copy the set of output files generated within the `scratch_s1_cslc/output_s1_cslc` to the top-level `output_s1_cslc` directory:
-
-    cp -r <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/scratch_s1_cslc/output_s1_cslc/* <CSLC_DIR>/delivery_cslc_s1_gamma_0.2/output_s1_cslc
 
 The following shell script can be used to automated the comparisons across all burst-based products:
 
@@ -140,17 +136,17 @@ for burst_id in "${burst_ids[@]}"; do
   echo "Comparing results for ${burst_id}"
 
   docker run --rm -u $(id -u):$(id -g) -it \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.2.1/expected_output_dir:/home/compass_user/expected_output_dir:ro \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.2.1/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
-    opera/cslc_s1:gamma_0.2 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
+    -v $(pwd)/delivery_cslc_s1_calval_0.3/expected_output_dir:/home/compass_user/expected_output_dir:ro \
+    -v $(pwd)/delivery_cslc_s1_calval_0.3/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
+    opera/cslc_s1:calval_0.3.1 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
     -r /home/compass_user/expected_output_dir/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -p CSLC
 
   docker run --rm -u $(id -u):$(id -g) -it \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.2.1/expected_output_dir:/home/compass_user/expected_output_dir:ro \
-    -v $(pwd)/delivery_cslc_s1_gamma_0.2.1/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
-    opera/cslc_s1:gamma_0.2 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
+    -v $(pwd)/delivery_cslc_s1_calval_0.3/expected_output_dir:/home/compass_user/expected_output_dir:ro \
+    -v $(pwd)/delivery_cslc_s1_calval_0.3/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
+    opera/cslc_s1:calval_0.3.1 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
     -r /home/compass_user/expected_output_dir/${burst_id}/20220501/static_layers_${burst_id}.h5 \
     -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/static_layers_${burst_id}.h5 \
     -p static_layers
@@ -158,9 +154,9 @@ done
 
 ```
 
-After giving the script a name, such as `cslc_compare_products_gamma_0.2.1.sh` and making it executable, you can compare all expected/actual products with the following command. The script must also be stored within `<CSLC_DIR>`. 
+After giving the script a name, such as `cslc_compare_products_calval_0.3.1.sh` and making it executable, you can compare all expected/actual products with the following command. The script must also be stored within `<CSLC_DIR>`. 
 
-    <CSLC_DIR>/cslc_compare_products_gamma_0.2.1.sh 
+    <CSLC_DIR>/cslc_compare_products_calval_0.3.1.sh 
 
 A similar console output should be returned for each of the burst products:
 
@@ -180,6 +176,3 @@ A similar console output should be returned for each of the burst products:
 
 The expected results for this Acceptance Test are to see the `All CSLC product checks have passed` and `All CSLC metadata checks have passed` messages returned from the validation script for each burst product and for each static layers product. If any actual results differ, the output products from the Acceptance Test, as well as the results of the comparison script should be provided to ADT for diagnostics.
 
-# Known issues
-
-* This delivery utilizes the [RAiDER](https://github.com/dbekaert/RAiDER) library as a dependency within the container, and this library will by default [output its log file to the current working directory](https://github.com/dbekaert/RAiDER/blob/dev/tools/RAiDER/logger.py#L17) set by the container (either by default or via the -w argument). This causes permission issues when trying to set the working directory to areas other than a scratch directory or location with write permissions set (such as `/home/compass_user`). This logging location should be set by COMPASS to use the designated scratch directory set by the runconfig.
