@@ -81,7 +81,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 # Executing the CSLC-S1 container on the sample datasets
 
-We're now ready to execute the CSLC-S1 Gamma. Run the following the command to kick off execution with the test assets:
+We're now ready to execute the CSLC-S1 CalVal delivery. Run the following the command to kick off execution with the test assets:
 
     docker run --rm -u $(id -u):$(id -g) \
       -w /home/compass_user/scratch_s1_cslc \
