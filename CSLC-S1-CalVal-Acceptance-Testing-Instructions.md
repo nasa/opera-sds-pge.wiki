@@ -84,7 +84,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 We're now ready to execute the CSLC-S1 CalVal delivery. Run the following the command to kick off execution with the test assets:
 
     docker run --rm -u $(id -u):$(id -g) \
-      -w /home/compass_user/scratch_s1_cslc \
+      -w /home/compass_user \
       -v <CSLC_DIR>/delivery_cslc_s1_calval_0.3/runconfig:/home/compass_user/runconfig:ro \
       -v <CSLC_DIR>/delivery_cslc_s1_calval_0.3/input_data:/home/compass_user/input_data:ro \
       -v <CSLC_DIR>/delivery_cslc_s1_calval_0.3/output_s1_cslc:/home/compass_user/output_s1_cslc \
