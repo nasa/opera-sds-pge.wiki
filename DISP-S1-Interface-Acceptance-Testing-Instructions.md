@@ -6,11 +6,12 @@ The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN acce
 
 Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r2/interface/dockerimg_disp_s1_interface.tar`. 
 
-Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r2/interface/delivery_data_dolphin_fullframe.zip`.
+Sample small inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/disp_s1/r2.1/interface/delivery_data_dolphin_small.zip` (https://artifactory-fn.jpl.nasa.gov:443/artifactory/general/gov/nasa/jpl/opera/adt/disp_s1/r2.1/interface/delivery_data_dolphin_small.zip)
 
-Download both files to a location on your local machine. This location will be referred to throughout this instructions as `${DISP_DIR}`
+Sample full granule case is available here: `general/gov/nasa/jpl/opera/adt/disp_s1/r2/interface/delivery_data_dolphin_fullframe.zip`.
 
-Note that the sample data is quite large, so the download from AF can take some time.
+Download container tarball and sample data files to a location on your local machine. This location will be referred to throughout this instructions as `${DISP_DIR}`
+
 
 # Loading the image into Docker
 
@@ -20,13 +21,13 @@ The first step in running the DISP-S1 image is to load it into Docker via the fo
 
 This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.1`. 
 
-# Preparing the test data
+# Preparing the test data (using small dataset)
 
-Once the `delivery_data_dolphin_fullframe.zip` file is downloaded to your local machine, unpack it to `${DISP_DIR}`:
+Once the `delivery_data_dolphin_small.zip` file is downloaded to your local machine, unpack it to `${DISP_DIR}`:
 
-    cd ${DISP_DIR}; unzip delivery_data_dolphin_fullframe.zip
+    cd ${DISP_DIR}; unzip delivery_data_dolphin_small.zip
 
-This will create a `delivery_data_dolphin_fullframe` directory within `${DISP_DIR}` containing the following files/directories:
+This will create a `delivery_data_dolphin_small` directory within `${DISP_DIR}` containing the following files/directories:
 
 * algorithm_parameters.yaml
 * dynamic_ancillary/
@@ -37,30 +38,28 @@ This will create a `delivery_data_dolphin_fullframe` directory within `${DISP_DI
 
 # Executing the DISP-S1 container on the sample datasets
 
+Change directory into the sample data directory:
+
+    cd ${DISP_DIR}/delivery_data_dolphin_small
+
 We're now ready to execute the DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
 
-    docker run --rm --user $(id -u):$(id -g) 
-        --volume ${DISP_DIR}:/work
-        opera/disp-s1:0.1 dolphin run --pge runconfig.yaml
+    docker run --rm --user $(id -u):$(id -g) --volume ${DISP_DIR}/delivery_data_dolphin_small:/work opera/disp-s1:0.1 dolphin run --pge runconfig.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
-    [2023-04-10 21:40:59] INFO     Found SLC files from 27 bursts      s1_disp.py:61
+    [2023-06-09 19:38:35] INFO     Found SLC files from 2 bursts       s1_disp.py:61
     ...
 
+Execution time for the small test case on opera-dev-pge was 12.6 minutes.
 
-Execution took nearly 13 hours on opera-dev-pge:
-
-    [2023-04-11 10:29:52] INFO     Total elapsed time for                _log.py:114
-                                   dolphin.workflows.s1_disp.run :
-                                   768.88 minutes (46132.66 seconds)
-                          INFO     Maximum memory usage: 6.74 GB      _cli_run.py:58
+(Note: Execution of full granule took nearly 13 hours on opera-dev-pge)
 
 When the docker run is finished, a scratch/ and output/ directory will have been created.
 
 The output/ directory will contain the product file:
 
-    -rw-r--r-- 1 dinglish cloud-user 160166606 Apr 11 10:23 20180101_20180716.unw.nc
+    -rw-r--r-- 1 dinglish cloud-user 15122614 Jun  9 20:42 20180101_20180330.unw.nc
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
@@ -79,10 +78,10 @@ The docker command to run this is:
 
 For example, if the SAS was run using the example command above and the result is in the output/ directory, the validation program can be run as as follows:
 
-    docker run --rm --volume ${DISP_DIR}:/work \
+    docker run --rm --volume ${DISP_DIR}/delivery_data_dolphin_small:/work \
         opera-adt/disp-s1:0.1 python \
         /dolphin/scripts/release/validate_product.py \
-        golden_output/20180101_20180716.unw.nc output/20180101_20180716.unw.nc
+        golden_output/20180101_20180330.unw.nc output/20180101_20180330.unw.nc
 
 The validate_product.py program took less than a minute to run and produced some informational messages while executing.
 
