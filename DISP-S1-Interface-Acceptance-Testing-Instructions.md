@@ -83,6 +83,48 @@ For example, if the SAS was run using the example command above and the result i
         /dolphin/scripts/release/validate_product.py \
         golden_output/20180101_20180330.unw.nc output/20180101_20180330.unw.nc
 
+
+The full-size granule test case passed validation, however the small test case does not pass validation.
+
+Small-size test case validation output:
+
+    [2023-06-22 17:51:46] INFO     Comparing HDF5        validate_product.py.org:482
+                               contents...
+                      INFO     Checking connected    validate_product.py.org:193
+                               component labels...
+                      INFO     Test unwrapped area:  validate_product.py.org:224
+                               1249477/7650126
+                               (16.333%)
+                      INFO     Reference unwrapped   validate_product.py.org:225
+                               area: 1249486/7650126
+                               (16.333%)
+                      INFO     Intersection/Referenc validate_product.py.org:226
+                               e: 1249476/1249486
+                               (99.999%)
+                      INFO     Intersection/Union:   validate_product.py.org:227
+                               1249476/1249487
+                               (99.999%)
+    Traceback (most recent call last):
+    File "/data/dinglish/test/validate_product.py.org", line 520, in <module>
+      compare(args.golden, args.test, args.data_dset)
+    File "/data/dinglish/test/validate_product.py.org", line 484, in compare
+      compare_groups(hf_g, hf_t)
+    File "/data/dinglish/test/validate_product.py.org", line 69, in compare_groups
+      compare_groups(
+    File "/data/dinglish/test/validate_product.py.org", line 92, in compare_groups
+      _validate_dataset(
+    File "/data/dinglish/test/validate_product.py.org", line 401, in _validate_dataset
+      raise ComparisonError(f"Dataset {golden_dataset.name} values do not match")
+    __main__.ComparisonError: Dataset /identification/software_version values do not match
+
+
+
+
+
+
+
+Full-size validation output:
+
 The validate_product.py program took less than a minute to run and produced some informational messages while executing.
 
 The last message displayed should show that the output and expected files match:
