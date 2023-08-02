@@ -194,20 +194,24 @@ for burst_id in "${burst_ids[@]}"; do
   echo "-------------------------------------"
   echo "Comparing results for ${burst_id}"
   
-  burst_id_uppercase=${burst_id^^}
-  burst_id_replace_underscores=${burst_id_uppercase//_/-}
-  burst_id_pattern="*_${burst_id_replace_underscores}_*.h5"
+  output_file=./delivery_4.1_calval_0.4.1/rtc_s1_output_dir/${burst_id}/
+  expected_file=./delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/${burst_id}/
+
+  python3 rtc_compare.py ${expected_file} ${output_file}
+
+  echo
+  echo "Comparing static layer results for ${burst_id}"
   
-  output_file=$(ls ./delivery_4_calval_0.4/output_dir/${burst_id}/${burst_id_pattern})
-  expected_file=$(ls ./delivery_4_calval_0.4/expected_output_dir/${burst_id}/${burst_id_pattern})
+  output_file=./delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/${burst_id}/
+  expected_file=./delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/${burst_id}/
 
   python3 rtc_compare.py ${expected_file} ${output_file}
 done
 ```
 
-After saving a copy of the script to `<RTC_DIR>` with a name such as `rtc_compare_products_calval_0.4.0.sh`, and making it executable, you can compare all expected/actual products with the following command:
+After saving a copy of the script to `<RTC_DIR>` with a name such as `rtc_compare_products_calval_0.4.1.sh`, and making it executable, you can compare all expected/actual products with the following command:
 
-`./rtc_compare_products_calval_0.4.0.sh`
+`./rtc_compare_products_calval_0.4.1.sh`
 
 Note that the local Python environment needs GDAL, NumPy and h5py installed in order to run `rtc_compare.py`.
 
@@ -218,83 +222,133 @@ An example report for a single burst product is provided below.
 ```
 -------------------------------------
 Comparing results for t069_147169_iw3
+file_list (directory 1): ['./delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_mask.tif', './delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_VV.tif', './delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_VH.tif', './delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1.h5']
+file_list (directory 2): ['./delivery_4.1_calval_0.4.1/rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230802T163957Z_S1B_30_v0.4.1_mask.tif', './delivery_4.1_calval_0.4.1/rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230802T163957Z_S1B_30_v0.4.1_VV.tif', './delivery_4.1_calval_0.4.1/rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230802T163957Z_S1B_30_v0.4.1_VH.tif', './delivery_4.1_calval_0.4.1/rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230802T163957Z_S1B_30_v0.4.1.h5']
+*******************************************************
+*************   TESTING (GeoTIFF file)   **************
+*******************************************************
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_mask.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230802T163957Z_S1B_30_v0.4.1_mask.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - Mask Layer"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
+*******************************************************
+*************   TESTING (GeoTIFF file)   **************
+*******************************************************
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_VV.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230802T163957Z_S1B_30_v0.4.1_VV.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - RTC-S1 VV Backscatter"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
+*******************************************************
+*************   TESTING (GeoTIFF file)   **************
+*******************************************************
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_VH.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230802T163957Z_S1B_30_v0.4.1_VH.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - RTC-S1 VH Backscatter"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
 *******************************************************
 ************      TESTING (HDF5 file)      ************
 *******************************************************
-*** file 1: ./delivery_4_calval_0.4/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4.h5
-*** file 2: ./delivery_4_calval_0.4/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4.h5
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1.h5
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_20180504T104507Z_20230802T163957Z_S1B_30_v0.4.1.h5
 -------------------------------------------------------
 Checking the dataset.
-[PASS]   Dataset 1 of 76: //metadata/processingInformation/algorithms/radiometricTerrainCorrectionAlgorithmReference
-[PASS]   Dataset 3 of 76: //identification/institution
-[PASS]   Dataset 4 of 76: //metadata/sourceData/nearRangeIncidenceAngle
-[PASS]   Dataset 5 of 76: //identification/isGeocoded
-[PASS]   Dataset 6 of 76: //identification/productLevel
-[PASS]   Dataset 7 of 76: //metadata/sourceData/centerFrequency
-[PASS]   Dataset 8 of 76: //identification/processingType
-[PASS]   Dataset 9 of 76: //identification/platform
-[PASS]   Dataset 10 of 76: //data/yCoordinateSpacing
-[PASS]   Dataset 11 of 76: //identification/orbitPassDirection
-[PASS]   Dataset 12 of 76: //metadata/processingInformation/algorithms/demInterpolation
-[PASS]   Dataset 13 of 76: //metadata/processingInformation/algorithms/geocodingAlgorithmReference
-[PASS]   Dataset 14 of 76: //identification/boundingPolygon
-[PASS]   Dataset 15 of 76: //identification/lookDirection
-[PASS]   Dataset 16 of 76: //identification/productType
-[PASS]   Dataset 17 of 76: //metadata/processingInformation/parameters/dryTroposphericGeolocationCorrectionApplied
-[PASS]   Dataset 18 of 76: //metadata/processingInformation/parameters/postProcessingFilteringApplied
-[PASS]   Dataset 19 of 76: //metadata/processingInformation/parameters/noiseCorrectionApplied
-[PASS]   Dataset 20 of 76: //metadata/processingInformation/parameters/radiometricTerrainCorrectionApplied
-[PASS]   Dataset 21 of 76: //metadata/processingInformation/parameters/bistaticDelayCorrectionApplied
-[PASS]   Dataset 22 of 76: //metadata/sourceData/institution
-[PASS]   Dataset 23 of 76: //metadata/processingInformation/algorithms/radiometricTerrainCorrection
-[PASS]   Dataset 24 of 76: //metadata/processingInformation/inputs/demSource
-[PASS]   Dataset 25 of 76: //data/projection
-[PASS]   Dataset 26 of 76: //metadata/processingInformation/algorithms/softwareVersion
-[PASS]   Dataset 27 of 76: //metadata/sourceData/slantRangeLooks
-[PASS]   Dataset 28 of 76: //identification/trackNumber
-[PASS]   Dataset 29 of 76: //identification/absoluteOrbitNumber
-[PASS]   Dataset 30 of 76: //data/xCoordinateSpacing
-[PASS]   Dataset 31 of 76: //identification/boundingBox
-[PASS]   Dataset 32 of 76: //metadata/sourceData/azimuthLooks
-[PASS]   Dataset 33 of 76: //metadata/sourceData/farRangeIncidenceAngle
-[PASS]   Dataset 36 of 76: //metadata/sourceData/maxNoiseEquivalentSigmaZero
-[PASS]   Dataset 37 of 76: //metadata/sourceData/slantRangeStart
-[PASS]   Dataset 38 of 76: //metadata/sourceData/softwareVersion
-[PASS]   Dataset 39 of 76: //metadata/sourceData/numberOfAcquisitions
-[PASS]   Dataset 40 of 76: //data/xCoordinates
-[PASS]   Dataset 41 of 76: //metadata/orbit/orbitType
-[PASS]   Dataset 42 of 76: //metadata/orbit/interpMethod
-[PASS]   Dataset 43 of 76: //metadata/orbit/position
-[PASS]   Dataset 44 of 76: //metadata/orbit/referenceEpoch
-[PASS]   Dataset 45 of 76: //metadata/sourceData/zeroDopplerStartTime
-[PASS]   Dataset 46 of 76: //identification/project
-[PASS]   Dataset 47 of 76: //metadata/QA/rfiInformation/isRfiInfoAvailable
-[PASS]   Dataset 48 of 76: //metadata/orbit/time
-[PASS]   Dataset 49 of 76: //data/yCoordinates
-[PASS]   Dataset 50 of 76: //metadata/processingInformation/parameters/wetTroposphericGeolocationCorrectionApplied
-[PASS]   Dataset 51 of 76: //metadata/processingInformation/algorithms/geocoding
-[PASS]   Dataset 52 of 76: //identification/burstID
-[PASS]   Dataset 54 of 76: //metadata/sourceData/numberOfRangeSamples
-[PASS]   Dataset 55 of 76: //identification/productSpecificationVersion
-[PASS]   Dataset 56 of 76: //identification/beamID
-[PASS]   Dataset 57 of 76: //identification/radarBand
-[PASS]   Dataset 58 of 76: //metadata/sourceData/zeroDopplerEndTime
-[PASS]   Dataset 59 of 76: //metadata/processingInformation/inputs/l1SLCGranules
-[PASS]   Dataset 60 of 76: //identification/zeroDopplerStartTime
-[PASS]   Dataset 61 of 76: //metadata/sourceData/zeroDopplerTimeSpacing
-[PASS]   Dataset 62 of 76: //metadata/sourceData/numberOfAzimuthLines
-[PASS]   Dataset 63 of 76: //metadata/sourceData/processingCenter
-[PASS]   Dataset 64 of 76: //identification/diagnosticModeFlag
-[PASS]   Dataset 65 of 76: //metadata/sourceData/productLevel
-[PASS]   Dataset 66 of 76: //identification/instrumentName
-[PASS]   Dataset 68 of 76: //identification/productVersion
-[PASS]   Dataset 69 of 76: //identification/zeroDopplerEndTime
-[PASS]   Dataset 70 of 76: //metadata/orbit/velocity
-[PASS]   Dataset 71 of 76: //identification/acquisitionMode
-[PASS]   Dataset 72 of 76: //identification/productID
-[PASS]   Dataset 73 of 76: //data/listOfPolarizations
-[PASS]   Dataset 74 of 76: //metadata/processingInformation/algorithms/noiseCorrectionAlgorithmReference
-[PASS]   Dataset 75 of 76: //metadata/sourceData/slantRangeSpacing
+[PASS]   Dataset 1 of 93: //metadata/processingInformation/algorithms/demInterpolation
+[PASS]   Dataset 2 of 93: //metadata/sourceData/numberOfAzimuthLines
+[PASS]   Dataset 3 of 93: //metadata/sourceData/slantRangeSpacing
+[PASS]   Dataset 4 of 93: //metadata/sourceData/dataAccess
+[PASS]   Dataset 5 of 93: //metadata/sourceData/maxNoiseEquivalentSigmaZero
+[PASS]   Dataset 6 of 93: //metadata/processingInformation/parameters/geocoding/burstGeogridSnapY
+[PASS]   Dataset 7 of 93: //metadata/processingInformation/parameters/geocoding/burstGeogridSnapX
+[PASS]   Dataset 8 of 93: //metadata/sourceData/farRangeIncidenceAngle
+[PASS]   Dataset 9 of 93: //identification/platform
+[PASS]   Dataset 10 of 93: //metadata/processingInformation/algorithms/softwareVersion
+[PASS]   Dataset 12 of 93: //metadata/processingInformation/parameters/outputBackscatterDecibelConversionEquation
+[PASS]   Dataset 13 of 93: //identification/processingType
+[PASS]   Dataset 14 of 93: //identification/ceosAnalysisReadyDataDocumentIdentifier
+[PASS]   Dataset 15 of 93: //metadata/sourceData/azimuthResolutionInMeters
+[PASS]   Dataset 16 of 93: //identification/dataAccess
+[PASS]   Dataset 18 of 93: //metadata/sourceData/numberOfAcquisitions
+[PASS]   Dataset 19 of 93: //identification/orbitPassDirection
+[PASS]   Dataset 20 of 93: //metadata/processingInformation/algorithms/geocodingAlgorithmReference
+[PASS]   Dataset 21 of 93: //metadata/orbit/time
+[PASS]   Dataset 22 of 93: //metadata/sourceData/processingCenter
+[PASS]   Dataset 23 of 93: //metadata/processingInformation/parameters/wetTroposphericGeolocationCorrectionApplied
+[PASS]   Dataset 26 of 93: //data/projection
+[PASS]   Dataset 27 of 93: //metadata/sourceData/nearRangeIncidenceAngle
+[PASS]   Dataset 28 of 93: //identification/acquisitionMode
+[PASS]   Dataset 29 of 93: //metadata/processingInformation/parameters/outputBackscatterNormalizationConvention
+[PASS]   Dataset 30 of 93: //identification/beamID
+[PASS]   Dataset 31 of 93: //metadata/sourceData/zeroDopplerTimeSpacing
+[PASS]   Dataset 32 of 93: //metadata/sourceData/slantRangeLooks
+[PASS]   Dataset 33 of 93: //metadata/processingInformation/parameters/filteringApplied
+[PASS]   Dataset 34 of 93: //metadata/sourceData/centerFrequency
+[PASS]   Dataset 35 of 93: //metadata/processingInformation/inputs/l1SlcGranules
+[PASS]   Dataset 36 of 93: //identification/productLevel
+[PASS]   Dataset 37 of 93: //identification/diagnosticModeFlag
+[PASS]   Dataset 38 of 93: //data/xCoordinates
+[PASS]   Dataset 39 of 93: //metadata/sourceData/productLevel
+[PASS]   Dataset 40 of 93: //metadata/processingInformation/algorithms/geocoding
+[PASS]   Dataset 41 of 93: //metadata/processingInformation/parameters/bistaticDelayCorrectionApplied
+[PASS]   Dataset 43 of 93: //identification/isGeocoded
+[PASS]   Dataset 44 of 93: //identification/zeroDopplerStartTime
+[PASS]   Dataset 45 of 93: //data/yCoordinates
+[PASS]   Dataset 46 of 93: //identification/zeroDopplerEndTime
+[PASS]   Dataset 47 of 93: //metadata/sourceData/zeroDopplerStartTime
+[PASS]   Dataset 48 of 93: //metadata/processingInformation/parameters/geocoding/ceosAnalysisReadyDataPixelCoordinateConvention
+[PASS]   Dataset 49 of 93: //metadata/sourceData/numberOfRangeSamples
+[PASS]   Dataset 50 of 93: //data/listOfPolarizations
+[PASS]   Dataset 51 of 93: //identification/productSpecificationVersion
+[PASS]   Dataset 52 of 93: //identification/absoluteOrbitNumber
+[PASS]   Dataset 53 of 93: //identification/project
+[PASS]   Dataset 54 of 93: //identification/ceosAnalysisReadyDataProductType
+[PASS]   Dataset 55 of 93: //metadata/processingInformation/parameters/preprocessingMultilookingApplied
+[PASS]   Dataset 56 of 93: //metadata/sourceData/institution
+[PASS]   Dataset 57 of 93: //data/xCoordinateSpacing
+[PASS]   Dataset 58 of 93: //metadata/QA/rfiInformation/isRfiInfoAvailable
+[PASS]   Dataset 59 of 93: //metadata/sourceData/softwareVersion
+[PASS]   Dataset 60 of 93: //metadata/sourceData/azimuthLooks
+[PASS]   Dataset 61 of 93: //metadata/orbit/position
+[PASS]   Dataset 62 of 93: //identification/burstID
+[PASS]   Dataset 63 of 93: //metadata/processingInformation/algorithms/radiometricTerrainCorrection
+[PASS]   Dataset 64 of 93: //metadata/sourceData/rangeBandwidth
+[PASS]   Dataset 65 of 93: //identification/boundingPolygon
+[PASS]   Dataset 66 of 93: //metadata/orbit/referenceEpoch
+[PASS]   Dataset 67 of 93: //identification/institution
+[PASS]   Dataset 68 of 93: //metadata/orbit/orbitType
+[PASS]   Dataset 69 of 93: //identification/lookDirection
+[PASS]   Dataset 71 of 93: //identification/trackNumber
+[PASS]   Dataset 72 of 93: //identification/productVersion
+[PASS]   Dataset 73 of 93: //metadata/processingInformation/algorithms/radiometricTerrainCorrectionAlgorithmReference
+[PASS]   Dataset 74 of 93: //metadata/sourceData/slantRangeStart
+[PASS]   Dataset 75 of 93: //metadata/processingInformation/parameters/noiseCorrectionApplied
+[PASS]   Dataset 76 of 93: //metadata/sourceData/zeroDopplerEndTime
+[PASS]   Dataset 77 of 93: //metadata/processingInformation/parameters/outputBackscatterExpressionConvention
+[PASS]   Dataset 78 of 93: //metadata/sourceData/slantRangeResolutionInMeters
+[PASS]   Dataset 79 of 93: //metadata/sourceData/processingDateTime
+[PASS]   Dataset 80 of 93: //metadata/orbit/velocity
+[PASS]   Dataset 81 of 93: //identification/boundingBox
+[PASS]   Dataset 82 of 93: //metadata/processingInformation/algorithms/demEgmModel
+[PASS]   Dataset 84 of 93: //metadata/processingInformation/parameters/dryTroposphericGeolocationCorrectionApplied
+[PASS]   Dataset 86 of 93: //identification/productType
+[PASS]   Dataset 87 of 93: //metadata/processingInformation/parameters/radiometricTerrainCorrectionApplied
+[PASS]   Dataset 88 of 93: //metadata/processingInformation/algorithms/noiseCorrectionAlgorithmReference
+[PASS]   Dataset 89 of 93: //data/yCoordinateSpacing
+[PASS]   Dataset 90 of 93: //metadata/orbit/interpMethod
+[PASS]   Dataset 91 of 93: //identification/radarBand
+[PASS]   Dataset 92 of 93: //metadata/processingInformation/parameters/inputBackscatterNormalizationConvention
+[PASS]   Dataset 93 of 93: //identification/instrumentName
 
 Checking the attributes.
 
@@ -306,34 +360,101 @@ HDF5 test summary:
     [PASS]  The attributes of the two HDF files are the same within the tolerance
             Relative tolerance = 0.001, Absolute tolerance = 0.0001
 *******************************************************
-************   TESTING (VH polarization)   ************
+************         Overall results       ************
 *******************************************************
-*** file 1: ./delivery_4_calval_0.4/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VH.tif
-*** file 2: ./delivery_4_calval_0.4/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VH.tif
+[PASS]   file: OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_mask.tif
+*******************************************************
+[PASS]   file: OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_VV.tif
+*******************************************************
+[PASS]   file: OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_VH.tif
+*******************************************************
+[PASS]   file: OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1.h5
+*******************************************************
+
+Comparing static layer results for t069_147169_iw3
+file_list (directory 1): ['./delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_mask.tif', './delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_number_of_looks.tif', './delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_beta0.tif', './delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_sigma0.tif', './delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_local_incidence_angle.tif', './delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_incidence_angle.tif']
+file_list (directory 2): ['./delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_mask.tif', './delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_number_of_looks.tif', './delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_beta0.tif', './delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_sigma0.tif', './delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_local_incidence_angle.tif', './delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_incidence_angle.tif']
+*******************************************************
+*************   TESTING (GeoTIFF file)   **************
+*******************************************************
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_mask.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_mask.tif
 -------------------------------------------------------
 [PASS]  Comparing number of bands
 Comparing RTC-S1 bands...
-[PASS]       Band 1 - RTC-S1 VH Backscatter (Gamma0)"
+[PASS]       Band 1 - Mask Layer"
 [PASS]  Comparing geotransform
 [PASS]  Comparing metadata
 *******************************************************
-************   TESTING (VV polarization)   ************
+*************   TESTING (GeoTIFF file)   **************
 *******************************************************
-*** file 1: ./delivery_4_calval_0.4/expected_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VV.tif
-*** file 2: ./delivery_4_calval_0.4/output_dir/t069_147169_iw3/OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VV.tif
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_number_of_looks.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_number_of_looks.tif
 -------------------------------------------------------
 [PASS]  Comparing number of bands
 Comparing RTC-S1 bands...
-[PASS]       Band 1 - RTC-S1 VV Backscatter (Gamma0)"
+[PASS]       Band 1 - Number of Looks"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
+*******************************************************
+*************   TESTING (GeoTIFF file)   **************
+*******************************************************
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_beta0.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_beta0.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - RTC Area Normalization Factor Gamma0 to Beta0"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
+*******************************************************
+*************   TESTING (GeoTIFF file)   **************
+*******************************************************
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_sigma0.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_sigma0.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - RTC Area Normalization Factor Gamma0 to Sigma0"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
+*******************************************************
+*************   TESTING (GeoTIFF file)   **************
+*******************************************************
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_local_incidence_angle.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_local_incidence_angle.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - Local Incidence Angle"
+[PASS]  Comparing geotransform
+[PASS]  Comparing metadata
+*******************************************************
+*************   TESTING (GeoTIFF file)   **************
+*******************************************************
+*** file 1: ./delivery_4.1_calval_0.4.1/expected_rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_incidence_angle.tif
+*** file 2: ./delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir/t069_147169_iw3/OPERA_L2_RTC-S1-STATIC_20140403_20230802T201656Z_S1B_30_v0.4.1_incidence_angle.tif
+-------------------------------------------------------
+[PASS]  Comparing number of bands
+Comparing RTC-S1 bands...
+[PASS]       Band 1 - Incidence Angle"
 [PASS]  Comparing geotransform
 [PASS]  Comparing metadata
 *******************************************************
 ************         Overall results       ************
 *******************************************************
-[PASS]   HDF5 test
-[PASS]   VH polarization test
-[PASS]   VV polarization test
+[PASS]   file: OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_mask.tif
+*******************************************************
+[PASS]   file: OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_number_of_looks.tif
+*******************************************************
+[PASS]   file: OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_beta0.tif
+*******************************************************
+[PASS]   file: OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_sigma0.tif
+*******************************************************
+[PASS]   file: OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_local_incidence_angle.tif
+*******************************************************
+[PASS]   file: OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_incidence_angle.tif
 *******************************************************
 ```
 
-For the Acceptance Test to pass, the "Overall results" section for each burst product should display `PASS` for all three test categories.
+For the Acceptance Test to pass, the "Overall results" section for each burst product (including static layers) should display `PASS` for all test categories.
