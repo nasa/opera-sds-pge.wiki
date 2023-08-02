@@ -1,10 +1,10 @@
-This page contains instructions for performing Acceptance Testing for the RTC-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently **v4.0**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
+This page contains instructions for performing Acceptance Testing for the RTC-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently **v4.1**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
 
 # Acquiring the RTC-S1 CalVal Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r4/calval/dockerimg_rtc_calval_0.4.0.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r4/calval/delivery_4_calval_0.4.zip`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r4.1/calval/dockerimg_rtc_calval_0.4.1.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/rtc_s1/r4.1/calval/delivery_4.1_calval_0.4.1.zip`.
 
 Download all images/archives to a location on your local machine. This location will be referred to throughout this instructions as `<RTC_DIR>` 
 
@@ -12,48 +12,61 @@ Download all images/archives to a location on your local machine. This location 
 
 The first step in running the RTC-S1 image is to load it into Docker via the following command:
 
-    docker load -i <RTC_DIR>/dockerimg_rtc_calval_0.4.0.tar
+    docker load -i <RTC_DIR>/dockerimg_rtc_calval_0.4.1.tar
 
-This should add the Docker image to your local repository with the name `opera/rtc` and the tag `calval_0.4.0`. 
+This should add the Docker image to your local repository with the name `opera/rtc` and the tag `calval_0.4.1`. 
 
 # Preparing the test data
 
-Once the `delivery_4_calval_0.4.zip` file is downloaded to your local machine, unpack it to `<RTC_DIR>`:
+Once the `delivery_4.1_calval_0.4.1.zip` file is downloaded to your local machine, unpack it to `<RTC_DIR>`:
 
-    cd <RTC_DIR>; unzip delivery_4_calval_0.4.zip
+    cd <RTC_DIR>; unzip delivery_4.1_calval_0.4.1.zip
 
-This will create a `delivery_4_calval_0.4` directory within `<RTC_DIR>` containing the following files/directories:
+This will create a `delivery_4.1_calval_0.4.1` directory within `<RTC_DIR>` containing the following files/directories:
 
-    - input_dir/
-      |_ opera_burst_database_deploy_2022_1212.sqlite3
-      |_ dem.tif
-      |_ S1B_IW_SLC__1SDV_20180504T104507_20180504T104535_010770_013AEE_919F.zip
-      |_ S1B_OPER_AUX_POEORB_OPOD_20180524T110543_V20180503T225942_20180505T005942.EOF
-    - expected_output_dir/
-      |_ t069_147169_iw3
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_incidence_angle.tif
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_layover_shadow_mask.tif
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_local_incidence_angle.tif
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_nlooks.tif
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_rtc_anf_gamma0_to_beta0.tif
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VH.tif
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4_VV.tif
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4.h5
-         |_ OPERA_L2_RTC-S1_T069-147169-IW3_v0.4.png
-      |_ <additional subdirs and log files for each burst from the input SLC>
+    - burst_db_20230713-bbox-only.sqlite
+    - dem.tif
+    - expected_rtc_s1_output_dir/
+      |_ t069_147169_iw3/
+          |_ OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1.h5
+          |_ OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_mask.tif
+          |_ OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1.png
+          |_ OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_VH.tif
+          |_ OPERA_L2_RTC-S1_20180504T104507Z_20230801T011059Z_S1B_30_v0.4.1_VV.tif
+      |_ <additional subdirs for each burst from the input SLC>
+    - expected_rtc_s1_static_output_dir
+      |_ t069_147169_iw3/
+          |_ OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_incidence_angle.tif
+          |_ OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_local_incidence_angle.tif
+          |_ OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_mask.tif
+          |_ OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_number_of_looks.tif
+          |_ OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1.png
+          |_ OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_beta0.tif
+          |_ OPERA_L2_RTC-S1-STATIC_20140403_20230801T010007Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_sigma0.tif
+      |_ <additional subdirs for each burst from the input SLC>
+    - rtc_s1_output_dir/
+    - rtc_s1_static_output_dir/
+    - rtc_s1_static.yaml
     - rtc_s1.yaml
+    - S1B_IW_SLC__1SDV_20180504T104507_20180504T104535_010770_013AEE_919F.zip
+    - S1B_OPER_AUX_POEORB_OPOD_20180524T110543_V20180503T225942_20180505T005942.EOF
     - scratch_dir/
-    - output_dir/
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_4_calval_0.4` directory:
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_4.1_calval_0.4.1` directory:
 
-* Create a directory named `runconfig`, and copy the existing runconfig YAML file into it:
+* Create a directory named `runconfig`, and copy the existing runconfig YAML files into it:
 
-    `mkdir -p <RTC_DIR>/delivery_4_calval_0.4/runconfig`
+    `mkdir -p <RTC_DIR>/delivery_4.1_calval_0.4.1/runconfig`
 
-    `cp <RTC_DIR>/delivery_4_calval_0.4/rtc_s1.yaml <RTC_DIR>/delivery_4_calval_0.4/runconfig/rtc_s1.yaml`
+    `cp <RTC_DIR>/delivery_4.1_calval_0.4.1/rtc_s1*.yaml <RTC_DIR>/delivery_4.1_calval_0.4.1/runconfig/`
 
-* Modify the copied runconfig to point the input products to the location we will be mounting to within the container (**/home/rtc_user/input_dir**). The sections of the `input_file_group` should be modified to match the following:
+* Create a directory named `input_dir`, and move the input files into it:
+
+    `mkdir -p <RTC_DIR>/delivery_4.1_calval_0.4.1/input_dir`
+
+    `mv <RTC_DIR>/delivery_4.1_calval_0.4.1/{dem.tif,burst_db_20230713-bbox-only.sqlite,S1B*} <RTC_DIR>/delivery_4.1_calval_0.4.1/input_dir/`
+
+* Modify the copied runconfigs to point the input products to the location we will be mounting to within the container (**/home/rtc_user/input_dir**). The sections of the `input_file_group` should be modified to match the following:
 
 ```
     input_file_group:
@@ -62,26 +75,36 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
           burst_id:
 
       static_ancillary_file_group:
-          burst_database_file: /home/rtc_user/input_dir/opera_burst_database_deploy_2022_1212.sqlite3
+          burst_database_file: /home/rtc_user/input_dir/burst_db_20230713-bbox-only.sqlite
 
       dynamic_ancillary_file_group:
           dem_file: /home/rtc_user/input_dir/dem.tif
 ```
 
-* Modify the copied runconfig to point the `product_path` value under `product_group` to "output_dir". This is required since we will invoking the SAS image using a different working directory than its default. The `product_path` section of the RunConfig should be modified to match the following:
+* Modify the copied runconfigs to point the `product_path` value under `product_group` to "rtc_s1_output_dir" (or "rtc_s1_static_output_dir" for rtc_s1_static.yaml). This is required since we will invoking the SAS image using a different working directory than its default. The `product_path` section of the RunConfig should be modified to match the following:
 
 ```
     product_group:
-        product_path: output_dir  # <- update to point at output_dir
+        product_path: rtc_s1_output_dir  # <- update
         scratch_path: scratch_dir
-        output_dir: output_dir
-        product_id: OPERA_L2_RTC-S1_{burst_id}
+        output_dir: rtc_s1_output_dir
+        product_id:
         ...
 ```
 
-* Make sure the runconfig, output and scratch directories have write permissions set
+* Within the rtc_s1_static.yaml file, add the following setting within the `processing` section:
 
-    `chmod ga+w runconfig/rtc_s1.yaml output_dir/ scratch_dir/`
+```
+    processing:
+        ...
+        num_workers: <num CPUs * 3/4>
+```
+
+Where `<num CPUs * 3/4>` is 3/4th the total number of available CPU's on the instance. For example, if running on a c6i.4xlarge with 16 CPU, `num_workers` should be set to `12`. This is to avoid overwhelming the instance, causing it to lock up. The number of available cores on a linux machine can be found by running `nproc`.
+
+* Make sure the output and scratch directories have write permissions set
+
+    `chmod ga+w rtc_s1_output_dir/ rtc_s1_static_output_dir/ scratch_dir/`
 
 # Executing the RTC-S1 container on the sample datasets
 
@@ -89,23 +112,44 @@ We're now ready to execute the RTC-S1 CalVal delivery. Run the following the com
 
     docker run --rm -u $(id -u):$(id -g) \
       -w /home/rtc_user \
-      -v <RTC_DIR>/delivery_4_calval_0.4/runconfig:/home/rtc_user/runconfig \
-      -v <RTC_DIR>/delivery_4_calval_0.4/input_dir:/home/rtc_user/input_dir:ro \
-      -v <RTC_DIR>/delivery_4_calval_0.4/output_dir:/home/rtc_user/output_dir \
-      -v <RTC_DIR>/delivery_4_calval_0.4/scratch_dir:/home/rtc_user/scratch_dir \
-      -i --tty opera/rtc:calval_0.4.0 rtc_s1.py /home/rtc_user/runconfig/rtc_s1.yaml 2>&1 | tee <RTC_DIR>/rtc_at.log
+      -v <RTC_DIR>/delivery_4.1_calval_0.4.1/runconfig:/home/rtc_user/runconfig \
+      -v <RTC_DIR>/delivery_4.1_calval_0.4.1/input_dir:/home/rtc_user/input_dir:ro \
+      -v <RTC_DIR>/delivery_4.1_calval_0.4.1/rtc_s1_output_dir:/home/rtc_user/rtc_s1_output_dir \
+      -v <RTC_DIR>/delivery_4.1_calval_0.4.1/scratch_dir:/home/rtc_user/scratch_dir \
+      -i --tty opera/rtc:calval_0.4.1 rtc_s1.py /home/rtc_user/runconfig/rtc_s1.yaml 2>&1 | tee <RTC_DIR>/rtc_at.log
 
-Running on the OPERA PGE Dev machine, execution on all bursts took roughly 110 minutes. Once execution is complete, you should see a number of directories within the `<RTC_DIR>/delivery_4_calval_0.4/output_dir/` directory, one for each burst ID processed. There should be 28 sub-directories, each containing several output products:
+On a c6i.xlarge instance, execution should take about 100 minutes.
 
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4.h5` : HDF5 file containing the metadata for the product(s)
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_VH.tif` : GeoTIFF containing the RTC raster layer for the VH polarization channel
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_VV.tif` : GeoTIFF containing the RTC raster layer for the VV polarization channel
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_incidence_angle.tif` : GeoTIFF containing the "incidence angle" static layer
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_layover_shadow_mask.tif` : GeoTIFF containing the "layover shadow mask" static layer
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_local_incidence_angle.tif` : GeoTIFF containing the "local incidence angle" static layer
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_nlooks.tif` : GeoTIFF containing the "nlooks" static layer
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4_rtc_anf_gamma0_to_beta0.tif` : GeoTIFF containing the "rtc anf" static layer
-* `OPERA_L2_RTC-S1_<BURST-ID>_v0.4.png` : PNG "browse" preview image for the dataset
+To run the container in static layer generation mode:
+
+    docker run --rm -u $(id -u):$(id -g) \
+      -w /home/rtc_user \
+      -v <RTC_DIR>/delivery_4.1_calval_0.4.1/runconfig:/home/rtc_user/runconfig \
+      -v <RTC_DIR>/delivery_4.1_calval_0.4.1/input_dir:/home/rtc_user/input_dir:ro \
+      -v <RTC_DIR>/delivery_4.1_calval_0.4.1/rtc_s1_static_output_dir:/home/rtc_user/rtc_s1_static_output_dir \
+      -v <RTC_DIR>/delivery_4.1_calval_0.4.1/scratch_dir:/home/rtc_user/scratch_dir \
+      -i --tty opera/rtc:calval_0.4.1 rtc_s1.py /home/rtc_user/runconfig/rtc_s1_static.yaml 2>&1 | tee <RTC_DIR>/rtc_static_at.log
+
+On a c6i.4xlarge instance, execution should take about 30 minutes.
+
+Once both executions are complete, you should see a number of directories within the `<RTC_DIR>/delivery_4.1_calval_0.4.1/<rtc_output_dir|rtc_static_output_dir>/` directories, one for each burst ID processed. There should be 28 sub-directories, each containing several output products:
+
+# Baseline
+* `OPERA_L2_RTC-S1_20180504T104507Z_<ProductionDatetime>Z_S1B_30_v0.4.1.h5`
+* `OPERA_L2_RTC-S1_20180504T104507Z_<ProductionDatetime>Z_S1B_30_v0.4.1.tif` 
+* `OPERA_L2_RTC-S1_20180504T104507Z_<ProductionDatetime>Z_S1B_30_v0.4.1.tif`
+* `OPERA_L2_RTC-S1_20180504T104507Z_<ProductionDatetime>Z_S1B_30_v0.4.1_mask.tif`
+* `OPERA_L2_RTC-S1_20180504T104507Z_<ProductionDatetime>Z_S1B_30_v0.4.1.png`
+
+# Static layers
+* `OPERA_L2_RTC-S1-STATIC_20140403_<ProductionDatetime>Z_S1B_30_v0.4.1_incidence_angle.tif`
+* `OPERA_L2_RTC-S1-STATIC_20140403_<ProductionDatetime>Z_S1B_30_v0.4.1_layover_shadow_mask.tif`
+* `OPERA_L2_RTC-S1-STATIC_20140403_<ProductionDatetime>Z_S1B_30_v0.4.1_local_incidence_angle.tif` 
+* `OPERA_L2_RTC-S1-STATIC_20140403_<ProductionDatetime>Z_S1B_30_v0.4.1_mask.tif`
+* `OPERA_L2_RTC-S1-STATIC_20140403_<ProductionDatetime>Z_S1B_30_v0.4.1_number_of_looks.tif`
+* `OPERA_L2_RTC-S1-STATIC_20140403_<ProductionDatetime>Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_beta0.tif`
+* `OPERA_L2_RTC-S1-STATIC_20140403_<ProductionDatetime>Z_S1B_30_v0.4.1_rtc_anf_gamma0_to_sigma0.tif`
+* `OPERA_L2_RTC-S1-STATIC_20140403_<ProductionDatetime>Z_S1B_30_v0.4.1.png`
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
