@@ -54,7 +54,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
     `cp <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/runconfig_cslc_s1_*.yaml <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/runconfig/`
 
-# Create directories named `scratch_s1_cslc` and `scratch_s1_cslc_static` within `<CSLC_DIR>/delivery_cslc_s1_calval_0.4.0`:
+* Create directories named `scratch_s1_cslc` and `scratch_s1_cslc_static` within `<CSLC_DIR>/delivery_cslc_s1_calval_0.4.0`:
 
     `mkdir -p <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/{scratch_s1_cslc,scratch_s1_cslc_static}`
 
