@@ -1,10 +1,10 @@
-This page contains instructions for performing Acceptance Testing for the CSLC-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently **v5.0**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
+This page contains instructions for performing Acceptance Testing for the CSLC-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently **v5.1**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
 
 # Acquiring the CSLC-S1 CalVal Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r5/calval/dockerimg_cslc_s1_calval_0.3.1.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r5/calval/delivery_cslc_s1_calval_0.3.1.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r5/calval/documents`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r5.1/calval/dockerimg_cslc_s1_calval_0.4.0.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r5.1/calval/delivery_cslc_s1_calval_0.4.0.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r5.1/calval/documents`.
 
 Download all archives to a location on your local machine. This location will be referred to throughout this instructions as `<CSLC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
@@ -13,47 +13,52 @@ Note that the sample data is quite large, so the download from AF can take some 
 
 The first step in running the CSLC-S1 image is to load it into Docker via the following command:
 
-    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_calval_0.3.1.tar
+    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_calval_0.4.0.tar
 
-This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `calval_0.3.1`. 
+This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `calval_0.4.0`. 
 
 # Preparing the test data
 
-Once the `delivery_cslc_s1_calval_0.3.1.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
+Once the `delivery_cslc_s1_calval_0.4.0.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
 
-    cd <CSLC_DIR>; unzip delivery_cslc_s1_calval_0.3.1.zip
+    cd <CSLC_DIR>; unzip delivery_cslc_s1_calval_0.4.0.zip
 
-This will create a `delivery_cslc_s1_calval_0.3.1` directory within `<CSLC_DIR>` containing the following files/directories:
+This will create a `delivery_cslc_s1_calval_0.4.0` directory within `<CSLC_DIR>` containing the following files/directories:
 
-    * expected_output_dir/
+    * expected_output_s1_cslc/
       |_ t064_135518_iw1/
          |_ 20220501/
-            |_ static_layers_t064_135518_iw1.h5
             |_ t064_135518_iw1_20220501.h5
             |_ t064_135518_iw1_20220501.png
       |_ <Additional per-burst directories with similar structure>
+    * expected_output_s1_cslc_static/
+      |_ t064_135518_iw1/
+         |_ 20220501/
+            |_ static_layers_t064_135518_iw1.h5
     * input_data/
+      |_ burst_db_20230713-bbox-only.sqlite
       |_ dem_4326.tiff
+      |_ jplg1210.22i
       |_ S1A_IW_SLC__1SDV_20220501T015035_20220501T015102_043011_0522A4_42CC.zip
       |_ S1A_OPER_AUX_POEORB_OPOD_20220521T081912_V20220430T225942_20220502T005942.EOF
-      |_ iono_tec_20220522
-      |_ opera_burst_database_deploy_2022_1212.sqlite3
     * output_s1_cslc/
-    * runconfig_cslc_calval.yaml
+    * output_s1_cslc_static/
+    * runconfig_cslc_s1_r5.1.yaml
+    * runconfig_cslc_s1_static_r5.1.yaml
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_calval_0.3` directory:
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_calval_0.4.0` directory:
 
-* Create a directory named `runconfig`, and copy and rename the existing runconfig YAML file into it:
+* Create a directory named `runconfig`, and copy and rename the existing runconfig YAML files into it:
 
-    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_calval_0.3/runconfig`
+    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/runconfig`
 
-    `cp <CSLC_DIR>/delivery_cslc_s1_calval_0.3/runconfig_cslc_calval.yaml <CSLC_DIR>/delivery_cslc_s1_calval_0.3/runconfig/runconfig_cslc_calval.yaml`
+    `cp <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/runconfig_cslc_s1_*.yaml <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/runconfig/`
 
-# Create a directory named `scratch_s1_cslc` within `<CSLC_DIR>/delivery_cslc_s1_calval_0.3`:
+# Create directories named `scratch_s1_cslc` and `scratch_s1_cslc_static` within `<CSLC_DIR>/delivery_cslc_s1_calval_0.4.0`:
 
-    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_calval_0.3/scratch_s1_cslc`
+    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/{scratch_s1_cslc,scratch_s1_cslc_static}`
 
-* In the copied version of the runconfig, modify the following sections to change relative paths for `input_data` to the absolute path:
+* In the copied versions of both runconfigs, modify the following sections to change relative paths for `input_data` to the absolute path:
 
 ```
     input_file_group:
@@ -69,15 +74,15 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
     dynamic_ancillary_file_group:
       # Digital elevation model
       dem_file: /home/compass_user/input_data/dem_4326.tiff
-      tec_file: /home/compass_user/input_data/iono_tec_20220522
+      tec_file: /home/compass_user/input_data/jplg1210.22i
 
     static_ancillary_file_group:
-      burst_database_file: /home/compass_user/input_data/opera_burst_database_deploy_2022_1212.sqlite3
+      burst_database_file: /home/compass_user/input_data/burst_db_20230713-bbox-only.sqlite
 ```
 
 * Make sure the output and scratch directories have write permissions set
 
-    `chmod ga+w <CSLC_DIR>/delivery_cslc_s1_calval_0.3/output_s1_cslc/ <CSLC_DIR>/delivery_cslc_s1_calval_0.3/scratch_s1_clsc/`
+    `chmod ga+w <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/{output_s1_cslc,scratch_s1_cslc,scratch_s1_cslc_static}`
 
 # Executing the CSLC-S1 container on the sample datasets
 
@@ -85,14 +90,27 @@ We're now ready to execute the CSLC-S1 CalVal delivery. Run the following the co
 
     docker run --rm -u $(id -u):$(id -g) \
       -w /home/compass_user \
-      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.3/runconfig:/home/compass_user/runconfig:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.3/input_data:/home/compass_user/input_data:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.3/output_s1_cslc:/home/compass_user/output_s1_cslc \
-      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.3/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
-      -i --tty opera/cslc_s1:calval_0.3.1 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_calval.yaml
+      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/runconfig:/home/compass_user/runconfig:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/input_data:/home/compass_user/input_data:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/output_s1_cslc:/home/compass_user/output_s1_cslc \
+      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
+      -i --tty opera/cslc_s1:calval_0.4.0 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_s1_r5.1.yaml
 
+On a c6i.4xlarge instance, execution should take about 35 minutes.
 
-With static layers enabled, execution should take roughly 5 hours on the opera-dev-pge machine. Once execution is complete, you should see 28 sub-directories within the `output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains an `.h5` file for the burst, an `.h5` file for the static layers, and a single `.png` for the "browse" preview image.
+To run the container in static layer generation mode:
+
+    docker run --rm -u $(id -u):$(id -g) \
+      -w /home/compass_user \
+      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/runconfig:/home/compass_user/runconfig:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/input_data:/home/compass_user/input_data:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/output_s1_cslc_static:/home/compass_user/output_s1_cslc_static \
+      -v <CSLC_DIR>/delivery_cslc_s1_calval_0.4.0/scratch_s1_cslc_static:/home/compass_user/scratch_s1_cslc_static \
+      -i --tty opera/cslc_s1:calval_0.4.0 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_s1_static_r5.1.yaml
+ 
+On a c6i.4xlarge instance, execution should take about 75 minutes.
+
+Once execution is complete, you should see 28 sub-directories within the `output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains an `.h5` file for the burst, an `.h5` file for the static layers, and a single `.png` for the "browse" preview image.
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
