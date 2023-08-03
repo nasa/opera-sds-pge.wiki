@@ -110,7 +110,7 @@ To run the container in static layer generation mode:
  
 On a c6i.4xlarge instance, execution should take about 75 minutes.
 
-Once execution is complete, you should see 28 sub-directories within the `output_s1_cslc` directory, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains an `.h5` file for the burst, an `.h5` file for the static layers, and a single `.png` for the "browse" preview image.
+Once execution is complete, you should see 28 sub-directories within the `output_s1_cslc` and `output_s1_cslc_static` directories, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains the products.
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
@@ -154,27 +154,27 @@ for burst_id in "${burst_ids[@]}"; do
   echo "Comparing results for ${burst_id}"
 
   docker run --rm -u $(id -u):$(id -g) -it \
-    -v $(pwd)/delivery_cslc_s1_calval_0.3/expected_output_dir:/home/compass_user/expected_output_dir:ro \
-    -v $(pwd)/delivery_cslc_s1_calval_0.3/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
-    opera/cslc_s1:calval_0.3.1 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
-    -r /home/compass_user/expected_output_dir/${burst_id}/20220501/${burst_id}_20220501.h5 \
+    -v $(pwd)/delivery_cslc_s1_calval_0.4.0/expected_output_s1_cslc:/home/compass_user/expected_output_s1_cslc:ro \
+    -v $(pwd)/delivery_cslc_s1_calval_0.4.0/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
+    opera/cslc_s1:calval_0.4.0 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
+    -r /home/compass_user/expected_output_s1_cslc/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/${burst_id}_20220501.h5 \
     -p CSLC
 
   docker run --rm -u $(id -u):$(id -g) -it \
-    -v $(pwd)/delivery_cslc_s1_calval_0.3/expected_output_dir:/home/compass_user/expected_output_dir:ro \
-    -v $(pwd)/delivery_cslc_s1_calval_0.3/output_s1_cslc:/home/compass_user/output_s1_cslc:ro \
-    opera/cslc_s1:calval_0.3.1 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
-    -r /home/compass_user/expected_output_dir/${burst_id}/20220501/static_layers_${burst_id}.h5 \
-    -s /home/compass_user/output_s1_cslc/${burst_id}/20220501/static_layers_${burst_id}.h5 \
+    -v $(pwd)/delivery_cslc_s1_calval_0.4.0/expected_output_s1_cslc_static:/home/compass_user/expected_output_s1_cslc_static:ro \
+    -v $(pwd)/delivery_cslc_s1_calval_0.4.0/output_s1_cslc_static:/home/compass_user/output_s1_cslc_static:ro \
+    opera/cslc_s1:calval_0.4.0 python /home/compass_user/OPERA/COMPASS/src/compass/utils/validate_product.py \
+    -r /home/compass_user/expected_output_s1_cslc_static/${burst_id}/20220501/static_layers_${burst_id}.h5 \
+    -s /home/compass_user/output_s1_cslc_static/${burst_id}/20220501/static_layers_${burst_id}.h5 \
     -p static_layers
 done
 
 ```
 
-After giving the script a name, such as `cslc_compare_products_calval_0.3.1.sh` and making it executable, you can compare all expected/actual products with the following command. The script must also be stored within `<CSLC_DIR>`. 
+After giving the script a name, such as `cslc_compare_products_calval_0.4.0.sh` and making it executable, you can compare all expected/actual products with the following command. The script must also be stored within `<CSLC_DIR>`. 
 
-    <CSLC_DIR>/cslc_compare_products_calval_0.3.1.sh 
+    <CSLC_DIR>/cslc_compare_products_calval_0.4.0.sh 
 
 A similar console output should be returned for each of the burst products:
 
