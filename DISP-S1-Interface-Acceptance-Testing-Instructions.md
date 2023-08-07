@@ -19,7 +19,7 @@ The first step in running the DISP-S1 image is to load it into Docker via the fo
 
     docker load -i ${DISP_DIR}/dockerimg_disp_s1_interface_r2.1.tar
 
-This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.1`. 
+This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.1.2`. 
 
 # Preparing the test data (using small dataset)
 
