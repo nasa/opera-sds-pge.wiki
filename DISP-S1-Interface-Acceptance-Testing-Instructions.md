@@ -79,7 +79,7 @@ The docker command to run this is:
 For example, if the SAS was run using the example command above and the result is in the output/ directory, the validation program can be run as as follows:
 
     docker run --rm --volume ${DISP_DIR}/delivery_data_dolphin_small:/work \
-        opera-adt/disp-s1:0.1.2 python \
+        opera/disp-s1:0.1.2 python \
         /dolphin/scripts/release/validate_product.py \
         golden_output/20180101_20180330.unw.nc output/20180101_20180330.unw.nc
 
