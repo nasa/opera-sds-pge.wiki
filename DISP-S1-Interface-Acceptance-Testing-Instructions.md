@@ -17,7 +17,7 @@ Download container tarball and sample data files to a location on your local mac
 
 The first step in running the DISP-S1 image is to load it into Docker via the following command:
 
-    docker load -i ${DISP_DIR}/dockerimg_disp_s1_interface.tar
+    docker load -i ${DISP_DIR}/dockerimg_disp_s1_interface_r2.1.tar
 
 This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.1`. 
 
@@ -44,7 +44,7 @@ Change directory into the sample data directory:
 
 We're now ready to execute the DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
 
-    docker run --rm --user $(id -u):$(id -g) --volume ${DISP_DIR}/delivery_data_dolphin_small:/work opera/disp-s1:0.1 dolphin run --pge runconfig.yaml
+    docker run --rm --user $(id -u):$(id -g) --volume ${DISP_DIR}/delivery_data_dolphin_small:/work opera/disp-s1:0.1.2 dolphin run --pge runconfig.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
