@@ -107,7 +107,7 @@ To run the container in static layer generation mode:
       -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/scratch_s1_cslc_static:/home/compass_user/scratch_s1_cslc_static \
       -i --tty opera/cslc_s1:final_0.5.0 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_s1_static_r6.yaml
  
-On a c6i.2xlarge instance, execution should take about TBD minutes.
+On a c6i.2xlarge instance, execution should take about 135 minutes.
 
 Once execution is complete, you should see 28 sub-directories within the `output_s1_cslc` and `output_s1_cslc_static` directories, one for each burst processed. Each burst subdir should contain a `20220501` directory which itself contains the products.
 
