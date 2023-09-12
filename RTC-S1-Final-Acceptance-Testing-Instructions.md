@@ -64,7 +64,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
     `mkdir -p <RTC_DIR>/delivery_5_final_1.0.0/input_dir`
 
-    `mv <RTC_DIR>/delivery_5_final_1.0.0/{dem.tif,burst_db_0.2.0_230831-bbox-only.sqlite,S1B*} <RTC_DIR>/delivery_5_calval_1.0.0/input_dir/`
+    `mv <RTC_DIR>/delivery_5_final_1.0.0/{dem.tif,burst_db_0.2.0_230831-bbox-only.sqlite,S1B*} <RTC_DIR>/delivery_5_final_1.0.0/input_dir/`
 
 * Modify the copied runconfigs to point the input products to the location we will be mounting to within the container (**/home/rtc_user/input_dir**). The sections of the `input_file_group` should be modified to match the following:
 
@@ -132,7 +132,7 @@ To run the container in static layer generation mode:
 
 On a c6i.2xlarge instance, execution should take about 50 minutes.
 
-Once both executions are complete, you should see a number of directories within the `<RTC_DIR>/delivery_4.1_calval_0.4.1/<rtc_output_dir|rtc_static_output_dir>/` directories, one for each burst ID processed. There should be 28 sub-directories, each containing several output products:
+Once both executions are complete, you should see a number of directories within the `<RTC_DIR>/delivery_5_final_1.0.0/<rtc_output_dir|rtc_static_output_dir>/` directories, one for each burst ID processed. There should be 28 sub-directories, each containing several output products:
 
 # Baseline
 * `OPERA_L2_RTC-S1_<BurstId>_20180504T104507Z_<ProductionDatetime>Z_S1B_30_v1.0.0.h5`
