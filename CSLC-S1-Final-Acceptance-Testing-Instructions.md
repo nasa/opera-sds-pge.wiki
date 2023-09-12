@@ -76,7 +76,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
       tec_file: /home/compass_user/input_data/jplg1210.22i
 
     static_ancillary_file_group:
-      burst_database_file: /home/compass_user/input_data/burst_db_20230713-bbox-only.sqlite
+      burst_database_file: /home/compass_user/input_data/burst_db_0.2.0_230831-bbox-only.sqlite
 ```
 
 * Make sure the output and scratch directories have write permissions set
