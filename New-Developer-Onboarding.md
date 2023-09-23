@@ -1,5 +1,5 @@
 
-## Useful links for resources requiring account access
+## Links for resources requiring account access
 
 * Developer access for OPERA PGE GitHub Repository: https://github.com/nasa/opera-sds-pge
      * Developers need a pre-existing public github account. This account name will be provided in the NAMS request form for access to our repo.
@@ -31,3 +31,8 @@
 * OPERA ADT Github Repo: https://github.com/opera-adt
      * This is the public repository for the SAS source code developed by ADT. 
      * Read access should be sufficient for OPERA PGE developers
+
+## Useful background information
+
+* Article describing the "Mixin" design pattern leveraged heavily by the OPERA PGE architecture
+     * https://www.thedigitalcatonline.com/blog/2020/03/27/mixin-classes-in-python/
