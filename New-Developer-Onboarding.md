@@ -3,7 +3,7 @@
 
 * Developer access for OPERA PGE GitHub Repository: https://github.com/nasa/opera-sds-pge
      * Developers need a pre-existing public github account. This account name will be provided in the NAMS request form for access to our repo.
-     * Developers need to submit a [NAMS request](https://nams.nasa.gov/) for the “AGCY NASA Github Collaborator Form” (https://nams.nasa.gov/nams/asset/227756/383426512)
+     * Developers need to submit a [NAMS request](https://nams.nasa.gov/) for the “AGCY NASA Github Collaborator Form”
      * On the NAMS form, for sponsor use Group Supervisor name
      * For **TEAMS & REPOSITORIES** provide the following:
          * https://github.com/nasa/opera-sds-pge
