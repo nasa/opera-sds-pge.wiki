@@ -32,7 +32,15 @@
      * This is the public repository for the SAS source code developed by ADT. 
      * Read access should be sufficient for OPERA PGE developers
 
-## Development Environment Setup
+## Local Development Environment Setup
+
+For development of PGE code on a local workstation, we strongly recommend use of the PyCharm Python IDE, as it is free (for the Community Edition), available for Windows/OSX/Linux, and has a wealth of built-in functionality to simplify/streamline tasks such as code refactoring and unit test development.
+
+The latest version of PyCharm Community Edition is available here: https://www.jetbrains.com/pycharm/download/
+
+TODO: Add instructions for importing OPERA PGE repo as a PyCharm project
+
+## opera-dev-pge Development Environment Setup
 
 The primary development machine for OPERA PGE work is "opera-dev-pge", which can be logged into using JPL credentials when on the JPL VPN.
 
