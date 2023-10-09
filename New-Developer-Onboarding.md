@@ -34,11 +34,86 @@
 
 ## Local Development Environment Setup
 
+### Python Installation
+
+If Python is not available on your local workstation, or it is not at least v3.9, download and install Python for the host OS from the following link: https://www.python.org/downloads/
+
+### Homebrew Installation
+
+If developing on OSX, installing the Homebrew Package Manager is *highly* recommended. Instructions for installing Homebrew can be found here: https://brew.sh/ 
+
+Some of the container build scripts expect the GNU style of common shell utilities, as opposed to the OSX versions.
+If developing on OSX, make sure you install the `coreutils` package prior to attempting a container build:
+
+    brew install coreutils
+
+### Repository Setup
+
+The first step in when setting up a local development environment should be to clone a copy of the repository
+
+    cd <Local repository directory>
+    git clone https://github.com/nasa/opera-sds-pge.git
+
+Next, we want to install a [Python Virtual Environment (venv)](https://docs.python.org/3/library/venv.html), which will ensure that we can install library dependencies without conflicting with the system installation of Python.
+
+The following commands will create a Virtual Environment named `venv`, and then activate it (making it the active Python installation within the current shell session):
+
+    cd <Local repository directory>/opera-sds-pge/
+    python3 -m venv venv
+    source venv/bin/activate
+
+The Virtual Environment will be installed to a `venv` directory within the `opera-sds-pge` directory. We will use this location when importing the code into PyCharm, which is described below.
+
+Finally, install the package and its dependencies for development into the Virtual Environment:
+
+    cd <Local repository directory>/opera-sds-pge/
+    pip install --editable '.[dev]'
+
+### PyCharm IDE Installation/Setup
+
 For development of PGE code on a local workstation, we strongly recommend use of the PyCharm Python IDE, as it is free (for the Community Edition), available for Windows/OSX/Linux, and has a wealth of built-in functionality to simplify/streamline tasks such as code refactoring and unit test development.
 
 The latest version of PyCharm Community Edition is available here: https://www.jetbrains.com/pycharm/download/
 
-TODO: Add instructions for importing OPERA PGE repo as a PyCharm project
+### Importing the Repository as a PyCharm Project
+
+Upon opening PyCharm, you should see a Welcome window similar to the screenshot below. To import the cloned OPERA PGE repository as a PyCharm project, click the "New Project" button in the upper right corner:
+
+
+<img width="879" alt="Screenshot 2023-10-09 at 2 24 30 PM" src="https://github.com/nasa/opera-sds-pge/assets/72415379/72e05cd9-00b1-4f39-89c8-ea5e9a773430">
+
+
+From the New Project menu, enter the path to the cloned copy of the OPERA PGE Repository in the Location field:
+
+
+<img width="799" alt="Screenshot 2023-10-09 at 2 34 12 PM" src="https://github.com/nasa/opera-sds-pge/assets/72415379/95b67f5b-a987-445c-a1b6-a44ef8c68f8e">
+
+
+Next, ensure the "Previously configured interpreter" radio box is checked, then click the "Add Interpreter" link to the right of the field:
+
+
+<img width="879" alt="Screenshot 2023-10-09 at 2 37 14 PM" src="https://github.com/nasa/opera-sds-pge/assets/72415379/345c6dd2-9d2a-4c2e-83c2-34fc7e5722c9">
+
+This will open the "Add Python Interpreter" menu. This is where we will instruct PyCharm to utilize the Python executable within the Virtual Environment which was installed above. Make sure "Virtualenv Environment" is selected from the sub-menu on the left side of the window, and then check the "Existing" radio button. Next, click the ellipses button (highlighted in red) to open a file system browser, and use it to browse to the location of the Python exe within the Virtual Environment. This should be `<Local repository directory>/opera-sds-pge/venv/bin/python3`
+
+
+<img width="904" alt="Screenshot 2023-10-09 at 2 32 44 PM" src="https://github.com/nasa/opera-sds-pge/assets/72415379/0cf7485e-3e2b-4b25-91f1-196971862e95">
+
+Click "OK" on the Add Python Interpreter menu, then click "Create" on the New Project window. You should see a pop-up dialog box stating that the selected directory is not empty. Click the "Create from Existing Sources" button to continue:
+
+
+<img width="433" alt="Screenshot 2023-10-09 at 2 48 40 PM" src="https://github.com/nasa/opera-sds-pge/assets/72415379/9dfb7289-d1a6-4507-95fa-dea4fa9468e0">
+
+The main IDE window should now show the `opera-sds-pge` project displayed in the Project browser on the left side of the window. From here you can navigate the available source files and double click them to open in the editor window.
+
+To ensure the project has been imported correctly, open the source file `requirements.txt` within the top-level of the Project. Once opened in an editor window, PyCharm will index the file and determine if there are any missing dependencies which should be installed. If you see any of the package names highlighted in yellow, it means that PyCharm could not find a local installation of the required package. If you hover your cursor over the name of the missing package, a tool window should pop up with an option to have PyCharm download and install the required package for you:
+
+<img width="1234" alt="Screenshot 2023-10-09 at 2 58 36 PM" src="https://github.com/nasa/opera-sds-pge/assets/72415379/d939c430-c3c4-4b9f-a0c7-04de0eff5c2d">
+
+Repeat this for all missing package dependencies as needed.
+
+After installing dependencies, the last step is to configure the Project such that PyCharm is aware of which directory contains all the source code.
+
 
 ## opera-dev-pge Development Environment Setup
 
