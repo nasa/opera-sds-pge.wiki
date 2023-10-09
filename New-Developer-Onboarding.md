@@ -208,7 +208,7 @@ With the API Key now available, the following command can be used to download an
 curl -H "X-JFrog-Art-Api:<API_KEY>" -O "https://artifactory-fn.jpl.nasa.gov/artifactory/<TARGET_FILE_PATH>"
 ```
 
-Where `<API_KEY>` is the key value copied earlier, and <TARGET_FILE_PATH> is the Artifactory path to the file to download, such as `general/gov/nasa/jpl/opera/adt/dswx_s1/r1/interface/dockerimg_dswx_s1_interface_0.1.tar`
+Where `<API_KEY>` is the key value copied earlier, and `<TARGET_FILE_PATH>` is the Artifactory path to the file to download, such as `general/gov/nasa/jpl/opera/adt/dswx_s1/r1/interface/dockerimg_dswx_s1_interface_0.1.tar`
 
 To push an artifact to Artifactory for storage:
 
