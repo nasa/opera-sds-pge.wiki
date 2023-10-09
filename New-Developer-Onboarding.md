@@ -112,7 +112,15 @@ To ensure the project has been imported correctly, open the source file `require
 
 Repeat this for all missing package dependencies as needed.
 
-After installing dependencies, the last step is to configure the Project such that PyCharm is aware of which directory contains all the source code.
+After installing dependencies, the last step is to configure the Project such that PyCharm is aware of the directory containing our  source code when it performs indexing. To do so, open the PyCharm settings menu (pictured for OSX):
+
+<img width="656" alt="Screenshot 2023-10-09 at 3 21 23 PM" src="https://github.com/nasa/opera-sds-pge/assets/72415379/afbd53c4-bba6-4be5-91fe-d798be0bb1bf">
+
+From the Settings menu, on the left-hand side, expand the submenu named "Project: opera-sds-pge", then select "Project Structure" from the sublist. Within the main Project Structure menu, select the `src` directory of the Repository structure, and then click the light-blue "Sources" button above to mark the `src` directory as containing source code to be indexed. Next, highlight the `venv` directory, and then click the orange "Excluded" button to mark the directory as excluded from indexing. When finished, your menu should look like the following screenshot:
+
+<img width="974" alt="Screenshot 2023-10-09 at 3 23 36 PM" src="https://github.com/nasa/opera-sds-pge/assets/72415379/9eb4a4a8-d5c1-4290-85cb-de923bd4734c">
+
+Click "OK" in the lower right corner to accept the changes. The project should now be ready for development.
 
 
 ## opera-dev-pge Development Environment Setup
