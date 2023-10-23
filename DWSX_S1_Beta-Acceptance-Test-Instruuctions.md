@@ -4,7 +4,7 @@ This page contains instructions for performing Acceptance Testing for the DSWx-S
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r2.1/beta/dockerimg_dswx_s1_beta_0.2.1.tar`.  Sample inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r2.1/interface/interface_share.zip`.  Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r1/beta/documents`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r2.1/beta/dockerimg_dswx_s1_beta_0.2.1.tar`.  Sample inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r2.1/interface/sample_data.zip`.  Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r1/beta/documents`.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DSWX-S1_DIR>`
 Note that the sample data is quite large, so the download from Artifactory can take some time. 
@@ -21,11 +21,11 @@ Use the following command to verify the Docker image with the name `opera/dswx-s
 
 # Preparing the test data
 
-Once the `sample.zip` file is downloaded to your local machine, unpack it to `<DSWX-S1_DIR>`:
+Once the `sample_data.zip` file is downloaded to your local machine, unpack it to `<DSWX-S1_DIR>`:
 
         cd <DSWX-S1_DIR>; unzip sample_data.zip
 
-This will create a `interface_share` directory within `<DSWX-S1_DIR>` containing the following files/directories:
+This will create a `sample_data` directory within `<DSWX-S1_DIR>` containing the following files/directories:
 
         expected_output/
         input_data/
