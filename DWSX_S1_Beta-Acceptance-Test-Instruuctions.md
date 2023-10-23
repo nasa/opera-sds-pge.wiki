@@ -4,7 +4,7 @@ This page contains instructions for performing Acceptance Testing for the DSWx-S
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r1/interface/dockerimg_dswx_s1_interface_0.1.tar`.  Sample inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r1/interface/interface_share.zip`.  Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r1/interface/documents`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r2.1/beta/dockerimg_dswx_s1_beta_0.2.1.tar`.  Sample inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r2.1/interface/interface_share.zip`.  Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/dswx_s1/r1/beta/documents`.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DSWX-S1_DIR>`
 Note that the sample data is quite large, so the download from Artifactory can take some time. 
@@ -13,33 +13,35 @@ Note that the sample data is quite large, so the download from Artifactory can t
 
 The first step in running the DSWx-S1 image is to load it into Docker via the following command:
 
-        docker load -i <DSWX-S1_DIR>/dockerimg_dswx_s1_interface_0.1.tar
+        docker load -i <DSWX-S1_DIR>/dockerimg_dswx_s1_beta_0.2.1.tar
 
-Use the following command to verify the Docker image with the name `opera/dswx-s1` and the tag `interface_0.1` has been added to your Docker repository:
+Use the following command to verify the Docker image with the name `opera/dswx-s1` and the tag `beta_0.2.1` has been added to your Docker repository:
     
         docker image ls 
 
 # Preparing the test data
 
-Once the `interface_share.zip` file is downloaded to your local machine, unpack it to `<DSWX-S1_DIR>`:
+Once the `sample.zip` file is downloaded to your local machine, unpack it to `<DSWX-S1_DIR>`:
 
-        cd <DSWX-S1_DIR>; unzip interface_share.zip
+        cd <DSWX-S1_DIR>; unzip sample_data.zip
 
 This will create a `interface_share` directory within `<DSWX-S1_DIR>` containing the following files/directories:
 
         expected_output/
         input_data/
         output_dir/
+        reconfig/
         scratch/
+        scratch_dir/
         dswx_s1.yaml
 
 In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `interface_share` directory:
 
 * Create a directory named `runconfig`, and copy the existing runconfig YAML file into it:
 
-        `mkdir -p <DSWX-S1_DIR>/interface_share/runconfig`
+        `mkdir -p <DSWX-S1_DIR>/sample_data/runconfig`
 
-        `cp <DSWX-S1_DIR>/interface_share/dswx_s1.yaml <DSWX-S1_DIR>/interface_share/runconfig/dswx_s1.yaml`
+        `cp <DSWX-S1_DIR>/sample/dswx_s1.yaml <DSWX-S1_DIR>/sample_data/runconfig/dswx_s1.yaml`
 
 * Make sure the output and scratch directories have write permissions set
 
@@ -50,12 +52,13 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 We're now ready to execute the DSWX-S1 Interface. Run the following the command to kick off execution with the test assets:
 
         docker run --rm -u $(id -u):$(id -g) \
-          -v <DSWX-S1_DIR>/interface_share/runconfig:/home/conda/runconfig:ro \
-          -v <DSWX-S1_DIR>/interface_share/input_data:/home/conda/input_data:ro \
-          -v <DSWX-S1_DIR>/interface_share/output_dir:/home/conda/output_dir \
-          -v <DSWX-S1_DIR>/interface_share/scratch:/home/conda/scratch \
-          -i --tty opera/dswx-s1:interface_0.1 sh -ci "python3 dswx-s1-0.1.0/src/dswx_sar/dswx_s1.py runconfig/dswx_s1.yaml \
-             --log output_dir/dswx_s1.log"
+          -v <DSWX-S1_DIR>/sample_data/runconfig:/home/dswx_user/runconfig:ro \
+          -v <DSWX-S1_DIR>/sample_data/input_data:/home/dswx_user/input_data:ro \
+          -v <DSWX-S1_DIR>/sample_data/output_dir:/home/dswx_user/output_dir \
+          -v <DSWX-S1_DIR>/sample_data/input_dir:/home/dswx_user/scratch/input_dir \
+          -v <DSWX-S1_DIR>/sample_data/scratch:/home/dswx_user/scratch \
+          -i --tty opera/dswx-s1:beta_0.2.1 sh -ci "dswx_s1.py /home/dswx_user/scratch/runconfig/dswx_s1.yaml \
+             --log /home/dswx_user/scratch/output_dir/dswx_s1_0.2.1.log"
 
 Execution should be complete in under 5 minutes.  Once complete, you should see forty-eight files in <DSWX-S1_DIR>/interface_share/output_dir.  Files can be categorized into sets of three GeoTIFF files sharing the same time stamps (for more information see _OPERA_DSWX_S1_SAS_Design_Doc_IF.docx_ in the _'documents'_ directory, optionally downloaded from Artifactory):
 
