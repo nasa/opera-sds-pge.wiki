@@ -60,24 +60,17 @@ We're now ready to execute the DSWX-S1 Interface. Run the following the command 
           -i --tty opera/dswx-s1:beta_0.2.1 sh -ci "dswx_s1.py /home/dswx_user/scratch/runconfig/dswx_s1.yaml \
              --log /home/dswx_user/scratch/output_dir/dswx_s1_0.2.1.log"
 
-Execution should be complete in under 5 minutes.  Once complete, you should see forty-eight files in <DSWX-S1_DIR>/interface_share/output_dir.  Files can be categorized into sets of three GeoTIFF files sharing the same time stamps (for more information see _OPERA_DSWX_S1_SAS_Design_Doc_IF.docx_ in the _'documents'_ directory, optionally downloaded from Artifactory):
+Execution should be complete in under 5 minutes.  Once complete, you should see 24 files in <DSWX-S1_DIR>/sample_data/output_dir.  Files can be categorized into sets of three GeoTIFF files sharing the same time stamps (for more information see _OPERA_DSWX_S1_SAS_Design_Doc_IF.docx_ in the _'documents'_ directory, optionally downloaded from Artifactory):
 
-          OPERA_L3_DSWx-S1_T18MVA_20200702T231843Z_20230323T204228Z_v0.1_B01_WTR.tif
-          OPERA_L3_DSWx-S1_T18MVA_20200702T231843Z_20230323T204228Z_v0.1_B02_BWTR.tif
-          OPERA_L3_DSWx-S1_T18MVA_20200702T231843Z_20230323T204228Z_v0.1_B03_CONF.tif
+          OPERA_L3_DSWx-S1_T18MVT_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B01_BWTR.tif
+          OPERA_L3_DSWx-S1_T18MVT_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B02_WTR.tif
+          OPERA_L3_DSWx-S1_T18MVT_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B03_CONF.tif
 
-Currently no log file is written to the output_dir.  There is also no comparison script available, so manual verification of the files within the _output_dir_ directory against the files within the _expected_output_ directory is the best we can do until a script is supplied.
+With this version a log file is written to the output_dir.  There is also no comparison script available, so manual verification of the files within the _output_dir_ directory against the files within the _expected_output_ directory is the best we can do until a script is supplied.
 
-# Known Issues
+# Known Issues with this version
 
-* The log file is not being written to the output directory.
 * No comparison script was made available to verify the output data.
-* There are typos in the run docker sections of the documentation:
 
-         In _OPERA_DSWX_S1_SAS_Design_Doc_IF.docx_, section 5.1.3 
-               'dswx_s1' should be 'dswx-s1' and 'interface_v0.1' should be 'interface_0.1' in the 'docker run' command and argument descriptions.
-
-         In _OPERA_DSWx_S1_IF_R1_Delivery_Summary_, section 2.3.3 
-               'dswx_s1' should be 'dswx-s1' in the 'docker run' command.
 
 
