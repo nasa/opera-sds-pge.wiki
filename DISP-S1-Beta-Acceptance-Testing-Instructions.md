@@ -48,4 +48,27 @@ This will create a `delivery_data_small` directory within `<DISP_S1_DIR>` contai
 
 
 
+Change directory into the sample data directory:
+
+cd ${DISP_S1_DIR}/delivery_data_small
+
+We're now ready to execute the DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
+
+docker run --rm --user $(id -u):$(id -g) --volume ${DISP_S1_DIR}/delivery_data_small:/work opera/disp-s1:0.2 work run --pge runconfig.yaml
+
+The docker container will output progress messages as it runs, e.g.:
+
+[2023-06-09 19:38:35] INFO     Found SLC files from 2 bursts       s1_disp.py:61
+...
+
+Execution time for the small test case on opera-dev-pge was 12.6 minutes.
+
+(Note: Execution of full granule took nearly 13 hours on opera-dev-pge)
+
+When the docker run is finished, a scratch/ and output/ directory will have been created.
+
+The output/ directory will contain the product file:
+
+-rw-r--r-- 1 dinglish cloud-user 15122614 Jun  9 20:42 20180101_20180330.unw.nc
+
 
