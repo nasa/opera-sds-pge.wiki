@@ -50,9 +50,11 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
   Create a directory named `runconfig` just under 'delivery_data_small`, and move the existing runconfig YAML files into it:
 
-    `mkdir -p <D_DIR>/test_datasets/{l30_greenland|s30_louisiana}/runconfig`
+    `mkdir -p <DIST_S1_DIR>/delivery_data_small/runconfig`
 
-    `mv <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/dswx_hls.yaml <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/runconfig`
+    `mv <DIST_S1_DIR>/delivery_data_small/config_files/*.yaml <DIST_S1_DIR>/delivery_data_small/runconfig/`
+
+    Note:  There will be 2 sets of runconfig files one historical and one forwards.  These will be used as input for separate runs of the container.
 
 # Executing the DISP-S1 container on the sample datasets
 
@@ -62,7 +64,7 @@ cd ${DISP_S1_DIR}/delivery_data_small
 
 We're now ready to execute the DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
 
-docker run --rm --user $(id -u):$(id -g) --volume ${DISP_S1_DIR}/delivery_data_small:/work opera/disp-s1:0.2 work run --pge runconfig.yaml
+docker run --rm --user $(id -u):$(id -g) --volume ${DISP_S1_DIR}/delivery_data_small:/work opera/disp-s1:0.2 disp-s1 run --pge runconfig_forward.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
