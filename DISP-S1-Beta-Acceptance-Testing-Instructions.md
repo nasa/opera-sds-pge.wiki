@@ -19,7 +19,7 @@ The first step in running the CSLC-S1 image is to load it into Docker via the fo
 
     docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_beta.tar
 
-This should add the Docker image to your local repository with the name `opera/disp_s1` and the tag `beta_0.1`. 
+This should add the Docker image to your local repository with the name `opera/disp_s1` and the tag `0.2`. 
 
 
 
