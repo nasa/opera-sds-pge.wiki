@@ -52,4 +52,9 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
     mv  <DISP_S1_DIR>/delivery_data_small/config_files/ <DISP_S1_DIR>/delivery_data_small/runconfig/ 
 
+# Executing the DSWx-HLS container on the sample datasets
+
+We're now ready to execute the DISP-S1 Beta. Run the following the command to kick off execution for each dataset:
+
+
 
