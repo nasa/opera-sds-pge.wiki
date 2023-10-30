@@ -13,4 +13,13 @@ Download both images to a location on your local machine. This location will be 
 Note that the sample data is almost 4 gigabytes, so the download from AF may take some time. 
 
 
+# Loading the image into Docker
+
+The first step in running the CSLC-S1 image is to load it into Docker via the following command:
+
+    docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_beta.tar
+
+This should add the Docker image to your local repository with the name `opera/disp_s1` and the tag `beta_0.1`. 
+
+
 
