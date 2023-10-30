@@ -46,16 +46,10 @@ This will create a `delivery_data_small` directory within `<DISP_S1_DIR>` contai
 * input_slcs/
 * delivery_data_small.tar
 
-In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into container instance as Docker Volumes. To help streamline this process, we recommend making the following changes to the `delivery_data_small` directory:
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_data_small` directory:
 
-1. Rename the `delivery_2_beta` directory to `test_datasets`
+    Rename the 'config_files' directory 'runconfig'
 
-    `mv <DSWx_DIR>/delivery_2_beta <DSWx_DIR>/test_datasets` 
-
-2. Create a directory named `runconfig` within each dataset directory, and move the existing runconfig YAML file into them:
-
-    `mkdir -p <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/runconfig`
-
-    `mv <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/dswx_hls.yaml <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/runconfig`
+    mv  <DISP_S1_DIR>/delivery_data_small/config_files/ <DISP_S1_DIR>/delivery_data_small/runconfig/ 
 
 
