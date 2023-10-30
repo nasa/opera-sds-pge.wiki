@@ -54,7 +54,16 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 # Executing the DSWx-HLS container on the sample datasets
 
-We're now ready to execute the DISP-S1 Beta. Run the following the command to kick off execution for each dataset:
+We're now ready to execute the DISP-S1 Beta. Run the following the command to kick off execution with the test assets:
+
+    docker run --rm -u $UID:$(id -g) \
+      -w /home/compass_user \
+      -v <DISP_S1_DIR>/delivery_data_small/runconfig:/home/compass_user/runconfig:ro \
+      -v <DISP_S1_DIR>//delivery_data_small/input_data:/home/compass_user/input_data:ro \
+      -v <DISP_S1_DIR>/delivery_data_small/output_s1_cslc:/home/compass_user/output_s1_cslc \
+      -v <DISP_S1_DIR>/delivery_data_small/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
+      -i --tty opera/disp_s1:02 s1_disp.py /home/compass_user/runconfig/runconfig_disp_beta.yaml
+
 
 
 
