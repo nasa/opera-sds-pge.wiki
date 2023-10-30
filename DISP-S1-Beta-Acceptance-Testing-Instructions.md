@@ -26,16 +26,27 @@ Once the `delivery_data_small.tar` file is downloaded to your local machine, unp
 
     tar -xvf delivery_data_small.tar
 
-This will create a `delivery_data_small` directory within `<DISP_S1_DIR>` containing two test dataset
+This will create a `delivery_data_small` directory within `<DISP_S1_DIR>` containing the following directories:
 
-* expected_output_dir/
-* input_dir/
-* output_dir/
-* scratch_dir/
-* dswx_hls.yaml
-* README.txt
+* config_files/
+* dynamic_ancillary_files/
+   * average_coherence/
+   * ionosphere_files/
+   * ps_files/
+   * static_layers/
+   * troposphere_files/
+   * dem.tif
+   * watermask.flg.aux
+   * watermask.flg.rsc
+* golden_output/
+   * forward/
+      * compressed_slcs/
+   * historical/
+      * compressed_slcs/
+* input_slcs/
+* delivery_data_small.tar
 
-In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into container instance as Docker Volumes. To help streamline this process, we recommend making the following changes to the `delivery_2_beta` directory:
+In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into container instance as Docker Volumes. To help streamline this process, we recommend making the following changes to the `delivery_data_small` directory:
 
 1. Rename the `delivery_2_beta` directory to `test_datasets`
 
