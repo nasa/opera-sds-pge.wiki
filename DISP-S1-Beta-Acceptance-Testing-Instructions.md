@@ -12,7 +12,6 @@ Documentation for the delivery is under general/gov/nasa/jpl/opera/adt/disp_s1/r
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DISP_S1_DIR>`
 Note that the sample data is almost 4 gigabytes, so the download from AF may take some time. 
 
-
 # Loading the image into Docker
 
 The first step in running the DISP-S1 image is to load it into Docker via the following command:
@@ -21,5 +20,31 @@ The first step in running the DISP-S1 image is to load it into Docker via the fo
 
 This should add the Docker image to your local repository with the name `opera/disp_s1` and the tag `0.2`. 
 
+# Preparing the test data
+
+Once the `delivery_data_small.tar` file is downloaded to your local machine, unpack it to `<DISP_S1_DIR>`:
+
+    tar -xvf delivery_data_small.tar
+
+This will create a `delivery_data_small` directory within `<DISP_S1_DIR>` containing two test dataset
+
+* expected_output_dir/
+* input_dir/
+* output_dir/
+* scratch_dir/
+* dswx_hls.yaml
+* README.txt
+
+In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into container instance as Docker Volumes. To help streamline this process, we recommend making the following changes to the `delivery_2_beta` directory:
+
+1. Rename the `delivery_2_beta` directory to `test_datasets`
+
+    `mv <DSWx_DIR>/delivery_2_beta <DSWx_DIR>/test_datasets` 
+
+2. Create a directory named `runconfig` within each dataset directory, and move the existing runconfig YAML file into them:
+
+    `mkdir -p <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/runconfig`
+
+    `mv <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/dswx_hls.yaml <DSWx_DIR>/test_datasets/{l30_greenland|s30_louisiana}/runconfig`
 
 
