@@ -4,13 +4,13 @@ This page contains instructions for performing Acceptance Testing for the DISP-S
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r2.1/interface/dockerimg_disp_s1_interface_r2.1.tar`. 
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/dockerimg_disp_s1_beta.tar`. 
 
-Sample small inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/disp_s1/r2.1/interface/delivery_data_dolphin_small.zip` (https://artifactory-fn.jpl.nasa.gov:443/artifactory/general/gov/nasa/jpl/opera/adt/disp_s1/r2.1/interface/delivery_data_dolphin_small.zip)
+Sample small inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/disp_s1/r3/delivery_data_small.tar` (https://artifactory-fn.jpl.nasa.gov:443/artifactory/general/gov/nasa/jpl/opera/adt/disp_s1/r3/delivery_data_small.tar)
 
-Sample full granule case is available here: `general/gov/nasa/jpl/opera/adt/disp_s1/r2/interface/delivery_data_dolphin_fullframe.zip`.
+Sample full granule case is available here: `general/gov/nasa/jpl/opera/adt/disp_s1/r3/delivery_data_full.tar`.
 
-Download container tarball and sample data files to a location on your local machine. This location will be referred to throughout this instructions as `${DISP_DIR}`
+Download container tarball and sample data files to a location on your local machine. This location will be referred to throughout this instructions as `${DISP_S1_DIR}`
 
 
 # Loading the image into Docker
