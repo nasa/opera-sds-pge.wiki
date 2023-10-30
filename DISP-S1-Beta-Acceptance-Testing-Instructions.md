@@ -15,7 +15,7 @@ Note that the sample data is almost 4 gigabytes, so the download from AF may tak
 
 # Loading the image into Docker
 
-The first step in running the CSLC-S1 image is to load it into Docker via the following command:
+The first step in running the DISP-S1 image is to load it into Docker via the following command:
 
     docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_beta.tar
 
