@@ -46,7 +46,7 @@ This will create a `delivery_data_small` directory within `<DISP_S1_DIR>` contai
 * input_slcs/
 * delivery_data_small.tar
 
-
+# Executing the DISP-S1 container on the sample datasets
 
 Change directory into the sample data directory:
 
