@@ -58,27 +58,44 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
 # Executing the DISP-S1 container on the sample datasets
 
-Change directory into the sample data directory:
+### Running the Forward case
+
+Change directory into the `delivery_data_small/` directory.  
 
 cd ${DISP_S1_DIR}/delivery_data_small
 
 We're now ready to execute the DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
 
-docker run --rm --user $(id -u):$(id -g) --volume ${DISP_S1_DIR}/delivery_data_small:/work opera/disp-s1:0.2 disp-s1 run --pge runconfig_forward.yaml
+Note: the relative path to the runconfig file must be specified in the docker run command 
+
+docker run --rm --user $(id -u):$(id -g) --volume ${DISP_S1_DIR}/delivery_data_small:/work opera/disp-s1:0.2 disp-s1 runconfig/runconfig_forward.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
-[2023-06-09 19:38:35] INFO     Found SLC files from 2 bursts       s1_disp.py:61
+`[2023-10-30 22:31:15] INFO     Found SLC files from 2 bursts          main.py:77`
+
 ...
 
-Execution time for the small test case on opera-dev-pge was 12.6 minutes.
+Execution time for the small test case on Mac OS was 20 minutes.
 
-(Note: Execution of full granule took nearly 13 hours on opera-dev-pge)
+When the docker run is finished, `scratch/forward/` and `output/forward/` directories will be created.
 
-When the docker run is finished, a scratch/ and output/ directory will have been created.
+The output/forward directory will contain the product file:
 
-The output/ directory will contain the product file:
+`-rw-r--r-- 1 jehofman staff 25540418 Oct 30 15:51 20221119_20221213.unw.nc`
 
--rw-r--r-- 1 dinglish cloud-user 15122614 Jun  9 20:42 20180101_20180330.unw.nc
+There will also be a matching .png file and a `compressed_slcs/` directory:
 
+`-rw-r--r-- 1 jehofman staff     2609 Oct 30 15:50 20221119_20221213.unw.png`
+
+`drwxr-xr-x 4 jehofman staff      128 Oct 30 15:52 compressed_slcs`
+
+The `compressed_slcs/` directory contains compressed .h5 files:
+
+`-rw-r--r-- 1 jehofman staff 136952199 Oct 30 15:51 compressed_t042_088905_iw1_20221119_20221213.h5`
+
+`-rw-r--r-- 1 jehofman staff 136953988 Oct 30 15:52 compressed_t042_088906_iw1_20221119_20221213.h5`
+
+
+### Running the Historical case
 
