@@ -54,7 +54,7 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
     `mv <DIST_S1_DIR>/delivery_data_small/config_files/*.yaml <DIST_S1_DIR>/delivery_data_small/runconfig/`
 
-    Note:  There will be 2 sets of runconfig files one historical and one forwards.  These will be used as input for separate runs of the container.
+    NOTE:  There will be 2 sets of runconfig files one `historical` and one `forward`.  These will be used as input for separate runs of the container.
 
 # Executing the DISP-S1 container on the sample datasets
 
@@ -64,7 +64,9 @@ Change directory into the `delivery_data_small/` directory.
 
 cd ${DISP_S1_DIR}/delivery_data_small
 
-We're now ready to execute the DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
+NOTE:  This documentation was based on runs made on MAC OS, and changes to the number of threads used were required.  For the `forward` case the `threads_per_worker' had to be changed from 16 to 8.  
+
+We're now ready to execute the 'forward' DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
 
 Note: the relative path to the runconfig file must be specified in the docker run command 
 
@@ -99,3 +101,44 @@ The `compressed_slcs/` directory contains compressed .h5 files:
 
 ### Running the Historical case
 
+Change directory into the `delivery_data_small/` directory.  
+
+cd ${DISP_S1_DIR}/delivery_data_small
+
+NOTE:  For the `historical` case further changes to the runconfig file were required for MAC OS.  As in the previous case, the `threads_per_worker` had to be changed from 16 to 8, and the `n_workers` had to be reduced from 4 to 2.  
+
+We're now ready to execute the 'historical' DISP-S1 Interface. 
+
+Note: the relative path to the runconfig file must be specified in the docker run command 
+
+docker run --rm --user $(id -u):$(id -g) --volume ${DISP_S1_DIR}/delivery_data_small:/work opera/disp-s1:0.2 disp-s1 runconfig/runconfig_historical.yaml
+
+The docker container will output progress messages as it runs, e.g.:
+
+`[2023-10-31 17:28:45] INFO     Found SLC files from 2 bursts          main.py:77`
+
+...
+
+Execution time for the small test case on Mac OS was a little over 11 minutes.
+
+When the docker run is finished, `scratch/historical/` and `output/historical/` directories will be created.
+
+The output/forward directory will contain two product files:
+
+`-rw-r--r-- 1 jehofman staff 13758104 Oct 31 10:39 20221119_20221201.unw.nc`
+
+'-rw-r--r-- 1 jehofman staff 13758104 Oct 31 10:39 20221119_20221201.unw.nc`
+
+There will also be a matching .png file and a `compressed_slcs/` directory:
+
+-rw-r--r-- 1 jehofman staff     2609 Oct 31 10:38 20221119_20221201.unw.png
+
+-rw-r--r-- 1 jehofman staff     2609 Oct 31 10:39 20221119_20221213.unw.png
+
+`drwxr-xr-x 4 jehofman staff      128 Oct 30 15:52 compressed_slcs`
+
+The `compressed_slcs/` directory contains two compressed .h5 files:
+
+`-rw-r--r-- 1 jehofman staff 136952199 Oct 31 10:39 compressed_t042_088905_iw1_20221119_20221213.h5`
+
+`-rw-r--r-- 1 jehofman staff 136953988 Oct 31 10:40 compressed_t042_088906_iw1_20221119_20221213.h5`
