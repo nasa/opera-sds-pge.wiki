@@ -155,13 +155,44 @@ The docker command to run this is:
         --volume <local host directory>:/work \
         opera/disp-s1:0.2 \
         python /disp-s1/scripts/release/validate_product.py \
-        <path to golden dataset> \
-        <path to test dataset>
+        --golden <path to golden dataset> \
+        --tests <path to test dataset>
 
 For example, if the SAS was run using the example command above and the result is in the output/ directory, the validation program can be run as as follows:
 
     docker run --rm --volume ${DISP_DIR}/delivery_data_small:/work \
         opera/disp-s1:0.2 python \
         /disp-s1/scripts/release/validate_product.py \
-        golden_output/forward/20221119_20221213.unw.nc output/forward/20221119_20221213.unw.nc
+        --golden golden_output/forward/20221119_20221213.unw.nc --test output/forward/20221119_20221213.unw.nc
+
+Currently the small test case does not pass validation.
+
+Small-size test case validation output:
+
+[2023-11-02 20:31:12] INFO     Comparing HDF5            validate_product.py:481
+                               contents...                                      
+                      INFO     Checking connected        validate_product.py:192
+                               component labels...                              
+[2023-11-02 20:31:13] INFO     Test unwrapped area:      validate_product.py:223
+                               3100556/62045298 (4.997%)                        
+                      INFO     Reference unwrapped area: validate_product.py:224
+                               3100556/62045298 (4.997%)                        
+                      INFO     Intersection/Reference:   validate_product.py:225
+                               3100556/3100556                                  
+                               (100.000%)                                       
+                      INFO     Intersection/Union:       validate_product.py:226
+                               3100556/3100556                                  
+                               (100.000%)                                       
+Traceback (most recent call last):
+  File "/disp-s1/scripts/release/validate_product.py", line 521, in <module>
+    compare(args.golden, args.test, args.data_dset)
+  File "/disp-s1/scripts/release/validate_product.py", line 483, in compare
+    compare_groups(hf_g, hf_t)
+  File "/disp-s1/scripts/release/validate_product.py", line 68, in compare_groups
+    compare_groups(
+  File "/disp-s1/scripts/release/validate_product.py", line 77, in compare_groups
+    _compare_datasets_attr(golden_dataset, test_dataset)
+  File "/disp-s1/scripts/release/validate_product.py", line 115, in _compare_datasets_attr
+    raise ComparisonError(
+ComparisonError: /metadata/pge_runconfig dtypes do not match: |S7269 vs |S7268
 
