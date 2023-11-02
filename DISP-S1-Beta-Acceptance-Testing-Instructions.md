@@ -105,7 +105,7 @@ Change directory into the `delivery_data_small/` directory.
 
 cd ${DISP_S1_DIR}/delivery_data_small
 
-NOTE:  For the `historical` case further changes to the runconfig file were required for MAC OS.  As in the previous case, the `threads_per_worker` had to be changed from 16 to 8, and the `n_workers` had to be reduced from 4 to 2.  
+NOTE:  For the `historical` case further changes to the runconfig file were required for MAC OS.  As in the previous case, the `threads_per_worker` had to be changed from 16 to 8, additionally the `n_workers` had to be reduced from 4 to 2.  
 
 We're now ready to execute the 'historical' DISP-S1 Interface. 
 
