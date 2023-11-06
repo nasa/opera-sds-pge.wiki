@@ -68,6 +68,11 @@ Execution should be complete in under 5 minutes.  Once complete, you should see 
 
 With this version a log file is written to the output_dir.  There is also no comparison script available, so manual verification of the files within the _output_dir_ directory against the files within the _expected_output_ directory is the best we can do until a script is supplied.
 
+
+# Running the Quality Assurance Test
+
+TODO
+
 # Known Issues with this version
 
 * No comparison script was made available to verify the output data.
