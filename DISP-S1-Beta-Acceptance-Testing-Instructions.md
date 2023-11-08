@@ -54,7 +54,7 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
     `mv <DISP_S1_DIR>/delivery_data_small/config_files/*.yaml <DISP_S1_DIR>/delivery_data_small/runconfig/`
 
-    NOTE:  There will be 2 sets of runconfig files one `historical` and one `forward`.  These will be used as input for separate runs of the container.
+NOTE:  There will be 2 sets of runconfig files one `historical` and one `forward`.  These will be used as input for separate runs of the container.
 
 # Executing the DISP-S1 container on the sample datasets
 
@@ -68,7 +68,7 @@ NOTE:  This documentation was based on runs made on MAC OS, and changes to the n
 
 We're now ready to execute the 'forward' DISP-S1 Interface. Run the following the command to kick off execution with the test assets:
 
-Note: the relative path to the runconfig file must be specified in the docker run command 
+NOTE: the relative path to the runconfig file must be specified in the docker run command 
 
     docker run --rm --user $(id -u):$(id -g) \
        --volume <DISP_S1_DIR>/delivery_data_small:/work \
