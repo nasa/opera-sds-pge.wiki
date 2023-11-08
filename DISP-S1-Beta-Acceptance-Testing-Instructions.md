@@ -128,23 +128,19 @@ When the docker run is finished, `scratch/historical/` and `output/historical/` 
 
 The output/forward directory will contain two product files:
 
-`-rw-r--r-- 1 jehofman staff 13758104 Oct 31 10:39 20221119_20221201.unw.nc`
-
-'-rw-r--r-- 1 jehofman staff 13758104 Oct 31 10:39 20221119_20221201.unw.nc`
+    -rw-r--r-- 1 jehofman staff 13758104 Oct 31 10:39 20221119_20221201.unw.nc
+    -rw-r--r-- 1 jehofman staff 13758104 Oct 31 10:39 20221119_20221201.unw.nc
 
 There will also be a matching .png file and a `compressed_slcs/` directory:
 
--rw-r--r-- 1 jehofman staff     2609 Oct 31 10:38 20221119_20221201.unw.png
-
--rw-r--r-- 1 jehofman staff     2609 Oct 31 10:39 20221119_20221213.unw.png
-
-`drwxr-xr-x 4 jehofman staff      128 Oct 30 15:52 compressed_slcs`
+    -rw-r--r-- 1 jehofman staff     2609 Oct 31 10:38 20221119_20221201.unw.png
+    -rw-r--r-- 1 jehofman staff     2609 Oct 31 10:39 20221119_20221213.unw.png
+    drwxr-xr-x 4 jehofman staff      128 Oct 30 15:52 compressed_slcs
 
 The `compressed_slcs/` directory contains two compressed .h5 files:
 
-`-rw-r--r-- 1 jehofman staff 136952199 Oct 31 10:39 compressed_t042_088905_iw1_20221119_20221213.h5`
-
-`-rw-r--r-- 1 jehofman staff 136953988 Oct 31 10:40 compressed_t042_088906_iw1_20221119_20221213.h5`
+    -rw-r--r-- 1 jehofman staff 136952199 Oct 31 10:39 compressed_t042_088905_iw1_20221119_20221213.h5
+    -rw-r--r-- 1 jehofman staff 136953988 Oct 31 10:40 compressed_t042_088906_iw1_20221119_20221213.h5
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
