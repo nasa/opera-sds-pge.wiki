@@ -94,8 +94,9 @@ accomplish that you must do the following using two separate terminal sessions o
               -rw-r--r-- 1 rjb 7750 Oct  5 22:01 dswx_comparison.py
 
             [Now the comparison script is on your local file system)
-             copy it to the directory you want do the validation test, say
+             copy it to the directory you want do the validation test on sample_data, say
              /data/<user>/dswx_s1_0.2.1 
+            You are ready to process.
 
 
              
