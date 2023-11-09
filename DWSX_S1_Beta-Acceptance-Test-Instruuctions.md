@@ -80,6 +80,7 @@ cp dswx_comparison.py into it
 also cp dswx_diff_files.py into it from ???
 
 Your structure should look like:
+
 > ls -1 <DSWX-S1_DIR>
 > diff_dswx_files.py
 > dswx_comparison.py
