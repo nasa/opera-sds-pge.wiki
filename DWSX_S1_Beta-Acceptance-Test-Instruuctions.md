@@ -113,8 +113,8 @@ Your structure should look like:
 * On running the above tests 3 FAILS were noted:
 
             Comparing files:
-            file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B01_BWTR.tif
-            file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B01_BWTR.tif
+              file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B01_BWTR.tif
+              file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B01_BWTR.tif
             [OK]Comparing number of bands
             Comparing DSWx bands...
             [**FAIL**]     Band 1 - Binary Water classification (BWTR)"
@@ -123,27 +123,27 @@ Your structure should look like:
             [OK]Comparing projection
             [OK]Comparing metadata
 
-Comparing files:
-    file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B02_WTR.tif
-    file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B02_WTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[**FAIL**]     Band 1 - Water classification (WTR)"
+            Comparing files:
+              file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B02_WTR.tif
+              file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B02_WTR.tif
+            [OK]Comparing number of bands
+            Comparing DSWx bands...
+            [**FAIL**]     Band 1 - Water classification (WTR)"
             * input 1 has value "1" in position (x: 1517, y: 606) whereas input 2 has value "0" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
+            [OK]Comparing geotransform
+            [OK]Comparing projection
+            [OK]Comparing metadata
 
-Comparing files:
-    file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B03_CONF.tif
-    file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B03_CONF.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[**FAIL**]     Band 1 - Confidence values (CONF)"
+            Comparing files:
+              file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B03_CONF.tif
+              file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B03_CONF.tif
+            [OK]Comparing number of bands
+            Comparing DSWx bands...
+            [**FAIL**]     Band 1 - Confidence values (CONF)"
             * input 1 has value "54" in position (x: 1445, y: 470) whereas input 2 has value "53" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
+           [OK]Comparing geotransform
+           [OK]Comparing projection
+           [OK]Comparing metadata
 
 
 
