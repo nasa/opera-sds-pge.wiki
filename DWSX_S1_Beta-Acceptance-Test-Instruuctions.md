@@ -74,7 +74,7 @@ in the directory /home/dswx_user/OPERA/DSWX-SAR/src/dswx_sar/dswx_comparison.py.
 If you are running on opera-dev-pge you can fetch it into your local file system. In order to
 accomplish that you must do the following using two separate terminal sessions on opera-dev-pge.
 
-             In the first terminal session you do the following steps:
+             In the first terminal session you do the following steps: (The outputs are representative)
              %  docker container ls -a
              CONTAINER ID          IMAGE                   COMMAND               CREATED       STATUS                    PORTS     NAMES
             6a57f0d95eaf   opera/dswx-s1:beta_0.2.1   "conda run --no-capt…"   3 weeks ago   Exited (130) 3 weeks ago           52e0f6615238
@@ -82,6 +82,24 @@ accomplish that you must do the following using two separate terminal sessions o
              (DSWX-SAR) [dswx_user@afaccc0f30ae scratch]$ ls OPERA/DSWX-SAR/src/dswx_sar/
              many files
              dswx_comparison.py
+
+             In the second terminal session you do the following steps:
+             $ cd /data/<user>
+             $ mkdir from_docker
+             $ cd from_docker
+             $ docker cp 6a57f0d95eaf:/home/dswx_user/OPERA/DSWX-SAR/src/dswx_sar/dswx_comparison.py .
+                                               Successfully copied 9.73kB to /data/rjb/from_docker/.
+             $ ls -l
+             total 8
+              -rw-r--r-- 1 rjb 7750 Oct  5 22:01 dswx_comparison.py
+
+            [Now the comparison script is on your local file system)
+             copy it to the directory you want do the validation test, say
+             /data/<user>/dswx_s1_0.2.1 
+
+
+             
+
 
 # Running the Quality Assurance Test
 The comparison script can be run on the opera-dev-pge linux box or transferred to you local computer.
