@@ -75,9 +75,9 @@ The comparison script can be run on the opera-dev-pge linux box or transferred t
 In either case, the directory structure for testing will be as described above in 
 "Preparing the test data"
 
-cd to <DSWX-S1_DIR>/sample_data
-cp dswx_comparison.py into it
-also cp dswx_diff_files.py into it from ???
+         cd to <DSWX-S1_DIR>/sample_data
+         cp dswx_comparison.py into it
+         cp dswx_diff_files.py into it from ???
 
 Your structure should look like:
 
