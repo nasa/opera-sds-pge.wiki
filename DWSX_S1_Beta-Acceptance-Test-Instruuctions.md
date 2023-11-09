@@ -66,12 +66,14 @@ Execution should be complete in under 5 minutes.  Once complete, you should see 
           OPERA_L3_DSWx-S1_T18MVT_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B02_WTR.tif
           OPERA_L3_DSWx-S1_T18MVT_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B03_CONF.tif
 
-With this version a log file is written to the output_dir.  There is also no comparison script available, so manual verification of the files within the _output_dir_ directory against the files within the _expected_output_ directory is the best we can do until a script is supplied.
-
+With this version a log file (dswx_s1.0.2.1.log) is written to the output_dir.  
+There is a comparison script available. It is located in the docker image, opera/dswx-s1 in
+the directory /home/dswx_user/OPERA/DSWX-SAR/src/dswx_sar/dswx_comparison.py  
 
 # Running the Quality Assurance Test
+The comparison script can be run on the opera-dev-pge linux box or transferred to you local computer.
 
-TODO
+
 
 # Known Issues with this version
 
