@@ -72,6 +72,48 @@ the directory /home/dswx_user/OPERA/DSWX-SAR/src/dswx_sar/dswx_comparison.py
 
 # Running the Quality Assurance Test
 The comparison script can be run on the opera-dev-pge linux box or transferred to you local computer.
+In either case, the directory structure for testing will be as described above in 
+"Preparing the test data"
+
+cd to <DSWX-S1_DIR>/sample_data
+cp dswx_comparison.py into it
+also cp dswx_diff_files.py into it from ???
+
+Your structure should look like
+ls -1 <DSWX-S1_DIR>
+diff_dswx_files.py
+dswx_comparison.py
+sample_data/
+
+ls -1 <DSWX-S1_DIR>/sample_data
+dswx_s1.yaml
+expected_output/
+input_data/
+input_dir/
+output_dir/
+runconfig/
+scratch/
+scratch_dir/
+
+perform the test by executing
+
+python3 diff_dswx_files.py sample_data/expected_output  sample_data/output_dir
+the test results will scroll down
+indicating  [OK] for Pass
+            [FAIL] for Fail
+
+or if you want a text file log called result.log:
+python3 diff_dswx_files.py sample_data/expected_output  sample_data/output_dir 2>&1 results.log
+
+
+
+
+
+
+
+
+
+
 
 
 
