@@ -68,8 +68,20 @@ Execution should be complete in under 5 minutes.  Once complete, you should see 
 
 With this version a log file (dswx_s1.0.2.1.log) is written to the output_dir.  
 
-There is a comparison script available. It is located inside the docker image, opera/dswx-s1,
-in the directory /home/dswx_user/OPERA/DSWX-SAR/src/dswx_sar/dswx_comparison.py  
+# There is a comparison script available. It is located inside the docker image, opera/dswx-s1,
+in the directory /home/dswx_user/OPERA/DSWX-SAR/src/dswx_sar/dswx_comparison.py.
+
+If you are running on opera-dev-pge you can fetch it into your local file system. In order to
+accomplish that you must do the following using two separate terminal sessions on opera-dev-pge.
+
+             In the first terminal session you do the following steps:
+             %  docker container ls -a
+             CONTAINER ID          IMAGE                   COMMAND               CREATED       STATUS                    PORTS     NAMES
+            6a57f0d95eaf   opera/dswx-s1:beta_0.2.1   "conda run --no-capt…"   3 weeks ago   Exited (130) 3 weeks ago           52e0f6615238
+             $ docker run -it --name=6a57f0d95eaf  opera/dswx-s1:beta_0.2.1  /bin/bash% 
+             (DSWX-SAR) [dswx_user@afaccc0f30ae scratch]$ ls OPERA/DSWX-SAR/src/dswx_sar/
+             many files
+             dswx_comparison.py
 
 # Running the Quality Assurance Test
 The comparison script can be run on the opera-dev-pge linux box or transferred to you local computer.
