@@ -67,8 +67,9 @@ Execution should be complete in under 5 minutes.  Once complete, you should see 
           OPERA_L3_DSWx-S1_T18MVT_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B03_CONF.tif
 
 With this version a log file (dswx_s1.0.2.1.log) is written to the output_dir.  
-There is a comparison script available. It is located in the docker image, opera/dswx-s1 in
-the directory /home/dswx_user/OPERA/DSWX-SAR/src/dswx_sar/dswx_comparison.py  
+
+There is a comparison script available. It is located inside the docker image, opera/dswx-s1,
+in the directory /home/dswx_user/OPERA/DSWX-SAR/src/dswx_sar/dswx_comparison.py  
 
 # Running the Quality Assurance Test
 The comparison script can be run on the opera-dev-pge linux box or transferred to you local computer.
@@ -98,29 +99,52 @@ Your structure should look like:
 
 # perform the test by executing
 
-python3 diff_dswx_files.py sample_data/expected_output  sample_data/output_dir
-the test results will scroll down
-indicating  [OK] for Pass
-            [FAIL] for Fail
+             $ python3 diff_dswx_files.py sample_data/expected_output  sample_data/output_dir
+                 (the test results will scroll down)
+                 indicating  [OK] for Pass
+                             [FAIL] for Fail
 
-or if you want a text file log called result.log:
-python3 diff_dswx_files.py sample_data/expected_output  sample_data/output_dir 2>&1 results.log
-
-
-
-
-
-
-
-
-
-
-
+              or if you want a text file log called result.log:
+             $ python3 diff_dswx_files.py sample_data/expected_output  sample_data/output_dir 2>&1 results.log
 
 
 # Known Issues with this version
 
-* No comparison script was made available to verify the output data.
+* On running the above tests 3 FAILS were noted:
+
+Comparing files:
+    file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B01_BWTR.tif
+    file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B01_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[**FAIL**]     Band 1 - Binary Water classification (BWTR)"
+            * input 1 has value "1" in position (x: 1517, y: 606) whereas input 2 has value "0" in the same position.
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+
+Comparing files:
+    file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B02_WTR.tif
+    file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B02_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[**FAIL**]     Band 1 - Water classification (WTR)"
+            * input 1 has value "1" in position (x: 1517, y: 606) whereas input 2 has value "0" in the same position.
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+
+Comparing files:
+    file 1: sample_data/expected_output/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231005T233435Z_S1B_30_v0.1_B03_CONF.tif
+    file 2: sample_data/output_dir/OPERA_L3_DSWx-S1_T18MWU_20200702T231843Z_20231018T194737Z_S1B_30_v0.1_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[**FAIL**]     Band 1 - Confidence values (CONF)"
+            * input 1 has value "54" in position (x: 1445, y: 470) whereas input 2 has value "53" in the same position.
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+
 
 
 
