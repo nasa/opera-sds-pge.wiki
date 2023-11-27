@@ -26,7 +26,7 @@ Within your home directory, copy (or append) the following contents to `~/.docke
 
 Once added, run `docker login artifactory-fn.jpl.nasa.gov:16001`, and provide your Artifactory-FN username and password (typically the same as your JPL LDAP credentials). This will authenticate Docker to the Artifactory endpoint for pulling images, and the credentials should become cached locally so `docker login` does not need to be rerun before every build attempt.  
 
-**IMPORTANT NOTE: When your jpl password changes the docker login will fail.  This is easily remedied by logging iwith your new password:**
+**IMPORTANT NOTE: When your jpl password changes the docker login will fail.  This is easily remedied by logging with your new password:**
 
      docker login artifactory-fn.jpl.nasa.gov:16001
 
