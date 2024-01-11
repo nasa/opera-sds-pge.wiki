@@ -30,6 +30,10 @@ Once added, run `docker login artifactory-fn.jpl.nasa.gov:16001`, and provide yo
 
      docker login artifactory-fn.jpl.nasa.gov:16001
 
+If you see this error: "=> ERROR [internal] load metadata for artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/proteus:final_4.1" , logging out and logging back in should solve the problem.
+
+     docker logout artifactory-fn.jpl.nasa.gov:16001
+     docker login artifactory-fn.jpl.nasa.gov:16001       
 
 ## Build Scripts Layout
 The Docker build scripts and configuration files are bundled with the opera-sds-pge repository, under the top-level `.ci` directory. At a high level, this directory contains the following sub-directories:
