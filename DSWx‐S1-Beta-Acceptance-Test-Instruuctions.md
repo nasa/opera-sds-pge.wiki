@@ -1,4 +1,4 @@
-This page contains instructions for performing Acceptance Testing for the DSWx-S1 Interface delivery from the OPERA-ADT team. These instructions assume the user has access to the JPL FN-Artifactory, and Docker is installed on their local machine. Optionally, access to the opera-pge-ci-ol8 AWS machine allows for significantly faster downloads from Artifactory.
+This page contains instructions for performing Acceptance Testing for the DSWx-S1 Beta delivery from the OPERA-ADT team. These instructions assume the user has access to the JPL FN-Artifactory, and Docker is installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
 
 # Acquiring the DSWx-S1 Interface Docker Image
 
@@ -97,10 +97,6 @@ accomplish that you must do the following using two separate terminal sessions o
              copy it to the directory you want do the validation test on sample_data, say
              /data/<user>/dswx_s1_0.2.1 
             You are ready to process.
-
-
-             
-
 
 # Running the Quality Assurance Test
 The comparison script can be run on the opera-dev-pge linux box or transferred to you local computer.
