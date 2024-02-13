@@ -42,7 +42,7 @@ The Docker build scripts and configuration files are bundled with the opera-sds-
 * `.ci/jenkins`: Contains the `Jenkinsfile`s for the PGE CI/CD pipelines. These files and their usage is outside the scope of this article.
 * `.ci/scripts`: Contains the shell (bash) scripts that orchestrate building and testing of PGE Docker images. These scripts should always be the starting point for building and testing a PGE image.
 
-Within the `.ci/scripts` directory, the following types of scripts are available:
+Within the `.ci/scripts/pge` directory, the following types of scripts are available:
 
 * `build_<pge name>.sh`: Script for building the Docker image for a single PGE type
 * `test_<pge name>.sh`: Script for running unit tests and code quality checkers from _within_ an existing PGE Docker image
