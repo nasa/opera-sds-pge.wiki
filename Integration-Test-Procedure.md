@@ -4,24 +4,17 @@
 * Log on to _opera-pge-ci_ or _opera-dev-pge_.
 * Use the _'docker images'_ command to see if there is an existing image you can use.
 * If no images exists follow the steps in the [Building PGE Container Images](https://github.com/nasa/opera-sds-pge/wiki/Building-PGE-Container-Images) to add an image.
-* Log on to aws with the _'aws-login'_ command and select _'pub'_ from the pulldown.  This is required to enable the script to retrieve test data from the _s3://operasds-dev-pge_ bucket.
 
 ## Script setup of temporary directory content
-* When the _test\_int\_\<pge\>.sh_ script calls the _test_int_setup_test_data()_ function, _asw s3 cp_ commands are used to setup the following test directories and files (this example happens to be for _'cslc_s1'_):
+* When the _test\_int\_\<pge\>.sh_ script calls the _test_int_setup_test_data()_ function, _aws s3 cp_ commands are used to setup the following test directories and files (this example happens to be for _'cslc_s1'_):
 
-      `drwxr-xr-x  3 <user> cloud-user    24 Sep 12 21:41 delivery_cslc_s1_final_0.5.1_expected_input_data`
-
-      `drwxr-xr-x  4 <user> cloud-user    75 Sep 12 21:46 delivery_cslc_s1_final_0.5.1_expected_output`
-
-      `drwxrwxr-x 12 <user> cloud-user  4096 Feb 27 04:06 output_cslc_s1`
-
-      `drwxrwxr-x 12 <user> cloud-user  4096 Feb 27 04:59 output_cslc_s1_static`
-
-      `drwxrwxr-x  2 <user> cloud-user   131 Feb 27 03:47 runconfig`
-
-      `drwxrwxrwx  2 <user> cloud-user     6 Feb 27 03:47 scratch_cslc_s1`
-
-      `-rw-rw-r--  1 <user> cloud-user 11814 Sep 12 21:59 validate_product.py`
+      drwxr-xr-x  3 <user> cloud-user    24 Sep 12 21:41 delivery_cslc_s1_final_0.5.1_expected_input_data
+      drwxr-xr-x  4 <user> cloud-user    75 Sep 12 21:46 delivery_cslc_s1_final_0.5.1_expected_output
+      drwxrwxr-x 12 <user> cloud-user  4096 Feb 27 04:06 output_cslc_s1
+      drwxrwxr-x 12 <user> cloud-user  4096 Feb 27 04:59 output_cslc_s1_static
+      drwxrwxr-x  2 <user> cloud-user   131 Feb 27 03:47 runconfig
+      drwxrwxrwx  2 <user> cloud-user     6 Feb 27 03:47 scratch_cslc_s1
+      -rw-rw-r--  1 <user> cloud-user 11814 Sep 12 21:59 validate_product.py
 
 ## Running an integration test shell script
 * If it does not already exist; use the __mkdir__ command to create a _'temporary'_ directory within the directory containing the _test_int_\<pge\>.sh_ script
