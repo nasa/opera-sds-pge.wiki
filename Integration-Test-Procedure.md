@@ -1,37 +1,42 @@
 # Procedure
-## How to Construct a test data archive
-The test data tarball should be obtained from Artifactory and used as-is if possible in the integration test. The rational for not modifying the test data archive is to avoid the risk of invalidating the test data.
+## This procedure is for running the various _'test\_int\_\<pge\>.sh'_ scripts on opera-pge-ci or opera-dev-pge.
+## Setup
 
-For example, the current DSWX integration test uses the following test data archive:
+* Log on to _opera-pge-ci_ or _opera-dev-pge_.
+* Use the _'docker images'_ command to see if there is an existing image you can use.
+* If no images exists follow the steps in the [Building PGE Container Images](https://github.com/nasa/opera-sds-pge/wiki/Building-PGE-Container-Images) to add an image.
+* Log on to aws with the _'aws-login'_ command and select _'pub'_ from the pulldown.  This is required to enable the script to retrieve test data from the _s3://operasds-dev-pge_ bucket.
 
-https://artifactory-fn.jpl.nasa.gov:443/artifactory/general/gov/nasa/jpl/opera/adt/r2.1/mid_may_2022/delivery_2.1_mid_may.zip
+## Script setup of temporary directory content
+* When the _test\_int\_\<pge\>.sh_ script calls the _test_int_setup_test_data()_ function, _asw s3 cp_ commands are used to setup the following test directories and files (this example happens to be for _'cslc_s1'_):
 
-## How to Construct test yaml files
-The test yaml file should be designed to run the PGE using the test data as it exists inside the test data archive, once extracted.
+      `drwxr-xr-x  3 <user> cloud-user    24 Sep 12 21:41 delivery_cslc_s1_final_0.5.1_expected_input_data`
 
-The paths used in the yaml must match the paths which are mounted in the running docker container.
+      `drwxr-xr-x  4 <user> cloud-user    75 Sep 12 21:46 delivery_cslc_s1_final_0.5.1_expected_output`
 
-The current DSWX integration test uses the following run command, and so the yaml file should reference the mounted directories:
+      `drwxrwxr-x 12 <user> cloud-user  4096 Feb 27 04:06 output_cslc_s1`
 
-`
-       docker run --rm -u $UID:$(id -g) -v $(pwd):/home/conda/runconfig:ro \
-                     -v $data_dir/input_dir:/home/conda/input_dir:ro \
-                     -v $output_dir:/home/conda/output_dir \
-                     -v $scratch_dir:/home/conda/scratch_dir \
-                     ${PGE_IMAGE}:${TAG} --file /home/conda/runconfig/$runconfig_filename
-`
+      `drwxrwxr-x 12 <user> cloud-user  4096 Feb 27 04:59 output_cslc_s1_static`
 
-## How to update in S3
-The test tarball and yaml file need to be uploaded to the S3 bucket.
+      `drwxrwxr-x  2 <user> cloud-user   131 Feb 27 03:47 runconfig`
 
-The following commands can be used to add test data and a test yaml file to the s3 bucket:
+      `drwxrwxrwx  2 <user> cloud-user     6 Feb 27 03:47 scratch_cslc_s1`
 
-`aws s3 cp delivery_2.1_mid_may.zip s3://operasds-dev-pge/dswx_hls/`
+      `-rw-rw-r--  1 <user> cloud-user 11814 Sep 12 21:59 validate_product.py`
 
-`aws s3 cp opera_pge_dswx_hls_delivery_2.1_mid_may_runconfig.yaml s3://operasds-dev-pge/dswx_hls/`
-
-# Execution
-The DSWX integration test can be run from the command line on opera-dev-pge by setting $DOCKER_TAG to match the tag of the opera_pge/dswx_hls image name and executing the following:
- 
-`.ci/scripts/test_int_dswx_hls.sh --tag $DOCKER_TAG --testdata delivery_2.1_mid_may.zip --runconfig opera_pge_dswx_hls_delivery_2.1_mid_may_runconfig.yaml`
+## Running an integration test shell script
+* If it does not already exist; use the __mkdir__ command to create a _'temporary'_ directory within the directory containing the _test_int_\<pge\>.sh_ script
+* Below are the arguments to the script, controlled by the following switches:
+  * -h or --help          : (optional) for usage summary.
+  * -t or --tag           : (optional) user enters docker tag to select a docker image (default is _'\<user\>-dev'_)
+  * -i or --input-data    : (optional) user enters path to custom input data
+  * -e or --expected-data : (optional) user enters path to custom expected data
+  * --runconfig           : (optional) user enters path to custom runconfig file
+  * --temp-root           : (required) path to temporary directory created by user (directory name is up to the user (see above))
+  * --no-cleanup          : (optional) suspends the deletion of the temporary directory (Note: user is now responsible for cleanup)
+  * --no-metrics          : (optional) suspends the generation for runtime metrics 
+* Sample commands
+  * bash test_int_cslc_s1.sh --temp-root tmp/ 
+  * bash test_int_disp_s1.sh --temp-root temp/ --tag jehofman-dev --no-metrics --no-cleanup
+  * bash test_int_dswx_hls.sh --temp-root temp_dir/ -i \<path to input data\> -e \<path expected data\> --runconfig \<path to runconfig file\>
 
