@@ -1,5 +1,4 @@
-# Procedure
-## This procedure is for running the various _'test\_int\_\<pge\>.sh'_ scripts on opera-pge-ci or opera-dev-pge.
+## Running _'test\_int\_\<pge\>.sh'_ scripts on _opera-pge-ci_ and _opera-dev-pge_.
 ## Setup
 
 * Log on to _opera-pge-ci_ or _opera-dev-pge_.
