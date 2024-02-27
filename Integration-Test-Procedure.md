@@ -17,7 +17,7 @@
       -rw-rw-r--  1 <user> cloud-user 11814 Sep 12 21:59 validate_product.py
 
 ## Running an integration test shell script
-* If it does not already exist; use the __mkdir__ command to create a _'temporary'_ directory within the directory containing the _test_int_\<pge\>.sh_ script
+* If it does not already exist; use the _mkdir \<temp dir name\>_ command to create a temporary directory within the directory containing the _test\_int\_\<pge\>.sh_ script
 * Below are the arguments to the script, controlled by the following switches:
   * -h or --help          : (optional) for usage summary.
   * -t or --tag           : (optional) user enters docker tag to select a docker image (default is _'\<user\>-dev'_)
