@@ -53,19 +53,31 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
 NOTE:  There will be 2 sets of runconfig files one `historical` and one `forward`.  These will be used as input for separate runs of the container.
 
-  Edit the copied versions of the `runconfig_forward.yaml` and `runconfig_historical.yaml` to change the `threads_per_worker' setting to from 16 to 8:
+  Update the `algorithm_parameters_file` setting in `runconfig_historical.yaml` to point at the version we just copied:
+
+    # REQUIRED: Path to file containing SAS algorithm parameters.
+    #   Type: string.
+    algorithm_parameters_file: runconfig/algorithm_parameters_historical.yaml
+
+  Edit the copied versions of the `runconfig_forward.yaml` and `runconfig_historical.yaml` to change the `threads_per_worker' setting from 16 to 1:
 
     # Number of threads to use per worker. This sets the OMP_NUM_THREADS environment variable in
     #   each python process.
     #   Type: integer.
-    threads_per_worker: 8
+    threads_per_worker: 1
 
-Also change the `n_parallel_bursts` setting from 9 to 4:
+  Also change the `n_parallel_bursts` setting from 9 to 1:
 
     # If processing separate spatial bursts, number of bursts to run in parallel for wrapped-
     #   phase-estimation.
     #   Type: integer.
-    n_parallel_bursts: 4
+    n_parallel_bursts: 1
+
+  Edit the copied version of `algorithm_parameters_historical.yaml` to change the `n_parallel_jobs` setting from 4 to 1:
+
+    # Number of interferograms to unwrap in parallel.
+    #   Type: integer.
+    n_parallel_jobs: 1
 
 # Executing the DISP-S1 container on the sample datasets
 
@@ -135,40 +147,52 @@ The docker container will output progress messages as it runs, e.g.:
 
 ...
 
-Execution time for the small test case on opera-was a little over 11 minutes.
+Execution time for the small test case on opera-was a little over 20 minutes.
 
 When the docker run is finished, `scratch/historical/` and `output/historical/` directories will be created.
 
-The output/forward directory will contain two product files:
+The output/forward directory will contain the following product files:
 
-    -rw-r--r-- 1 jehofman staff 13758104 Oct 31 10:39 20221119_20221201.unw.nc
-    -rw-r--r-- 1 jehofman staff 13758104 Oct 31 10:39 20221119_20221201.unw.nc
+```
+-rw-r--r-- 1 collinss cloud-user    99018 Mar 11 22:36 20221107_20221119.unw.connected_component_labels.png
+-rw-r--r-- 1 collinss cloud-user   301429 Mar 11 22:36 20221107_20221119.unw.interferometric_correlation.png
+-rw-r--r-- 1 collinss cloud-user 67108864 Mar 11 22:36 20221107_20221119.unw.nc
+-rw-r--r-- 1 collinss cloud-user   109470 Mar 11 22:36 20221107_20221119.unw.persistent_scatterer_mask.png
+-rw-r--r-- 1 collinss cloud-user   332563 Mar 11 22:36 20221107_20221119.unw.temporal_coherence.png
+-rw-r--r-- 1 collinss cloud-user   299431 Mar 11 22:36 20221107_20221119.unw.unwrapped_phase.png
+-rw-r--r-- 1 collinss cloud-user    99089 Mar 11 22:36 20221107_20221201.unw.connected_component_labels.png
+-rw-r--r-- 1 collinss cloud-user   290988 Mar 11 22:36 20221107_20221201.unw.interferometric_correlation.png
+-rw-r--r-- 1 collinss cloud-user 67108864 Mar 11 22:36 20221107_20221201.unw.nc
+-rw-r--r-- 1 collinss cloud-user   109470 Mar 11 22:36 20221107_20221201.unw.persistent_scatterer_mask.png
+-rw-r--r-- 1 collinss cloud-user   332563 Mar 11 22:36 20221107_20221201.unw.temporal_coherence.png
+-rw-r--r-- 1 collinss cloud-user   285100 Mar 11 22:36 20221107_20221201.unw.unwrapped_phase.png
+-rw-r--r-- 1 collinss cloud-user   104573 Mar 11 22:36 20221107_20221213.unw.connected_component_labels.png
+-rw-r--r-- 1 collinss cloud-user   329915 Mar 11 22:36 20221107_20221213.unw.interferometric_correlation.png
+-rw-r--r-- 1 collinss cloud-user 67108864 Mar 11 22:37 20221107_20221213.unw.nc
+-rw-r--r-- 1 collinss cloud-user   109470 Mar 11 22:37 20221107_20221213.unw.persistent_scatterer_mask.png
+-rw-r--r-- 1 collinss cloud-user   332563 Mar 11 22:36 20221107_20221213.unw.temporal_coherence.png
+-rw-r--r-- 1 collinss cloud-user   311856 Mar 11 22:36 20221107_20221213.unw.unwrapped_phase.png
+```
 
-There will also be a matching .png file and a `compressed_slcs/` directory:
+There will also be a `compressed_slcs/` directory containing the following:
 
-    -rw-r--r-- 1 jehofman staff     2609 Oct 31 10:38 20221119_20221201.unw.png
-    -rw-r--r-- 1 jehofman staff     2609 Oct 31 10:39 20221119_20221213.unw.png
-    drwxr-xr-x 4 jehofman staff      128 Oct 30 15:52 compressed_slcs
-
-The `compressed_slcs/` directory contains two compressed .h5 files:
-
-    -rw-r--r-- 1 jehofman staff 136952199 Oct 31 10:39 compressed_t042_088905_iw1_20221119_20221213.h5
-    -rw-r--r-- 1 jehofman staff 136953988 Oct 31 10:40 compressed_t042_088906_iw1_20221119_20221213.h5
+```
+-rw-r--r-- 1 collinss cloud-user 137036777 Mar 11 22:37 compressed_t042_088905_iw1_20221107_20221119_20221213.h5
+-rw-r--r-- 1 collinss cloud-user 137038266 Mar 11 22:37 compressed_t042_088906_iw1_20221107_20221119_20221213.h5
+```
 
 # Running the Quality Assurance test
 Now that we've successfully executed the SAS container and generated outputs, the last step is to perform a QA check against the expected outputs.
 
-A Python program to compare DISP-S1 products generated by DISP-S1-SAS with expected outputs “golden datasets” is included in the Docker image. The script validate_product.py accepts two input files: the golden dataset and the test dataset.
+A Python program to compare DISP-S1 products generated by DISP-S1-SAS with expected outputs “golden datasets” is included in the Docker image. The disp-s1 application can run a "validate" workflow that accepts two input files: the golden dataset and the test dataset.
 
 The docker command to run this is:
 
     docker run \
         --rm \
-        --volume <local host directory>:/work \
+        --volume <DISP_S1_DIR>/delivery_data_small:/work \
         opera/disp-s1:0.3 \
-        python /disp-s1/scripts/release/validate_product.py \
-        --golden <path to golden dataset> \
-        --tests <path to test dataset>
+        python disp-s1 validate <path to golden dataset> <path to output dataset>
 
 For example, if the SAS was run using the example command above and the result is in the output/ directory, the validation program can be run as as follows:
 
@@ -179,32 +203,44 @@ For example, if the SAS was run using the example command above and the result i
 
 Currently the small test case does not pass validation due to how embedded strings are compared. However, this error should be considered benign for this release.
 
-Small-size test case validation output:
+Small-size test case sample validation output:
 
-    [2023-11-02 20:31:12] INFO     Comparing HDF5            validate_product.py:481
-                                   contents...                                      
-                          INFO     Checking connected        validate_product.py:192
-                                   component labels...                              
-    [2023-11-02 20:31:13] INFO     Test unwrapped area:      validate_product.py:223
-                                   3100556/62045298 (4.997%)                                              
-                          INFO     Reference unwrapped area: validate_product.py:224
-                                   3100556/62045298 (4.997%)                        
-                          INFO     Intersection/Reference:   validate_product.py:225
-                                   3100556/3100556                                  
-                                   (100.000%)                                       
-                          INFO     Intersection/Union:       validate_product.py:226
-                                   3100556/3100556                                  
-                                   (100.000%)                                       
-    Traceback (most recent call last):
-      File "/disp-s1/scripts/release/validate_product.py", line 521, in <module>
-        compare(args.golden, args.test, args.data_dset)
-      File "/disp-s1/scripts/release/validate_product.py", line 483, in compare
-        compare_groups(hf_g, hf_t)
-      File "/disp-s1/scripts/release/validate_product.py", line 68, in compare_groups
-        compare_groups(
-      File "/disp-s1/scripts/release/validate_product.py", line 77, in compare_groups
-        _compare_datasets_attr(golden_dataset, test_dataset)
-      File "/disp-s1/scripts/release/validate_product.py", line 115, in _compare_datasets_attr`
-        raise ComparisonError(
-    ComparisonError: /metadata/pge_runconfig dtypes do not match: |S7269 vs |S7268
+```
+2024-03-12T16:25:11 - disp_s1.validate - INFO - Comparing HDF5 contents...
+2024-03-12T16:25:11 - disp_s1.validate - INFO - Checking connected component labels...
+2024-03-12T16:25:12 - disp_s1.validate - INFO - Test unwrapped area: 61736742/62045298 (99.503%)
+2024-03-12T16:25:12 - disp_s1.validate - INFO - Reference unwrapped area: 61736732/62045298 (99.503%)
+2024-03-12T16:25:12 - disp_s1.validate - INFO - Intersection/Reference: 61736725/61736732 (100.000%)
+2024-03-12T16:25:12 - disp_s1.validate - INFO - Intersection/Union: 61736725/61736749 (100.000%)
+Traceback (most recent call last):
+  File "/opt/conda/bin/disp-s1", line 8, in <module>
+    sys.exit(cli_app())
+             ^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/click/core.py", line 1157, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/click/core.py", line 1078, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/click/core.py", line 1688, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/click/core.py", line 1434, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/click/core.py", line 783, in invoke
+    return __callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/disp_s1/cli/validate.py", line 12, in validate
+    compare(golden, test, data_dset)
+  File "/opt/conda/lib/python3.11/site-packages/disp_s1/validate.py", line 485, in compare
+    compare_groups(hf_g, hf_t)
+  File "/opt/conda/lib/python3.11/site-packages/disp_s1/validate.py", line 59, in compare_groups
+    compare_groups(
+  File "/opt/conda/lib/python3.11/site-packages/disp_s1/validate.py", line 68, in compare_groups
+    _compare_datasets_attr(golden_dataset, test_dataset)
+  File "/opt/conda/lib/python3.11/site-packages/disp_s1/validate.py", line 106, in _compare_datasets_attr
+    raise ComparisonError(
+disp_s1.validate.ComparisonError: /metadata/pge_runconfig dtypes do not match: |S7381 vs |S7377
+```
 
