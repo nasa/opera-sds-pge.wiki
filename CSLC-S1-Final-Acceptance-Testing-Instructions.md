@@ -103,11 +103,11 @@ To run the container in static layer generation mode:
 
     docker run --rm -u $(id -u):$(id -g) \
       -w /home/compass_user \
-      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/runconfig:/home/compass_user/runconfig:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/input_data:/home/compass_user/input_data:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/output_s1_cslc_static:/home/compass_user/output_s1_cslc_static \
-      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/scratch_s1_cslc_static:/home/compass_user/scratch_s1_cslc_static \
-      -i --tty opera/cslc_s1:final_0.5.0 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_s1_static_r6.yaml
+      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/runconfig:/home/compass_user/runconfig:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/input_data:/home/compass_user/input_data:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/output_s1_cslc_static:/home/compass_user/output_s1_cslc_static \
+      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/scratch_s1_cslc_static:/home/compass_user/scratch_s1_cslc_static \
+      -i --tty opera/cslc_s1:final_0.5.5 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_s1_static_r6.1.yaml
  
 On a c6i.2xlarge instance, execution should take about 135 minutes.
 
