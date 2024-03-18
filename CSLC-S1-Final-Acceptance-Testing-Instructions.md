@@ -1,10 +1,10 @@
-This page contains instructions for performing Acceptance Testing for the CSLC-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently **v6.0**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
+This page contains instructions for performing Acceptance Testing for the CSLC-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently **v6.4**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine. Optionally, access to the opera-dev-pge AWS machine allows for significantly faster downloads from Artifactory.
 
 # Acquiring the CSLC-S1 Final Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r6/final/dockerimg_cslc_s1_final_0.5.0.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r6/final/delivery_cslc_s1_final_0.5.0.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r6/final/documents/`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r6.4/final/dockerimg_cslc_s1_final_0.5.5.tar`. Sample inputs are available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r6.4/final/delivery_cslc_s1_final_0.5.5.zip`. Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/cslc_s1/r6/final/documents/`.
 
 Download all archives to a location on your local machine. This location will be referred to throughout this instructions as `<CSLC_DIR>`
 Note that the sample data is quite large, so the download from AF can take some time. 
@@ -13,17 +13,17 @@ Note that the sample data is quite large, so the download from AF can take some 
 
 The first step in running the CSLC-S1 image is to load it into Docker via the following command:
 
-    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_final_0.5.0.tar
+    docker load -i <CSLC_DIR>/dockerimg_cslc_s1_final_0.5.5.tar
 
-This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `final_0.5.0`. 
+This should add the Docker image to your local repository with the name `opera/cslc_s1` and the tag `final_0.5.5`. 
 
 # Preparing the test data
 
-Once the `delivery_cslc_s1_final_0.5.0.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
+Once the `delivery_cslc_s1_final_0.5.5.zip` file is downloaded to your local machine, unpack it to `<CSLC_DIR>`:
 
-    cd <CSLC_DIR>; unzip delivery_cslc_s1_final_0.5.0.zip
+    cd <CSLC_DIR>; unzip delivery_cslc_s1_final_0.5.5.zip
 
-This will create a `delivery_cslc_s1_final_0.5.0` directory within `<CSLC_DIR>` containing the following files/directories:
+This will create a `delivery_cslc_s1_final_0.5.5` directory within `<CSLC_DIR>` containing the following files/directories:
 
     * expected_output_s1_cslc/
       |_ t064_135518_iw1/
@@ -35,27 +35,29 @@ This will create a `delivery_cslc_s1_final_0.5.0` directory within `<CSLC_DIR>` 
       |_ t064_135518_iw1/
          |_ 20220501/
             |_ static_layers_t064_135518_iw1.h5
+      |_ <Additional per-burst directories with similar structure>
     * input_data/
       |_ burst_db_0.2.0_230831-bbox-only.sqlite
       |_ dem_4326.tiff
       |_ jplg1210.22i
-      |_ iono_tec_20220522  # This is a renamed copy of jplg1210.22i
       |_ S1A_IW_SLC__1SDV_20220501T015035_20220501T015102_043011_0522A4_42CC.zip
       |_ S1A_OPER_AUX_POEORB_OPOD_20220521T081912_V20220430T225942_20220502T005942.EOF
-    * output_s1_cslc/
-    * output_s1_cslc_static/
     * runconfig_cslc_s1_r6.yaml
     * runconfig_cslc_s1_static_r6.yaml
     * scratch_s1_cslc/
     * scratch_s1_cslc_static/
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_final_0.5.0` directory:
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `delivery_cslc_s1_final_0.5.5` directory:
+
+* Create directories for the SAS to write output products to:
+
+    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/{output_s1_cslc,output_s1_cslc_static}`
 
 * Create a directory named `runconfig`, and copy and rename the existing runconfig YAML files into it:
 
-    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/runconfig`
+    `mkdir -p <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/runconfig`
 
-    `cp <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/runconfig_cslc_s1_*.yaml <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/runconfig/`
+    `cp <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/runconfig_cslc_s1_*.yaml <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/runconfig/`
 
 * In the copied versions of both runconfigs, modify the following sections to change relative paths for `input_data` to the absolute path:
 
@@ -81,7 +83,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 * Make sure the output and scratch directories have write permissions set
 
-    `chmod ga+w <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/{output_s1_cslc,scratch_s1_cslc,scratch_s1_cslc_static}`
+    `chmod ga+w <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/{output_s1_cslc,scratch_s1_cslc,scratch_s1_cslc_static}`
 
 # Executing the CSLC-S1 container on the sample datasets
 
