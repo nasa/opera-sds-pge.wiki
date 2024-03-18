@@ -42,8 +42,8 @@ This will create a `delivery_cslc_s1_final_0.5.5` directory within `<CSLC_DIR>` 
       |_ jplg1210.22i
       |_ S1A_IW_SLC__1SDV_20220501T015035_20220501T015102_043011_0522A4_42CC.zip
       |_ S1A_OPER_AUX_POEORB_OPOD_20220521T081912_V20220430T225942_20220502T005942.EOF
-    * runconfig_cslc_s1_r6.yaml
-    * runconfig_cslc_s1_static_r6.yaml
+    * runconfig_cslc_s1_r6.1.yaml
+    * runconfig_cslc_s1_static_r6.1.yaml
     * scratch_s1_cslc/
     * scratch_s1_cslc_static/
 
@@ -83,7 +83,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 * Make sure the output and scratch directories have write permissions set
 
-    `chmod ga+w <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/{output_s1_cslc,scratch_s1_cslc,scratch_s1_cslc_static}`
+    `chmod ga+w <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/{output_s1_cslc,output_s1_cslc_static,scratch_s1_cslc,scratch_s1_cslc_static}`
 
 # Executing the CSLC-S1 container on the sample datasets
 
@@ -91,11 +91,11 @@ We're now ready to execute the CSLC-S1 Final delivery. Run the following the com
 
     docker run --rm -u $(id -u):$(id -g) \
       -w /home/compass_user \
-      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/runconfig:/home/compass_user/runconfig:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/input_data:/home/compass_user/input_data:ro \
-      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/output_s1_cslc:/home/compass_user/output_s1_cslc \
-      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.0/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
-      -i --tty opera/cslc_s1:final_0.5.0 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_s1_r6.yaml
+      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/runconfig:/home/compass_user/runconfig:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/input_data:/home/compass_user/input_data:ro \
+      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/output_s1_cslc:/home/compass_user/output_s1_cslc \
+      -v <CSLC_DIR>/delivery_cslc_s1_final_0.5.5/scratch_s1_cslc:/home/compass_user/scratch_s1_cslc \
+      -i --tty opera/cslc_s1:final_0.5.5 s1_cslc.py /home/compass_user/runconfig/runconfig_cslc_s1_r6.1.yaml
 
 On a c6i.2xlarge instance, execution should take about 50 minutes.
 
