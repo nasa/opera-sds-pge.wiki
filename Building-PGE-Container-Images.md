@@ -67,10 +67,10 @@ Where the arguments are:
 * `-t|--tag <tag>`: Provide a custom tag value to tag the built image with. By default, the current user's account name is used, appended with `-dev`, for example `collinss-dev`.
 * `-w|--workspace <path>`: Provide a local path to use as the working directory for building the image. Defaults to the top-level of the local checkout of the opera-sds-pge repository.
 
-Typically, these build scripts can be run without arguments to produce a working image. The following is the example output from building the image:
+Typically, these build scripts can be run without arguments to produce a working image. The following is the example output from building the image (for example to build the dswx_hls image):
 
 ```
-$ .ci/scripts/build_dswx_hls.sh
+$ .ci/scripts/dswx_hls/build_dswx_hls.sh
 
 =====================================
 
@@ -136,7 +136,7 @@ Where the arguments are:
 After running the script, all results will be placed into a `test_results/<pge name>` directory within the designated workspace. The following is example output from running the test script:
 
 ```
-$ .ci/scripts/test_dswx_hls.sh
+$ .ci/scripts/dswx_hls/test_dswx_hls.sh
 
 =====================================
 
