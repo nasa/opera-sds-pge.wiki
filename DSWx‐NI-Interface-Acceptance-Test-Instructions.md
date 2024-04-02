@@ -93,11 +93,11 @@ Where `<REPO DIR>` is the location containing the cloned copy of the OPERA PGE r
 
 You can now perform the test by executing:
 
-             $ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_data/expected_output <DSWX-S1_DIR>/sample_data/output_dir
+    $ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_data/expected_output <DSWX-S1_DIR>/sample_data/output_dir
                 
 Or if you want the results written to a text file called dswx_ni_comparison.log:
 
-             $ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_data/expected_output <DSWX-S1_DIR>/sample_data/output_dir 2>&1 | tee dswx_ni_comparison.log
+    $ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_data/expected_output <DSWX-S1_DIR>/sample_data/output_dir 2>&1 | tee dswx_ni_comparison.log
 
 The QA output should look similar to the following, but for each pair of output products compared:
 
