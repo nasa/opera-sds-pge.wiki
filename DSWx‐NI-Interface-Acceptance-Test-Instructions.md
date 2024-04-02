@@ -237,3 +237,7 @@ Comparing DSWx bands...
 [FAIL]     Band 1 - Diagnostic layer (DIAG)"
             * input 1 has value "50" in position (x: 25, y: 0) whereas input 2 has value "47" in the same position.
 ```
+
+Note that when running on a c6a.2xlarge instance (AMD), all comparisons pass cleanly, indicating machine precision/rounding errors when running on Intel vs AMD platforms.
+
+A bug report with ADT has been opened to track this issue here https://github.com/opera-adt/DSWX-SAR/issues/79
