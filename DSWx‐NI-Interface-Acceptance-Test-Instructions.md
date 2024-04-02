@@ -116,8 +116,8 @@ The QA output should look similar to the following, but for each pair of output 
 
 1. The Interface SAS software hardcodes the current directory ('.') as the scratch directory in the following lines:
 
-https://github.com/opera-adt/DSWX-SAR/blob/c88902c55fd67639d6bb618f5ca200e15eca22b0/src/dswx_sar/refine_with_bimodality.py#L1501
-https://github.com/opera-adt/DSWX-SAR/blob/c88902c55fd67639d6bb618f5ca200e15eca22b0/src/dswx_sar/refine_with_bimodality.py#L1524
+* https://github.com/opera-adt/DSWX-SAR/blob/c88902c55fd67639d6bb618f5ca200e15eca22b0/src/dswx_sar/refine_with_bimodality.py#L1501
+* https://github.com/opera-adt/DSWX-SAR/blob/c88902c55fd67639d6bb618f5ca200e15eca22b0/src/dswx_sar/refine_with_bimodality.py#L1524
 
 This can cause permission issues as the default working directory (/home/dswx_user) does not have write permissions.
 A bug ticket has been opened on the DSWX-SAR repo here https://github.com/opera-adt/DSWX-SAR/issues/78
