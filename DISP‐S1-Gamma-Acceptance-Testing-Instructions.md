@@ -1,13 +1,13 @@
-This page contains instructions for performing Acceptance Testing for the DISP-S1 Beta delivery from the OPERA-ADT team. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DISP-S1 Gamma delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Gamma release, currently **v4.1**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine.
 
-# Acquiring the DISP-S1 Beta Docker Image
+# Acquiring the DISP-S1 Gamma Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r4/gamma/dockerimg_disp_s1_gamma.tar`
-. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r4/gamma/delivery_data_small.tar`.  (Note, the delivery_data_full.tar should not be used with the AT due to long runtime). 
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r4.1/gamma/dockerimg_disp_s1_gamma.tar`
+. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r4.1/gamma/delivery_data_small.tar`.  (Note, the delivery_data_full.tar should not be used with the AT due to long runtime). 
 
-Documentation for the delivery is under `general/gov/nasa/jpl/opera/adt/disp_s1/r4/gamma/documents/`
+Documentation for the delivery is under `general/gov/nasa/jpl/opera/adt/disp_s1/r4.1/gamma/documents/`
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DISP_S1_DIR>`
 Note that the sample data is almost 4 gigabytes, so the download from AF may take some time. 
@@ -16,9 +16,9 @@ Note that the sample data is almost 4 gigabytes, so the download from AF may tak
 
 The first step in running the DISP-S1 image is to load it into Docker via the following command:
 
-    docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_beta.tar
+    docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_gamma.tar
 
-This should add the Docker image to your local repository with the name `opera/disp_s1` and the tag `0.3`. 
+This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.3.1`. 
 
 # Preparing the test data
 
@@ -59,6 +59,12 @@ NOTE:  There will be 2 sets of runconfig files one `historical` and one `forward
     #   Type: string.
     algorithm_parameters_file: runconfig/algorithm_parameters_historical.yaml
 
+  Update the `algorithm_parameters_file` setting in `runconfig_forward.yaml` to point at the version we just copied:
+
+    # REQUIRED: Path to file containing SAS algorithm parameters.
+    #   Type: string.
+    algorithm_parameters_file: runconfig/algorithm_parameters_forward.yaml
+
   Edit the copied versions of the `runconfig_forward.yaml` and `runconfig_historical.yaml` to change the `threads_per_worker' setting from 16 to 1:
 
     # Number of threads to use per worker. This sets the OMP_NUM_THREADS environment variable in
@@ -93,11 +99,11 @@ NOTE: the relative path to the runconfig file must be specified in the docker ru
 
     docker run --rm --user $(id -u):$(id -g) \
        --volume <DISP_S1_DIR>/delivery_data_small:/work \
-       opera/disp-s1:0.3 disp-s1 run runconfig/runconfig_forward.yaml
+       opera/disp-s1:0.3.1 disp-s1 run runconfig/runconfig_forward.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
-`[2024-03-11T18:19:15 - dolphin - INFO - Found SLC files from 2 bursts`
+`2024-04-15T15:55:48 - dolphin - INFO - Found SLC files from 2 bursts`
 
 ...
 
@@ -107,24 +113,24 @@ When the docker run is finished, `scratch/forward/` and `output/forward/` direct
 
 The output/forward directory will contain the product file:
 
-`-rw-r--r-- 1 collinss cloud-user 67108864 Mar 11 18:28 20221107_20221213.unw.nc`
+`-rw-r--r-- 1 collinss cloud-user 67108864 Apr 15 16:04 20221107_20221213.unw.nc`
 
 There will also be a several .png files and a `compressed_slcs/` directory:
 
 ```
--rw-r--r-- 1 collinss cloud-user   104573 Mar 11 18:28 20221107_20221213.unw.connected_component_labels.png
--rw-r--r-- 1 collinss cloud-user   329915 Mar 11 18:28 20221107_20221213.unw.interferometric_correlation.png
--rw-r--r-- 1 collinss cloud-user   109470 Mar 11 18:28 20221107_20221213.unw.persistent_scatterer_mask.png
--rw-r--r-- 1 collinss cloud-user   332563 Mar 11 18:28 20221107_20221213.unw.temporal_coherence.png
--rw-r--r-- 1 collinss cloud-user   311856 Mar 11 18:28 20221107_20221213.unw.unwrapped_phase.png
-drwxr-xr-x 2 collinss cloud-user      134 Mar 11 18:28 compressed_slcs
+-rw-r--r-- 1 collinss cloud-user   104635 Apr 15 16:03 20221107_20221213.unw.connected_component_labels.png
+-rw-r--r-- 1 collinss cloud-user   329914 Apr 15 16:03 20221107_20221213.unw.interferometric_correlation.png
+-rw-r--r-- 1 collinss cloud-user   109470 Apr 15 16:03 20221107_20221213.unw.persistent_scatterer_mask.png
+-rw-r--r-- 1 collinss cloud-user   332560 Apr 15 16:03 20221107_20221213.unw.temporal_coherence.png
+-rw-r--r-- 1 collinss cloud-user   311929 Apr 15 16:03 20221107_20221213.unw.unwrapped_phase.png
+drwxr-xr-x 2 collinss cloud-user      134 Apr 15 16:04 compressed_slcs
 ```
 
 The `compressed_slcs/` directory contains compressed .h5 files:
 
 ```
--rw-r--r-- 1 collinss cloud-user 137036777 Mar 11 18:28 compressed_t042_088905_iw1_20221107_20221119_20221213.h5
--rw-r--r-- 1 collinss cloud-user 137038266 Mar 11 18:29 compressed_t042_088906_iw1_20221107_20221119_20221213.h5
+-rw-r--r-- 1 collinss cloud-user 137036879 Apr 15 16:04 compressed_t042_088905_iw1_20221107_20221119_20221213.h5
+-rw-r--r-- 1 collinss cloud-user 137037418 Apr 15 16:04 compressed_t042_088906_iw1_20221107_20221119_20221213.h5
 ```
 
 ### Running the Historical case
@@ -139,46 +145,46 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 
     docker run --rm --user $(id -u):$(id -g) \
         --volume <DISP_S1_DIR>/delivery_data_small:/work \
-        opera/disp-s1:0.3 disp-s1 run runconfig/runconfig_historical.yaml
+        opera/disp-s1:0.3.1 disp-s1 run runconfig/runconfig_historical.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
-`2024-03-11T19:47:13 - dolphin - INFO - Found SLC files from 2 bursts`
+`2024-04-15T16:56:50 - dolphin - INFO - Found SLC files from 2 bursts`
 
 ...
 
-Execution time for the small test case on opera-was a little over 20 minutes.
+Execution time for the small test case on opera-was about 15 minutes.
 
 When the docker run is finished, `scratch/historical/` and `output/historical/` directories will be created.
 
 The output/forward directory will contain the following product files:
 
 ```
--rw-r--r-- 1 collinss cloud-user    99018 Mar 11 22:36 20221107_20221119.unw.connected_component_labels.png
--rw-r--r-- 1 collinss cloud-user   301429 Mar 11 22:36 20221107_20221119.unw.interferometric_correlation.png
--rw-r--r-- 1 collinss cloud-user 67108864 Mar 11 22:36 20221107_20221119.unw.nc
--rw-r--r-- 1 collinss cloud-user   109470 Mar 11 22:36 20221107_20221119.unw.persistent_scatterer_mask.png
--rw-r--r-- 1 collinss cloud-user   332563 Mar 11 22:36 20221107_20221119.unw.temporal_coherence.png
--rw-r--r-- 1 collinss cloud-user   299431 Mar 11 22:36 20221107_20221119.unw.unwrapped_phase.png
--rw-r--r-- 1 collinss cloud-user    99089 Mar 11 22:36 20221107_20221201.unw.connected_component_labels.png
--rw-r--r-- 1 collinss cloud-user   290988 Mar 11 22:36 20221107_20221201.unw.interferometric_correlation.png
--rw-r--r-- 1 collinss cloud-user 67108864 Mar 11 22:36 20221107_20221201.unw.nc
--rw-r--r-- 1 collinss cloud-user   109470 Mar 11 22:36 20221107_20221201.unw.persistent_scatterer_mask.png
--rw-r--r-- 1 collinss cloud-user   332563 Mar 11 22:36 20221107_20221201.unw.temporal_coherence.png
--rw-r--r-- 1 collinss cloud-user   285100 Mar 11 22:36 20221107_20221201.unw.unwrapped_phase.png
--rw-r--r-- 1 collinss cloud-user   104573 Mar 11 22:36 20221107_20221213.unw.connected_component_labels.png
--rw-r--r-- 1 collinss cloud-user   329915 Mar 11 22:36 20221107_20221213.unw.interferometric_correlation.png
--rw-r--r-- 1 collinss cloud-user 67108864 Mar 11 22:37 20221107_20221213.unw.nc
--rw-r--r-- 1 collinss cloud-user   109470 Mar 11 22:37 20221107_20221213.unw.persistent_scatterer_mask.png
--rw-r--r-- 1 collinss cloud-user   332563 Mar 11 22:36 20221107_20221213.unw.temporal_coherence.png
--rw-r--r-- 1 collinss cloud-user   311856 Mar 11 22:36 20221107_20221213.unw.unwrapped_phase.png
+-rw-r--r-- 1 collinss cloud-user    99018 Apr 15 17:12 20221107_20221119.unw.connected_component_labels.png
+-rw-r--r-- 1 collinss cloud-user   301430 Apr 15 17:12 20221107_20221119.unw.interferometric_correlation.png
+-rw-r--r-- 1 collinss cloud-user 67108864 Apr 15 17:12 20221107_20221119.unw.nc
+-rw-r--r-- 1 collinss cloud-user   109470 Apr 15 17:12 20221107_20221119.unw.persistent_scatterer_mask.png
+-rw-r--r-- 1 collinss cloud-user   332560 Apr 15 17:12 20221107_20221119.unw.temporal_coherence.png
+-rw-r--r-- 1 collinss cloud-user   299428 Apr 15 17:12 20221107_20221119.unw.unwrapped_phase.png
+-rw-r--r-- 1 collinss cloud-user    99089 Apr 15 17:12 20221107_20221201.unw.connected_component_labels.png
+-rw-r--r-- 1 collinss cloud-user   290989 Apr 15 17:12 20221107_20221201.unw.interferometric_correlation.png
+-rw-r--r-- 1 collinss cloud-user 67108864 Apr 15 17:12 20221107_20221201.unw.nc
+-rw-r--r-- 1 collinss cloud-user   109470 Apr 15 17:12 20221107_20221201.unw.persistent_scatterer_mask.png
+-rw-r--r-- 1 collinss cloud-user   332560 Apr 15 17:12 20221107_20221201.unw.temporal_coherence.png
+-rw-r--r-- 1 collinss cloud-user   285104 Apr 15 17:12 20221107_20221201.unw.unwrapped_phase.png
+-rw-r--r-- 1 collinss cloud-user   104635 Apr 15 17:12 20221107_20221213.unw.connected_component_labels.png
+-rw-r--r-- 1 collinss cloud-user   329914 Apr 15 17:13 20221107_20221213.unw.interferometric_correlation.png
+-rw-r--r-- 1 collinss cloud-user 67108864 Apr 15 17:13 20221107_20221213.unw.nc
+-rw-r--r-- 1 collinss cloud-user   109470 Apr 15 17:13 20221107_20221213.unw.persistent_scatterer_mask.png
+-rw-r--r-- 1 collinss cloud-user   332560 Apr 15 17:12 20221107_20221213.unw.temporal_coherence.png
+-rw-r--r-- 1 collinss cloud-user   311929 Apr 15 17:12 20221107_20221213.unw.unwrapped_phase.png
 ```
 
 There will also be a `compressed_slcs/` directory containing the following:
 
 ```
--rw-r--r-- 1 collinss cloud-user 137036777 Mar 11 22:37 compressed_t042_088905_iw1_20221107_20221119_20221213.h5
--rw-r--r-- 1 collinss cloud-user 137038266 Mar 11 22:37 compressed_t042_088906_iw1_20221107_20221119_20221213.h5
+-rw-r--r-- 1 collinss cloud-user 137036879 Apr 15 17:13 compressed_t042_088905_iw1_20221107_20221119_20221213.h5
+-rw-r--r-- 1 collinss cloud-user 137037418 Apr 15 17:13 compressed_t042_088906_iw1_20221107_20221119_20221213.h5
 ```
 
 # Running the Quality Assurance test
@@ -188,30 +194,27 @@ A Python program to compare DISP-S1 products generated by DISP-S1-SAS with expec
 
 The docker command to run this is:
 
-    docker run \
-        --rm \
-        --volume <DISP_S1_DIR>/delivery_data_small:/work \
-        opera/disp-s1:0.3 \
-        python disp-s1 validate <path to golden dataset> <path to output dataset>
+    docker run --rm --volume <DISP_S1_DIR>/delivery_data_small:/work \
+        opera/disp-s1:0.3.1 \
+        disp-s1 validate <path to golden dataset> <path to output dataset>
 
 For example, if the SAS was run using the example command above and the result is in the output/ directory, the validation program can be run as as follows:
 
     docker run --rm --volume <DISP_S1_DIR>/delivery_data_small:/work \
-        opera/disp-s1:0.2 python \
-        /disp-s1/scripts/release/validate_product.py \
-        --golden golden_output/forward/20221119_20221213.unw.nc --test output/forward/20221119_20221213.unw.nc
+        opera/disp-s1:0.3.1 \
+        disp-s1 validate golden_output/forward/20221119_20221213.unw.nc output/forward/20221119_20221213.unw.nc 
 
 Currently the small test case does not pass validation due to how embedded strings are compared. However, this error should be considered benign for this release.
 
 Small-size test case sample validation output:
 
 ```
-2024-03-12T16:25:11 - disp_s1.validate - INFO - Comparing HDF5 contents...
-2024-03-12T16:25:11 - disp_s1.validate - INFO - Checking connected component labels...
-2024-03-12T16:25:12 - disp_s1.validate - INFO - Test unwrapped area: 61736742/62045298 (99.503%)
-2024-03-12T16:25:12 - disp_s1.validate - INFO - Reference unwrapped area: 61736732/62045298 (99.503%)
-2024-03-12T16:25:12 - disp_s1.validate - INFO - Intersection/Reference: 61736725/61736732 (100.000%)
-2024-03-12T16:25:12 - disp_s1.validate - INFO - Intersection/Union: 61736725/61736749 (100.000%)
+2024-04-15T17:38:34 - disp_s1.validate - INFO - Comparing HDF5 contents...
+2024-04-15T17:38:34 - disp_s1.validate - INFO - Checking connected component labels...
+2024-04-15T17:38:35 - disp_s1.validate - INFO - Test unwrapped area: 61257058/62045298 (98.730%)
+2024-04-15T17:38:35 - disp_s1.validate - INFO - Reference unwrapped area: 61257058/62045298 (98.730%)
+2024-04-15T17:38:35 - disp_s1.validate - INFO - Intersection/Reference: 61257058/61257058 (100.000%)
+2024-04-15T17:38:35 - disp_s1.validate - INFO - Intersection/Union: 61257058/61257058 (100.000%)
 Traceback (most recent call last):
   File "/opt/conda/bin/disp-s1", line 8, in <module>
     sys.exit(cli_app())
@@ -241,6 +244,6 @@ Traceback (most recent call last):
     _compare_datasets_attr(golden_dataset, test_dataset)
   File "/opt/conda/lib/python3.11/site-packages/disp_s1/validate.py", line 106, in _compare_datasets_attr
     raise ComparisonError(
-disp_s1.validate.ComparisonError: /metadata/pge_runconfig dtypes do not match: |S7381 vs |S7377
+disp_s1.validate.ComparisonError: /metadata/pge_runconfig dtypes do not match: |S7363 vs |S7359
 ```
 
