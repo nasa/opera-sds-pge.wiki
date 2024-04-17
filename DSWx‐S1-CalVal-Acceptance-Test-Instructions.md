@@ -101,7 +101,7 @@ The QA output should look similar to the following, but for each pair of output 
 
 # Known Issues with this version
 
-1. On running the above tests on opera-dev-pge (c6i.2xlarge), the following FAILs were observed:
+1. On running the above tests on opera-dev-pge (c6a.2xlarge), the following FAILs were observed:
 
 ```
 Comparing files:
