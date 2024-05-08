@@ -48,6 +48,6 @@ Also take note that the **Build Now** option has become **Build With Parameters*
 
 For a typical integration test, the only parameters that should need modification are **DOCKER_IMAGE_SUFFIXES**. 
 
-By default, **DOCKER_IMAGE_SUFFIXES** is populated with suffix identifiers for all available PGE's, meaning all PGE's would be built, released to Artifactory, and tagged with the identifier used for the branch name. This field should be modified to include only those PGE's which are part of the integration in question.
+By default, **DOCKER_IMAGE_SUFFIXES** is populated with suffix identifiers for all available PGE's, meaning all PGE's would be built, released to Artifactory, and tagged with the identifier used for the branch name. This field should be modified to include only those PGE's which are being tested.
 
 If all parameters look correct, click the **Build** button at the bottom of the **Parameters** menu to kick off the pipeline. The release build and tests usually will a 1/2 hour or so for each configured PGE. Wait for the pipeline to complete.  If there are errors click on the build number under **Build History** in the lower left quadrant. When the page refreshes look at **Console Output** to check the errors.
