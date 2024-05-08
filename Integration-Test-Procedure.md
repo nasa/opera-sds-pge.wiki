@@ -32,3 +32,16 @@
   * bash test_int_disp_s1.sh --temp-root temp/ --tag jehofman-dev --no-metrics --no-cleanup
   * bash test_int_dswx_hls.sh --temp-root temp_dir/ -i \<path to input data\> -e \<path expected data\> --runconfig \<path to runconfig file\>
 
+## Running the Release Pipeline in Jenkins
+
+The Jenkins CI/CD pipelines can be found at https://opera-pge-ci.jpl.nasa.gov. Note that accessing this page requires JPL firewall access, as well as a set of JPL credentials to log in with.
+
+Click the **OPERA PGE Build/Integration Pipeline** from the main dashboard.
+
+From here you should see a list of the available release branches found in the last repository scan made by Jenkins. If your branch has not shown up yet, click the **Scan Repository Now** option from the left-hand menu, and the branch should show up shortly after.
+
+Once you've selected the pipeline for the appropriate release branch, the next step is click the **Build Now** option from the left-hand menu to initialize the pipeline.
+
+Because a Jenkins pipeline must be run at least once to pull in the corresponding Jenkinsfile from the github repository, the first build attempt for any release pipeline is **expected to fail**. 
+
+Also take note that the Build Now option has become **Build With Parameters**  (if not try reloading the page), this indicates that Jenkins has now initialize the pipeline according to the Jenkinsfile, so we can now kick off the full pipeline for real. 
