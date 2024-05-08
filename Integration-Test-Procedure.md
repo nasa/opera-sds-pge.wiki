@@ -45,3 +45,10 @@ Once you've selected the pipeline for the appropriate release branch, the next s
 Because a Jenkins pipeline must be run at least once to pull in the corresponding Jenkinsfile from the github repository, the first build attempt for any release pipeline is **expected to fail**. 
 
 Also take note that the Build Now option has become **Build With Parameters**  (if not try reloading the page), this indicates that Jenkins has now initialize the pipeline according to the Jenkinsfile, so we can now kick off the full pipeline for real. 
+
+For a typical release, the only parameters that should need modification are **DOCKER_IMAGE_SUFFIXES** and the **Publish docs** checkbox.
+By default, DOCKER_IMAGE_SUFFIXES is populated with suffix identifiers for all available PGE's, meaning all PGE's would be built, released to Artifactory, and tagged with the identifier used for the branch name. This field should be modified to include only those PGE's which are part of the release in question.
+
+The Publish docs checkbox may be unchecked to skip generation of Sphinx code documentation and upload to github pages. Typically, we only publish a new set of docs when the repository version has been incremented.
+
+If all parameters look correct, click the Build button at the bottom of the Parameters menu to kick off the pipeline. The release build and tests usually will take some time for each configured PGE. Wait for the pipeline to complete.  If there are errors click on the build number under **Build History** in the lower left quadrant. When the page refreshes look at **Console Output** to check the errors.
