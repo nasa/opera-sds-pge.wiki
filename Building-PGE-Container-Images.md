@@ -3,7 +3,7 @@ The primary delivery artifacts for the OPERA PGE Subsystem consist of per-PGE Do
 Typically, this process is carried out automatically by the Jenkins CI/CD pipeline when a new release is created (see [Creating a Release](https://github.com/nasa/opera-sds-pge/wiki/Creating-a-Release)), however, manual creation of images is important for troubleshooting PGE/SAS integration issues, as well as performing demos of PGE release.
 
 ## Environment setup
-If you have not already, consult the TBD page on setting up a development environment for the opera-sds-pge repository. This page assumes that the reader already has a copy of the repository checked out and ready to build.
+If you have not already, consult [this](https://github.com/nasa/opera-sds-pge/wiki/New-Developer-Onboarding#opera-dev-pge-development-environment-setup) page on setting up a development environment for the opera-sds-pge repository. This page assumes that the reader already has a copy of the repository checked out and ready to build.
 
 ## Preconditions
 As mentioned above, the PGE Docker image build process involves layering PGE code and functionality into an existing Docker image containing the corresponding SAS. For OPERA, SAS images are pulled down from the JPL Artifactory-FN so a working user account for the site is required. Contact a PGE developer to request access, but note that access is only available for current JPL employees.
@@ -30,7 +30,7 @@ Once added, run `docker login artifactory-fn.jpl.nasa.gov:16001`, and provide yo
 
      docker login artifactory-fn.jpl.nasa.gov:16001
 
-If you see this error: "=> ERROR [internal] load metadata for artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/proteus:final_4.1" , logging out and logging back in should solve the problem.
+If you see this error: "=> ERROR [internal] load metadata for artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/<image tag>" , logging out and logging back in should solve the problem.
 
      docker logout artifactory-fn.jpl.nasa.gov:16001
      docker login artifactory-fn.jpl.nasa.gov:16001       
@@ -42,15 +42,15 @@ The Docker build scripts and configuration files are bundled with the opera-sds-
 * `.ci/jenkins`: Contains the `Jenkinsfile`s for the PGE CI/CD pipelines. These files and their usage is outside the scope of this article.
 * `.ci/scripts`: Contains the shell (bash) scripts that orchestrate building and testing of PGE Docker images. These scripts should always be the starting point for building and testing a PGE image.
 
-Within the `.ci/scripts/pge` directory, the following types of scripts are available:
+Within the `.ci/scripts/<pge name>` directories, the following executable scripts are available:
 
 * `build_<pge name>.sh`: Script for building the Docker image for a single PGE type
 * `test_<pge name>.sh`: Script for running unit tests and code quality checkers from _within_ an existing PGE Docker image
-* `build_all_images.sh`: Convenience script for invoking all available `build_<pge name>.sh` scripts in sequence.
-* `test_all_images.sh`: Convenience script for invoking all available `test_<pge name>.sh` scripts in sequence.
-* `cleanup.sh`: Script to remove all existing PGE images with a certain tag.
+* `test_int_<pge name>.sh` : Runs the PGE/SAS integration test using expected assets downloaded from S3
 
-For the rest of this article, we will use the `build_dswx_hls.sh` and `test_dsxw_hls.sh` scripts as our examples for building and testing a PGE image.
+All other scripts or files in the directory are used in combination with the scripts listed above, and should typically not be run stand-alone.
+
+For the rest of this article, we will use the `build_dswx_hls.sh` and `test_dsxw_hls.sh` scripts (under `.ci/scripts/dswx_hls`) as our examples for building and testing a PGE image.
 
 ## Building an Image
 To build a single image, we will invoke the `build_dswx_hls.sh` script on its own. The script has the following help usage (which should be identical across all build scripts):
@@ -124,14 +124,10 @@ The test script has the following help usage (which again should be consistent a
 
 ```bash
 $ .ci/scripts/test_dswx_hls.sh --help
-Usage: test_dswx_hls.sh [-h|--help] [-t|--tag <tag>] [-w|--workspace <path>]
+Usage: test_dswx_hls.sh [-h|--help] [-s|--sas-image <image name>] [-t|--tag <tag>] [-w|--workspace <path>]
 ```
 
-Where the arguments are:
-
-* `-h|--help`: Print the help usage
-* `-t|--tag <tag>`: Provide a custom tag value to identify the image to test. This should match whatever tag value was used to build the container originally. By default, the current user's account name is used, appended with `-dev`, for example `collinss-dev`.
-* `-w|--workspace <path>`: Provide a local path to use as the working directory for testing the image. Defaults to the top-level of the local checkout of the opera-sds-pge repository.
+Where the argument usage is the same as for `build_dswx_hls.sh`
 
 After running the script, all results will be placed into a `test_results/<pge name>` directory within the designated workspace. The following is example output from running the test script:
 
