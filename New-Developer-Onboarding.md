@@ -146,10 +146,10 @@ After downloading the installer script, install miniconda within your home direc
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
 ```
 
-With miniconda installed, adding packages to your local Python environment is as simple as running the following:
+With miniconda installed, adding packages to your local Python environment is as simple as running `conda install`. Install the following packages to your environment to get started:
 
 ```
-conda install numpy
+conda install numpy matplotlib pandas gdal
 ```
 
 See the documentation for the `conda` application for more info on updating the local environment. For packages that are unavailable from `conda`, `pip` can be used and will install automatically to the local miniconda environment.
