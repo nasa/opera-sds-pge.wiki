@@ -52,12 +52,14 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 We're now ready to execute the DSWX-S1 Interface. Run the following the command to kick off execution with the test assets:
 
+        cd <DSWX-S1_DIR>
+
         docker run --rm -u $(id -u):$(id -g) \
           -w /home/dswx_user \
-          -v <DSWX-S1_DIR>/shared/runconfig:/home/dswx_user/runconfig:ro \
-          -v <DSWX-S1_DIR>/shared/input_dir:/home/dswx_user/input_dir:ro \
-          -v <DSWX-S1_DIR>/shared/output_dir:/home/dswx_user/output_dir \
-          -v <DSWX-S1_DIR>/shared/scratch_dir:/home/dswx_user/scratch_dir \
+          -v $(pwd)/shared/runconfig:/home/dswx_user/runconfig:ro \
+          -v $(pwd)/shared/input_dir:/home/dswx_user/input_dir:ro \
+          -v $(pwd)/shared/output_dir:/home/dswx_user/output_dir \
+          -v $(pwd)/shared/scratch_dir:/home/dswx_user/scratch_dir \
           -i --tty opera/dswx-s1:final_1.0 sh -ci "dswx_s1.py /home/dswx_user/runconfig/dswx_s1.yaml \
              --log /home/dswx_user/output_dir/dswx_s1_1.0.log"
 
