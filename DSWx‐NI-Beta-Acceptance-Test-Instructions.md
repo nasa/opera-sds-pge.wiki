@@ -97,7 +97,7 @@ We're now ready to execute the DSWx-NI container. Run the following the command 
           -i --tty opera/dswx-ni:beta_0.2 sh -ci "dswx_ni.py /home/dswx_user/runconfig/dswx_ni.yaml \
              --log /home/dswx_user/output_dir/dswx_ni_0.2.log"
 
-Execution should complete in about 10 minutes.  Once complete, you should see ~16 files in `<DSWX-NI_DIR>/sample_data/output_dir`. Files can be categorized into sets of four GeoTIFF files sharing the same time stamps, plus a .png "browse" image (for more information see _OPERA_DSWX_NI_SAS_Design_Interface.docx_ in the _'documents'_ directory, optionally downloaded from Artifactory):
+Execution should complete in about 10 minutes.  Once complete, you should see ~21 files in `<DSWX-NI_DIR>/sample_data/output_dir`. Files can be categorized into sets of four GeoTIFF files sharing the same time stamps, plus a .png "browse" image (for more information see _OPERA_DSWX_NI_SAS_Design_Interface.docx_ in the _'documents'_ directory, optionally downloaded from Artifactory):
 
           OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B01_WTR.tif
           OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B02_BWTR.tif
@@ -138,7 +138,7 @@ The QA output should look similar to the following, but for each pair of output 
 
 # Known Issues with this version
 
-1. On running the above tests on opera-pge-ci (c5n.xlarge), the following FAILs were observed:
+1. On running the above tests on opera-pge-ci (c6a.2xlarge), the following FAILs were observed:
 
 ```
 Comparing files:
@@ -319,5 +319,3 @@ sys.argv[2] =  sample_product/output_dir
 expected_file_count =  16
 output_file_count =  16
 ```
-
-A bug report with ADT has been opened to track this issue here https://github.com/opera-adt/DSWX-SAR/issues/79
