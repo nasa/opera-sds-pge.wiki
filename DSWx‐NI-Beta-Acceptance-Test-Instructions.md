@@ -138,12 +138,12 @@ The QA output should look similar to the following, but for each pair of output 
 
 # Known Issues with this version
 
-1. On running the above tests on opera-pge-ci (c6a.2xlarge), the following FAILs were observed:
+1. On running the above tests on opera-dev-pge (c6a.2xlarge), the following FAILs were observed:
 
 ```
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B01_WTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Water classification (WTR)"
@@ -152,38 +152,38 @@ Comparing DSWx bands...
 [OK]Comparing metadata
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B02_BWTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B03_CONF.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "1" in position (x: 3323, y: 118) whereas input 2 has value "2" in the same position.
+            * input 1 has value "2" in position (x: 3189, y: 338) whereas input 2 has value "1" in the same position.
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
+/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
+  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B04_DIAG.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "77" in position (x: 3161, y: 0) whereas input 2 has value "76" in the same position.
+            * input 1 has value "94" in position (x: 3182, y: 0) whereas input 2 has value "95" in the same position.
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B01_WTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Water classification (WTR)"
@@ -191,11 +191,11 @@ Comparing DSWx bands...
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
+/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
   if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B02_BWTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Binary Water classification (BWTR)"
@@ -205,7 +205,7 @@ Comparing DSWx bands...
 [OK]Comparing metadata
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B03_CONF.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Confidence values (CONF)"
@@ -215,7 +215,7 @@ Comparing DSWx bands...
 [OK]Comparing metadata
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B04_DIAG.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Diagnostic layer (DIAG)"
@@ -223,11 +223,11 @@ Comparing DSWx bands...
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
+/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
   if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B01_WTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Water classification (WTR)"
@@ -237,7 +237,7 @@ Comparing DSWx bands...
 [OK]Comparing metadata
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B02_BWTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Binary Water classification (BWTR)"
@@ -247,7 +247,7 @@ Comparing DSWx bands...
 [OK]Comparing metadata
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B03_CONF.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Confidence values (CONF)"
@@ -255,21 +255,23 @@ Comparing DSWx bands...
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
+/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
+  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B04_DIAG.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "71" in position (x: 0, y: 0) whereas input 2 has value "70" in the same position.
+            * input 1 has value "61" in position (x: 30, y: 0) whereas input 2 has value "62" in the same position.
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
+/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
   if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B01_WTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Water classification (WTR)"
@@ -277,11 +279,11 @@ Comparing DSWx bands...
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
+/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
   if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B02_BWTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Binary Water classification (BWTR)"
@@ -289,11 +291,11 @@ Comparing DSWx bands...
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
+/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
   if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B03_CONF.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Confidence values (CONF)"
@@ -301,11 +303,11 @@ Comparing DSWx bands...
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
+/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
   if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B04_DIAG.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T205806Z_LSAR_30_v0.2_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [FAIL]     Band 1 - Diagnostic layer (DIAG)"
@@ -315,7 +317,7 @@ Comparing DSWx bands...
 [OK]Comparing metadata
 len(sys.argv) =  3
 sys.argv[1] =  sample_product/expected_output/
-sys.argv[2] =  sample_product/output_dir
+sys.argv[2] =  sample_product/output_dir/
 expected_file_count =  16
 output_file_count =  16
 ```
