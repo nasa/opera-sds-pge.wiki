@@ -5,7 +5,7 @@ This page contains instructions for performing Acceptance Testing for the DISP-S
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
 Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.1/calval/dockerimg_disp_s1_calval.tar`
-. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5/calval/delivery_data_small.tar`. (Note, the delivery_data_full.tar should not be used with the AT due to long runtime). 
+. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.1/calval/delivery_data_small.tar`. (Note, the delivery_data_full.tar should not be used with the AT due to long runtime). 
 
 Documentation for the delivery is under `general/gov/nasa/jpl/opera/adt/disp_s1/r5/calval/documents/`
 
@@ -203,7 +203,7 @@ For example, if the SAS was run using the example command above and the result i
         opera/disp-s1:0.4.1 \
         disp-s1 validate golden_output/forward/20170217_20170430.nc output/forward/20170217_20170430.nc
 
-Currently the small test case produces the following when validating the "forward" mode products:
+Currently the small test case produces something like the following when validating both the "forward" and "historical" mode products:
 
 ```
 [INFO|validate|L495] 2024-08-07T17:57:22+0000: Comparing HDF5 contents...
@@ -253,43 +253,3 @@ Traceback (most recent call last):
 disp_s1.validate.ComparisonError: /metadata/pge_runconfig dtypes do not match: |S10634 vs |S10630
 ```
 The mismatch of `pge_runconfig` should be considered benign for this test.
-
-Sample validation output for a pair of products created from the "historical" workflow:
-```
-[INFO|validate|L495] 2024-08-07T18:41:16+0000: Comparing HDF5 contents...
-[INFO|validate|L187] 2024-08-07T18:41:16+0000: Checking connected component labels...
-[INFO|validate|L218] 2024-08-07T18:41:17+0000: Test unwrapped area: 68483111/69037976 (99.196%)
-[INFO|validate|L219] 2024-08-07T18:41:17+0000: Reference unwrapped area: 68483111/69037976 (99.196%)
-[INFO|validate|L220] 2024-08-07T18:41:17+0000: Intersection/Reference: 68483111/68483111 (100.000%)
-[INFO|validate|L221] 2024-08-07T18:41:17+0000: Intersection/Union: 68483111/68483111 (100.000%)
-Traceback (most recent call last):
-  File "/opt/conda/bin/disp-s1", line 8, in <module>
-    sys.exit(cli_app())
-             ^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1157, in __call__
-    return self.main(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1078, in main
-    rv = self.invoke(ctx)
-         ^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1688, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1434, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 783, in invoke
-    return __callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/cli/validate.py", line 15, in validate
-    compare(golden, test, data_dset)
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/validate.py", line 497, in compare
-    compare_groups(hf_g, hf_t)
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/validate.py", line 59, in compare_groups
-    compare_groups(
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/validate.py", line 82, in compare_groups
-    _validate_dataset(
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/validate.py", line 422, in _validate_dataset
-    raise ComparisonError(
-disp_s1.validate.ComparisonError: Dataset /corrections/ionospheric_delay values do not match: Number of pixels failed: 3883276 / 69037976 = 5.62%
-```
