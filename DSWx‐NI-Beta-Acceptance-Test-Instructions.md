@@ -4,7 +4,7 @@ This page contains instructions for performing Acceptance Testing for the DSWx-N
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/dswx_ni/r2/beta/dockerimg_dswx_ni_beta_0.2.tar`.  Sample inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/dswx_ni/r2/beta/sample_data.zip`.  Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/dswx_ni/r2/beta/documents/`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/dswx_ni/r2/beta/dockerimg_dswx_ni_beta_0.2.tar`.  Sample inputs and outputs are available under `general/gov/nasa/jpl/opera/adt/dswx_ni/r2/beta/sample_product_amd.zip`.  Useful background documentation is also available under `general/gov/nasa/jpl/opera/adt/dswx_ni/r2/beta/documents/`.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DSWX-NI_DIR>`
 Note that the sample data is quite large, so the download from Artifactory can take some time. 
@@ -23,7 +23,7 @@ Use the following command to verify the Docker image with the name `opera/dswx-n
 
 Once the `sample_data.zip` file is downloaded to your local machine, unpack it to `<DSWX-NI_DIR>`:
 
-        cd <DSWX-NI_DIR>; unzip sample_data.zip
+        cd <DSWX-NI_DIR>; unzip sample_product_amd.zip
 
 This will create a `sample_product` directory within `<DSWX-NI_DIR>` containing the following files/directories:
 
@@ -138,186 +138,4 @@ The QA output should look similar to the following, but for each pair of output 
 
 # Known Issues with this version
 
-1. On running the above tests on opera-dev-pge (c6a.2xlarge), the following FAILs were observed:
-
-```
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B01_WTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B01_WTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[OK]     Band 1 - Water classification (WTR)"
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B02_BWTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B02_BWTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[OK]     Band 1 - Binary Water classification (BWTR)"
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B03_CONF.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B03_CONF.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "2" in position (x: 3189, y: 338) whereas input 2 has value "1" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B04_DIAG.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B04_DIAG.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "94" in position (x: 3182, y: 0) whereas input 2 has value "95" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B01_WTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B01_WTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "8" in position (x: 2386, y: 0) whereas input 2 has value "0" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B02_BWTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B02_BWTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "0" in position (x: 3573, y: 0) whereas input 2 has value "1" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B03_CONF.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B03_CONF.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "7" in position (x: 2001, y: 0) whereas input 2 has value "0" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B04_DIAG.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SLT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B04_DIAG.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "49" in position (x: 1987, y: 0) whereas input 2 has value "32" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B01_WTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B01_WTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "1" in position (x: 1381, y: 31) whereas input 2 has value "8" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B02_BWTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B02_BWTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "1" in position (x: 1475, y: 160) whereas input 2 has value "0" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B03_CONF.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B03_CONF.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "7" in position (x: 1565, y: 2) whereas input 2 has value "0" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B04_DIAG.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMS_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B04_DIAG.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "61" in position (x: 30, y: 0) whereas input 2 has value "62" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B01_WTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B01_WTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "0" in position (x: 240, y: 0) whereas input 2 has value "8" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B02_BWTR.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B02_BWTR.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "0" in position (x: 241, y: 0) whereas input 2 has value "1" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B03_CONF.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B03_CONF.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "0" in position (x: 241, y: 0) whereas input 2 has value "1" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-/home/rileykk/DSWx_NI_Beta_amd/dswx_comparison.py:59: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
-Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240802T125242Z_LSAR_30_v0.2_B04_DIAG.tif
-    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T11SMT_20110226T061749Z_20240805T214426Z_LSAR_30_v0.2_B04_DIAG.tif
-[OK]Comparing number of bands
-Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "40" in position (x: 9, y: 0) whereas input 2 has value "42" in the same position.
-[OK]Comparing geotransform
-[OK]Comparing projection
-[OK]Comparing metadata
-len(sys.argv) =  3
-sys.argv[1] =  sample_product/expected_output/
-sys.argv[2] =  sample_product/output_dir/
-expected_file_count =  16
-output_file_count =  16
-```
+1. You should ensure you're running on AMD hardware/instance type. Otherwise, you might see failures in the QA script output.
