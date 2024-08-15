@@ -68,6 +68,9 @@ Finally, install the package and its dependencies for development into the Virtu
 
     cd <Local repository directory>/opera-sds-pge/
     pip install --editable '.[dev]'
+    pip install -r requirements.txt
+
+Note: If the above command fails, add `<Local repository directory>/opera-sds-pge/src/` to your `PYTHONPATH` environment variable and rerun.
 
 ### PyCharm IDE Installation/Setup
 
