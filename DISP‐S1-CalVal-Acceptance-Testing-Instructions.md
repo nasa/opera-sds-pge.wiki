@@ -4,16 +4,8 @@ This page contains instructions for performing Acceptance Testing for the DISP-S
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.1/calval/dockerimg_disp_s1_calval.tar`
-. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.1/calval/delivery_data_small.tar`. (Note, the delivery_data_full.tar should not be used with the AT due to long runtime). 
-
-Note: For SAS v0.4.3, ADT has not yet released the tarball, image was dowloaded via `docker pull`:
-```
-docker pull artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/disp-s1:0.4.3
-docker tag artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/disp-s1:0.4.3 opera/disp-s1:0.4.3
-docker rmi artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/disp-s1:0.4.3
-```
-for v0.4.3, tests should also use the same test datasets as v0.4.2
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.1/calval/dockerimg_disp_s1_calval_043.tar`
+. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.3/calval/delivery_data_small.tar`. (Note, the delivery_data_full.tar should not be used with the AT due to long runtime). 
 
 Documentation for the delivery is under `general/gov/nasa/jpl/opera/adt/disp_s1/r5/calval/documents/`
 
@@ -24,9 +16,9 @@ Note that the sample data is about 13 gigabytes, so the download from AF may tak
 
 The first step in running the DISP-S1 image is to load it into Docker via the following command:
 
-    docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_calval.tar
+    docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_calval_043.tar
 
-This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.4.1`. 
+This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.4.3`. 
 
 # Preparing the test data
 
