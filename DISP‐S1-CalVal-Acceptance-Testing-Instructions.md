@@ -205,6 +205,8 @@ For example, if the SAS was run using the example command above and the result i
         opera/disp-s1:0.4.3 \
         disp-s1 validate golden_output/forward/20170217_20170430.nc output/forward/20170217_20170430.nc
 
+    for f in `find golden_output/historical/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --volume $(pwd):/work opera/disp-s1:0.4.3 disp-s1 validate golden_output/historical/$f output/historical/$f; done
+
 Currently the small test case produces something like the following when validating both the "forward" and "historical" mode products:
 
 ```
