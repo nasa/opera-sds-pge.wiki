@@ -7,6 +7,14 @@ The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN acce
 Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.1/calval/dockerimg_disp_s1_calval.tar`
 . Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.1/calval/delivery_data_small.tar`. (Note, the delivery_data_full.tar should not be used with the AT due to long runtime). 
 
+Note: For SAS v0.4.3, ADT has not yet released the tarball, image was dowloaded via `docker pull`:
+```
+docker pull artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/disp-s1:0.4.3
+docker tag artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/disp-s1:0.4.3 opera/disp-s1:0.4.3
+docker rmi artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/disp-s1:0.4.3
+```
+for v0.4.3, tests should also use the same test datasets as v0.4.2
+
 Documentation for the delivery is under `general/gov/nasa/jpl/opera/adt/disp_s1/r5/calval/documents/`
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DISP_S1_DIR>`
@@ -90,24 +98,24 @@ NOTE:  There will be 2 sets of runconfig files one `historical` and one `forward
 
 ### Running the Forward case
 
-Change directory into the `delivery_data_small/` directory.  
+Change directory into the `<DISP_S1_DIR>` directory.  
 
-    cd <DISP_S1_DIR>/delivery_data_small
+    cd <DISP_S1_DIR>/
 
-We're now ready to execute the 'forward' configuration of the DISP-S1 Gamma delivery. Run the following the command to kick off execution with the test assets:
+We're now ready to execute the 'forward' configuration of the DISP-S1 CalVal delivery. Run the following the command to kick off execution with the test assets:
 
 **NOTE**: the relative path to the runconfig file must be specified in the docker run command. Assuming you are running from within `<DISP_S1_DIR>`, the `$(pwd)` command can be utilized as a shortcut.
 
     docker run --rm --user $(id -u):$(id -g) \
        --volume $(pwd):/work \
-       opera/disp-s1:0.4.1 disp-s1 run runconfig/runconfig_forward.yaml
+       opera/disp-s1:0.4.3 disp-s1 run runconfig/runconfig_forward.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
 `[INFO|displacement|L108] 2024-08-05T18:08:33+0000: Found SLC files from 2 bursts`
 ...
 
-Execution time for the small test case on opera-dev-pge (**c6i.2xlarge** at time of writing) was about 12 minutes.
+Execution time for the small test case on opera-dev-pge (**r6i.2xlarge** at time of writing) was about 12 minutes.
 
 When the docker run is finished, `scratch/forward/` and `output/forward/` directories will be created.
 
@@ -142,14 +150,14 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 
     docker run --rm --user $(id -u):$(id -g) \
        --volume $(pwd):/work \
-       opera/disp-s1:0.4.1 disp-s1 run runconfig/runconfig_historical.yaml
+       opera/disp-s1:0.4.3 disp-s1 run runconfig/runconfig_historical.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
 `[INFO|displacement|L108] 2024-08-05T18:24:55+0000: Found SLC files from 2 bursts`
 ...
 
-Execution time for the small test case on opera-dev-pge (**r6i.2xlarge** at time of writing) was about 25 minutes.
+Execution time for the small test case on opera-dev-pge (**r6i.2xlarge** at time of writing) was about 23 minutes.
 
 **NOTE**: Due to the increased memory consumption used by DISP-S1 when running in historical mode, R-family instances (such as r6i.2xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. Also note that for the purpose of the Quality Assurance test, an intel-based instance type should be utilized.
 
@@ -200,7 +208,7 @@ The docker command to run this is:
 For example, if the SAS was run using the example command above and the result is in the output/ directory, the validation program can be run as as follows:
 
     docker run --rm --volume $(pwd):/work \
-        opera/disp-s1:0.4.1 \
+        opera/disp-s1:0.4.3 \
         disp-s1 validate golden_output/forward/20170217_20170430.nc output/forward/20170217_20170430.nc
 
 Currently the small test case produces something like the following when validating both the "forward" and "historical" mode products:
@@ -253,3 +261,6 @@ Traceback (most recent call last):
 disp_s1.validate.ComparisonError: /metadata/pge_runconfig dtypes do not match: |S10634 vs |S10630
 ```
 The mismatch of `pge_runconfig` should be considered benign for this test.
+
+
+
