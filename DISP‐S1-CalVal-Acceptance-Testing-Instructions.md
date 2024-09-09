@@ -25,6 +25,8 @@ This should add the Docker image to your local repository with the name `opera/d
 Once the `delivery_data_small.tar` file is downloaded to your local machine, unpack it to `<DISP_S1_DIR>`:
 
     tar -xvf delivery_data_small.tar
+    mv mv delivery_data_small/* .
+    rmdir delivery_data_small
 
 This will create the following directories within `<DISP_S1_DIR>`:
 
