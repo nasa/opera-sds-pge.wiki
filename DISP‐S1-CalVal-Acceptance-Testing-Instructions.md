@@ -4,7 +4,7 @@ This page contains instructions for performing Acceptance Testing for the DISP-S
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.1/calval/dockerimg_disp_s1_calval_043.tar`
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.3/calval/dockerimg_disp_s1_calval.tar`
 . Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r5.3/calval/delivery_data_small.tar`. (Note, the delivery_data_full.tar should not be used with the AT due to long runtime). 
 
 Documentation for the delivery is under `general/gov/nasa/jpl/opera/adt/disp_s1/r5/calval/documents/`
