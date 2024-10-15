@@ -70,22 +70,22 @@ In order to execute the SAS, the input file directory, runconfig and an output l
     algorithm_parameters_file: runconfig/algorithm_parameters_forward.yaml
 ```
 
- * Edit the copied versions of the ~`runconfig_forward.yaml` and~ `runconfig_historical.yaml` to change the `threads_per_worker' setting from 16 to 1:
+ * Edit the copied versions of the ~`runconfig_forward.yaml` and~ `runconfig_historical.yaml` to change the `threads_per_worker' setting from 16 to 4:
 
 ```
     # Number of threads to use per worker. This sets the OMP_NUM_THREADS environment variable in
     #   each python process.
     #   Type: integer.
-    threads_per_worker: 1
+    threads_per_worker: 4
 ```
 
- * Also change the `n_parallel_bursts` setting from 4 to 1:
+ * Also change the `n_parallel_bursts` setting from 4 to 2:
 
 ```
     # If processing separate spatial bursts, number of bursts to run in parallel for wrapped-
     #   phase-estimation.
     #   Type: integer.
-    n_parallel_bursts: 1
+    n_parallel_bursts: 2
 ```
 
 # Executing the DISP-S1 container on the sample datasets
