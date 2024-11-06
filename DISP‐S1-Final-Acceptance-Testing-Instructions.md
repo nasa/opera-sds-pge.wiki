@@ -1,4 +1,4 @@
-This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently delivery **v6.0**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.0**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
 
 # Acquiring the DISP-S1 CalVal Docker Image
 
@@ -27,10 +27,8 @@ Once the `delivery_data_small.tar` file is downloaded to your local machine, unp
     rm -rf delivery_data_small
 
 This will create the following directories within `<DISP_S1_DIR>`:
-
 * config_files/
 * dynamic_ancillary_files/
-   * dem.tif  <-- If this is missing, copy it from another DISP-S1 delivery data archive
    * ionosphere_files/
    * static_layers/
    * water_mask_0.tif
@@ -44,7 +42,7 @@ This will create the following directories within `<DISP_S1_DIR>`:
    * opera-disp-s1-reference-dates-minimal-2024-09-19.json
    * opera-s1-disp-0.5.0-frame-to-burst.json.zip
 
-Note there are no runconfigs or golden outputs for the "forward" case in this delivery.
+Note there are no runconfigs or golden outputs for the "forward" case in this delivery. There are also no troposphere files or DEM to be used with this release.
 
 In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `<DISP_S1_DIR>` directory:
 
@@ -92,7 +90,7 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
 # Executing the DISP-S1 container on the sample datasets
 
-### Running the Forward case (*SKIP FOR DELIVERY 5.5*)
+### Running the Forward case (*SKIP FOR DELIVERY 6.0*)
 
 Change directory into the `<DISP_S1_DIR>` directory.  
 
