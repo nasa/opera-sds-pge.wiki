@@ -1,4 +1,4 @@
-This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.0**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.2**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
 
 # Acquiring the DISP-S1 CalVal Docker Image
 
@@ -90,7 +90,7 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
 # Executing the DISP-S1 container on the sample datasets
 
-### Running the Forward case (*SKIP FOR DELIVERY 6.0*)
+### Running the Forward case (*SKIP FOR DELIVERY 6.2*)
 
 Change directory into the `<DISP_S1_DIR>` directory.  
 
@@ -192,7 +192,7 @@ The docker command to run this is:
 For example, if the SAS was run using the example command above and the result is in the output/ directory, the validation program can be run as as follows:
 
     docker run --rm --volume $(pwd):/work \
-        opera/disp-s1:0.5.0 \
+        opera/disp-s1:0.5.2 \
         disp-s1 validate golden_output/forward/20170217_20170430.nc output/forward/20170217_20170430.nc
 
     for f in `find golden_output/historical/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --volume $(pwd):/work opera/disp-s1:0.5.2 disp-s1 validate golden_output/historical/$f output/historical/$f; done
