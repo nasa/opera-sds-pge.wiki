@@ -151,9 +151,9 @@ The docker container will output progress messages as it runs, e.g.:
 `[INFO|displacement|L102] 2024-10-15T15:48:37+0000: Found SLC files from 2 bursts`
 ...
 
-Execution time for the small test case on opera-dev-pge (**r6i.4xlarge** at time of writing) was about 60 minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 60 minutes.
 
-**NOTE**: Due to the increased memory consumption used by DISP-S1 when running in historical mode, R-family instances (such as r6i.4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. Also note that for the purpose of the Quality Assurance test, an intel-based instance type should be utilized.
+**NOTE**: Due to the increased memory consumption used by DISP-S1 when running in historical mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. Also note that for the purpose of the Quality Assurance test, an intel-based instance type should be utilized.
 
 When the docker run is finished, `scratch/historical/` and `output/historical/` directories will be created.
 
@@ -200,42 +200,32 @@ For example, if the SAS was run using the example command above and the result i
 Sample output from comparison of Historical mode products: 
 
 ```
-[INFO|validate|L501] 2024-12-06T17:50:10+0000: Comparing HDF5 contents...
-[INFO|validate|L284] 2024-12-06T17:50:10+0000: Checking displacement...
-[INFO|validate|L335] 2024-12-06T17:50:13+0000: Test nan count: 0/3634212 (0.000%)
-[INFO|validate|L336] 2024-12-06T17:50:13+0000: Reference nan count: 0/3634207 (0.000%)
-[INFO|validate|L364] 2024-12-06T17:50:15+0000: Mean absolute re-wrapped phase error: 0.00000 rad
-[INFO|validate|L365] 2024-12-06T17:50:15+0000: Max absolute re-wrapped phase error: 3.10703 rad
-[INFO|validate|L369] 2024-12-06T17:50:15+0000: Non-congruent pixel count: 3/3634205 (0.000%)
-Traceback (most recent call last):
-  File "/opt/conda/bin/disp-s1", line 8, in <module>
-    sys.exit(cli_app())
-             ^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1157, in __call__
-    return self.main(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1078, in main
-    rv = self.invoke(ctx)
-         ^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1688, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1434, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 783, in invoke
-    return __callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/cli/validate.py", line 15, in validate
-    compare(golden, test, data_dset)
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/validate.py", line 503, in compare
-    compare_groups(hf_g, hf_t)
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/validate.py", line 81, in compare_groups
-    _validate_displacement(
-  File "/opt/conda/lib/python3.12/site-packages/disp_s1/validate.py", line 379, in _validate_displacement
-    raise ComparisonError(errmsg)
-disp_s1.validate.ComparisonError: unwrapped phase dataset '/displacement' failed validation: phase values were not congruent with reference dataset
+Evaluating output file /home/mamba/output_dir/20170217_20170301.nc
+Output product date range is 20170217_20170301
+Expected output file is /home/mamba/expected_output_dir/20170217_20170301.nc
+INFO:__main__:Comparing HDF5 contents...
+INFO:__main__:Checking displacement...
+INFO:__main__:Test nan count: 0/3634212 (0.000%)
+INFO:__main__:Reference nan count: 0/3634212 (0.000%)
+INFO:__main__:Mean absolute re-wrapped phase error: 0.00000 rad
+INFO:__main__:Max absolute re-wrapped phase error: 0.00000 rad
+INFO:__main__:Non-congruent pixel count: 0/3634212 (0.000%)
+INFO:__main__:Checking connected component labels...
+INFO:__main__:Test unwrapped area: 3634212/69037976 (5.264%)
+INFO:__main__:Reference unwrapped area: 3634212/69037976 (5.264%)
+INFO:__main__:Intersection/Reference: 3634212/3634212 (100.000%)
+INFO:__main__:Intersection/Union: 3634212/3634212 (100.000%)
+INFO:__main__:/identification/product_version: b'0.4' vs. b'0.9'
+INFO:__main__:/metadata/disp_s1_software_version: b'0.5.2' vs. b'0.5.2'
+INFO:__main__:/metadata/dolphin_software_version: b'0.34.2' vs. b'0.34.2'
+INFO:__main__:group pge_runconfig has been excluded from comparison on the command line
+INFO:__main__:group algorithm_parameters_yaml has been excluded from comparison on the command line
+INFO:__main__:group dolphin_workflow_config has been excluded from comparison on the command line
+INFO:__main__:Checking geospatial metadata...
+INFO:__main__:Comparing Compressed CSLC products...
+INFO:__main__:Files /home/mamba/expected_output_dir/20170217_20170301.nc and /home/mamba/output_dir/20170217_20170301.nc match.
+File comparison passed for 20170217_20170301.nc
 ```
 
-For the current delivery, validation appears to be failing.
+For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.
 
