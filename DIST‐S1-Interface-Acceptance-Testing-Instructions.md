@@ -40,7 +40,7 @@ In order to execute the SAS, the test data directory, runconfig and an output lo
 
     `mkdir -p <DIST_S1_DIR>/runconfig_dir`
 
-    `cp <DIST_S1_DIR>/test_data/10SGD_cropped/runconfig.yml <DIST_S1_DIR>/runconfig`
+    `cp <DIST_S1_DIR>/test_data/10SGD_cropped/runconfig.yml <DIST_S1_DIR>/runconfig_dir`
 
 # Executing the DIST-S1 container on the sample test data
 
