@@ -18,7 +18,7 @@ For the current DIST-S1 Interface delivery, all test data is bundled into the SA
 
 To copy the test data, first start the `dist-s1` container in the background:
 
-    docker run -i --name dist-s1 ghcr.io/opera-adt/dist-s1:0.0.3 &
+    docker run -i --name dist-s1 --rm ghcr.io/opera-adt/dist-s1:0.0.3 &
 
 **NOTE**: We instruct the container to use the name "dist-s1" for easy reference in the following command. 
 
@@ -52,7 +52,7 @@ We're now ready to execute the DIST-S1 Interface delivery. Run the following the
 
 **NOTE**: Docker requires absolute paths for volume arguments, so assuming you are running from within `<DIST_S1_DIR>`, the `$(pwd)` command can be utilized as a shortcut.
 
-    docker run -i --tty -u $(id -u):$(id -g) \
+    docker run --rm -i --tty -u $(id -u):$(id -g) \
       -v $(pwd)/test_data:/home/ops/test_data \
       -v $(pwd)/runconfig_dir:/home/ops/runconfig_dir \
       -v $(pwd)/output_dir:/home/ops/output_dir \
@@ -79,7 +79,7 @@ For this Acceptance Test, ensure the same set of expected files has been created
 
 To ensure the `dist-s1` container is executing as expected, we can also run its built-in Python unit test suite from within the container:
 
-    docker run ghcr.io/opera-adt/dist-s1:0.0.3 bash -l -c 'cd dist-s1 && pytest tests'
+    docker run --rm ghcr.io/opera-adt/dist-s1:0.0.3 bash -l -c 'cd dist-s1 && pytest tests'
 
 For this Acceptance Test, all tests within the suite are expected to pass. A passing pytest report should match the following:
 
