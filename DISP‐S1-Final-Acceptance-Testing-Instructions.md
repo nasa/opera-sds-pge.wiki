@@ -1,12 +1,12 @@
-This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.2**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.3**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
 
 # Acquiring the DISP-S1 CalVal Docker Image
 
 The image is currently hosted on JPL Artifactory-FN, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r6.2/final/dockerimg_disp_s1_final.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r6.2/final/delivery_data_small.tar`. 
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r6.3/final/dockerimg_disp_s1_final.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r6.3/final/delivery_data_small.tar`. 
 
-Documentation for the current delivery **should be** under `general/gov/nasa/jpl/opera/adt/disp_s1/r6/final/documents/`
+Documentation for the current delivery is **TBD**.
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DISP_S1_DIR>`
 
@@ -16,7 +16,7 @@ The first step in running the DISP-S1 image is to load it into Docker via the fo
 
     docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_calval.tar
 
-This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.5.2`. 
+This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.5.3`. 
 
 # Preparing the test data
 
@@ -32,15 +32,18 @@ This will create the following directories within `<DISP_S1_DIR>`:
    * ionosphere_files/
    * static_layers/
    * water_mask_0.tif
+   * water_mask_0.tif.aux.xml (unused by acceptance test)
    * water_mask.vrt
 * golden_output/
    * historical/
+      * <expected .nc and .png products>
       * compressed_slcs/
 * input_slcs/
-* opera-disp-s1-algorithm-parameters-overrides-2024-11-26.json
+    * <expected input .h5 products>
+* opera-disp-s1-algorithm-parameters-overrides-2025-01-09.json
 * static_ancillary_files/
-   * opera-disp-s1-reference-dates-minimal-2024-09-19.json
-   * opera-s1-disp-0.5.0-frame-to-burst.json.zip
+   * opera-disp-s1-reference-dates-2025-01-15-minimal.json
+   * opera-s1-disp-0.7.0-frame-to-burst.json.zip
 
 Note there are no runconfigs or golden outputs for the "forward" case in this delivery. There are also no troposphere files or DEM to be used with this release.
 
@@ -70,27 +73,9 @@ In order to execute the SAS, the input file directory, runconfig and an output l
     algorithm_parameters_file: runconfig/algorithm_parameters_forward.yaml
 ```
 
- * Edit the copied versions of the ~`runconfig_forward.yaml` and~ `runconfig_historical.yaml` to change the `threads_per_worker' setting from 16 to 4:
-
-```
-    # Number of threads to use per worker. This sets the OMP_NUM_THREADS environment variable in
-    #   each python process.
-    #   Type: integer.
-    threads_per_worker: 4
-```
-
- * Also change the `n_parallel_bursts` setting from 4 to 2:
-
-```
-    # If processing separate spatial bursts, number of bursts to run in parallel for wrapped-
-    #   phase-estimation.
-    #   Type: integer.
-    n_parallel_bursts: 2
-```
-
 # Executing the DISP-S1 container on the sample datasets
 
-### Running the Forward case (*SKIP FOR DELIVERY 6.2*)
+### Running the Forward case (*SKIP FOR DELIVERY 6.3*)
 
 Change directory into the `<DISP_S1_DIR>` directory.  
 
@@ -144,14 +129,14 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 
     docker run --rm --user $(id -u):$(id -g) \
        --volume $(pwd):/work \
-       opera/disp-s1:0.5.2 disp-s1 run runconfig/runconfig_historical.yaml
+       opera/disp-s1:0.5.3 disp-s1 run runconfig/runconfig_historical.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
-`[INFO|displacement|L102] 2024-10-15T15:48:37+0000: Found SLC files from 2 bursts`
+`[INFO|displacement|L109] 2025-01-21T19:10:42+0000: Found SLC files from 2 bursts`
 ...
 
-Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 60 minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 50 minutes.
 
 **NOTE**: Due to the increased memory consumption used by DISP-S1 when running in historical mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. Also note that for the purpose of the Quality Assurance test, an intel-based instance type should be utilized.
 
@@ -186,16 +171,16 @@ A Python program to compare DISP-S1 products generated by DISP-S1-SAS with expec
 The docker command to run this is:
 
     docker run --rm --volume $(pwd):/work \
-        opera/disp-s1:0.5.2 \
+        opera/disp-s1:0.5.3 \
         disp-s1 validate <path to golden dataset> <path to output dataset>
 
 For example, if the SAS was run using the example command above and the result is in the output/ directory, the validation program can be run as as follows:
 
     docker run --rm --volume $(pwd):/work \
-        opera/disp-s1:0.5.2 \
+        opera/disp-s1:0.5.3 \
         disp-s1 validate golden_output/forward/20170217_20170430.nc output/forward/20170217_20170430.nc
 
-    for f in `find golden_output/historical/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --volume $(pwd):/work opera/disp-s1:0.5.2 disp-s1 validate golden_output/historical/$f output/historical/$f; done
+    for f in `find golden_output/historical/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --volume $(pwd):/work opera/disp-s1:0.5.3 disp-s1 validate golden_output/historical/$f output/historical/$f; done
 
 Sample output from comparison of Historical mode products: 
 
