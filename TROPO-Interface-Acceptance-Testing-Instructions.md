@@ -9,6 +9,8 @@ Once you have access, the container tarball delivery is available under
 
 The "golden dataset" is available under `general/gov/nasa/jpl/opera/adt/tropo/r1/interface/delivery_data_tropo.zip`.
 
+Optional documentation is available under `general/gov/nasa/jpl/opera/adt/tropo/r1/interface/documents/`.
+
 Download container tarball and sample data files to a location on your local machine. This location will be referred to throughout this instructions as `${TROPO_DIR}`.
 
 # Loading the image into Docker
@@ -34,6 +36,23 @@ This will create following directories within ${TROPO_DIR}:
 * golden_output/
 * output/
 * configs/
+
+where `input_data` contains sample input data, `golden_output` contains the reference output product used for validation, `output` acts as a scratch directory and will ultimately contain the SAS produced product, and `configs` contains the `runconfig.yaml`.
+
+The `runconfig.yaml` contains two types of configurable parameters that change the workflow behavior without changing the product result: `worker_settings` and `output_options`. 
+
+Configurable `worker_settings` pertain to dask settings:
+- `n_workers`: this parameter controls the number of processes spawned by Python for the dask parallel processing of the input data. When the SAS is run on a larger machine with more CPUs, a larger value of  n_workers will result in a faster runtime.
+- `threads_per_worker`: The number of threads that each dask-worker during the SAS run.
+- `max_memory`: Maximum size (in GiB) that would be allocated to each dask-worker. A larger value of block_shape  or n_worker can result in more memory usage by the SAS.
+- `block_shape`: Chunk size of block that will be run in parallel processing with dask. Specified as tuple, chunks size per rows and columns might affect the SAS performance 
+
+Configurable `output_options` pertain to the output product itself:
+- `date_fmt`: the date format used in the output filename
+- `output_heights`: an array of height levels determining the number of heights in the output product. Reducing the number of heights in the array could lower the peak in RAM memory consumption
+- `compression_kwargs`: compression parameters as dict (compression_flag: to turn on or off compression, zlib: compression algorithm, complevel: compression level for zlib, ranging from 0- no compression to 9 -maximum compression, shuffle: HDF5 shuffle filter, which de-interlaces a block of data before zlib compression by reordering the bytes)
+
+**NOTE:** no config changes were required in order to successfully run on `opera-dev-pge`.
 
 The SAS requires read/write permissions for the `${TROPO_DIR}/delivery_data_tropo` directory along with all subdirectories contained within:
 
