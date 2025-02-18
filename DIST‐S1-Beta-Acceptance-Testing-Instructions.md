@@ -1,6 +1,6 @@
 This page contains instructions for performing Acceptance Testing for the DIST-S1 Beta delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Interface release, currently SAS **v0.0.4**. These instructions assume the user has Docker installed on their local machine.
 
-# Acquiring the DIST-S1 Interface Docker Image
+# Acquiring the DIST-S1 Beta Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
