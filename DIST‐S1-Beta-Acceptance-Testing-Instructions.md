@@ -29,6 +29,10 @@ For the current DIST-S1 Beta delivery, a partial copy of the test data is bundle
 
     `mkdir -p <DIST_S1_DIR>/runconfig_dir`
 
+* Create the scratch directory and ensure it is writable:
+
+    `mkdir -p <DIST_S1_DIR>/scratch_dir`
+
 **NOTE**: Make sure you have a .netrc file with credentials for urs.earthdata.nasa.gov:
 ```netrc
 machine urs.earthdata.nasa.gov
@@ -90,19 +94,9 @@ Lastly, to terminate the running `dist-s1` container:
 
     docker kill $container_id
 
-# NOTE -- Below this line is an unedited duplicate of the I/F instructions - Will be updated soon
-
-In order to execute the SAS, the test data directory, runconfig and an output location will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `<DIST_S1_DIR>` directory:
-
-* Create the output directory:
-
-    `mkdir -p <DIST_S1_DIR>/output_dir`
-
-* Create the runconfig directory and copy the test `runconfig.yml` file into it:
-
-    `mkdir -p <DIST_S1_DIR>/runconfig_dir`
-
-    `cp <DIST_S1_DIR>/test_data/10SGD_cropped/runconfig.yml <DIST_S1_DIR>/runconfig_dir`
+You will then need to edit <DIST_S1_DIR>/runconfig_dir/run_config.yml
+- For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, and `post_rtc_crosspol`), replace `/home/ops/dist-s1/tests/test_data/cropped/` with `/home/ops/input_dir` (vim command: `:%s/\/home\/ops\/dist-s1\/tests\/test_data\/cropped\//\/home\/ops\/input_dir\//g`)
+- Replace `dst_dir` path with `/home/ops/scratch_dir`
 
 # Executing the DIST-S1 container on the sample test data
 
@@ -115,10 +109,17 @@ We're now ready to execute the DIST-S1 Interface delivery. Run the following the
 **NOTE**: Docker requires absolute paths for volume arguments, so assuming you are running from within `<DIST_S1_DIR>`, the `$(pwd)` command can be utilized as a shortcut.
 
     docker run --rm -i --tty -u $(id -u):$(id -g) \
-      -v $(pwd)/test_data:/home/ops/test_data \
+      -v $(pwd)/test_data/cropped:/home/ops/input_dir \
       -v $(pwd)/runconfig_dir:/home/ops/runconfig_dir \
       -v $(pwd)/output_dir:/home/ops/output_dir \
-      ghcr.io/opera-adt/dist-s1:0.0.3 sh -c "/opt/conda/envs/dist-s1-env/bin/dist-s1 run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yml && mv /home/ops/OPERA_L3_DIST-ALERT-S1* /home/ops/output_dir/"
+      -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
+      opera/dist-s1:beta_0.0.4 "/opt/conda/envs/dist-s1-env/bin/dist-s1 run_sas --runconfig_yml_path /home/ops/runconfig_dir/run_config.yml"
+
+# NOTE -- Below this line is an unedited duplicate of the I/F instructions - Will be updated soon
+
+
+
+
 
 You should see the following almost instantaneously:
 
