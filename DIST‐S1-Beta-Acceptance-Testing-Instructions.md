@@ -19,17 +19,70 @@ This should add the Docker image to your local repository with the name `opera/d
 
 # Preparing the test data
 
-For the current DIST-S1 Beta delivery, all test data is bundled into the SAS Docker image for use with the built-in unit test suite. This test data can be copied to the local filesystem so we can execute the `dist-s1` container in a production-like fashion. The location the files are copied to will be referred to throughout these instructions as `<DIST_S1_DIR>`. 
+For the current DIST-S1 Beta delivery, a partial copy of the test data is bundled into the SAS Docker image for use with the built-in unit test suite. This test data can be copied to the local filesystem so we can execute the `dist-s1` container in a production-like fashion. The location the files are copied to will be referred to throughout these instructions as `<DIST_S1_DIR>`. Before copying out of the container, we must run the provided preparation command to download the remaining test data and produce the runconfig file.
 
-To copy the test data, first start the `dist-s1` container with an infinite loop in detached mode (looping because it will exit immediately by default):
+* Create the output directory:
 
-    container_id=$(docker run -d --rm --name dist-s1 opera/dist-s1:beta_0.0.4 "while true; do : ; done")
+    `mkdir -p <DIST_S1_DIR>/output_dir`
 
+* Create the runconfig directory and ensure it is writable:
+
+    `mkdir -p <DIST_S1_DIR>/runconfig_dir`
+
+**NOTE**: Make sure you have a .netrc file with credentials for urs.earthdata.nasa.gov:
+```netrc
+machine urs.earthdata.nasa.gov
+    login <username>
+    password <password>
+```
+
+First start the `dist-s1` container with an infinite loop in detached mode (looping because it will exit immediately by default):
+
+    container_id=$(docker run -d --rm --name dist-s1 -v <NETRC_FILE_PATH>:/home/ops/.netrc opera/dist-s1:beta_0.0.4 "while true; do : ; done")
+
+Then start an interactive shell in the container
+    docker exec -it dist-s1 bash
+    
 **NOTE**: We instruct the container to use the name "dist-s1" for easy reference in the following command. 
 
-Next, to extract the test data:
+**TEMPORARY**: Due to a bug, you will need to edit the script code and remove some lines:
+
+    vim dist-s1/src/dist_s1/__main__.py
+
+and delete the following lines around line number 95
+```python
+@click.option(
+    '--bucket',
+    type=str,
+    default=None,
+    required=False,
+    help='S3 bucket to upload the final products to.',
+)
+@click.option(
+    '--bucket_prefix',
+    type=str,
+    default='',
+    required=False,
+    help='S3 bucket prefix to upload the final products to.',
+)
+```
+
+then save and exit vim and rebuild
+
+    python -m pip install --no-cache-dir /home/ops/dist-s1
+
+**END TEMPORARY PATCH**
+
+Now run the following command to download the remaining test data and produce the runconfig and transfer it out of the container:
+
+    dist-s1 run_sas_prep --post_date '2025-01-02' --track_number 137 --dst_dir /home/ops/dist-s1/tests/test_data/cropped/  --memory_strategy high  --moderate_confidence_threshold 3.5 --high_confidence_threshold 5.5 --post_date_buffer_days 1 --apply_water_mask false --n_lookbacks 3 --product_dst_dir /home/ops/output_dir --mgrs_tile_id 10SGD
+
+Now exit the shell with Ctrl+D
+
+Next, to extract the test data and the runconfig:
 
     docker cp dist-s1:home/ops/dist-s1/tests/test_data <DIST_S1_DIR>
+    docker cp dist-s1:home/ops/run_config.yml <DIST_S1_DIR>/runconfig_dir/
 
 You should see something like `Successfully copied 1.62MB to <DIST_S1_DIR>/.`
 
