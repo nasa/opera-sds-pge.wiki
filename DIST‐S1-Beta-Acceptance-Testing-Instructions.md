@@ -54,7 +54,7 @@ Download the sample runconfig:
     curl 'https://raw.githubusercontent.com/opera-adt/dist-s1/refs/heads/dev/tests/test_data/cropped/sample_runconfig_10SGD_cropped.yml' -o <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
 
 You will then need to edit <DIST_S1_DIR>/runconfig_dir/run_config.yml
-- For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, and `post_rtc_crosspol`), replace `test_data/cropped/` with `/home/ops/input_dir/` (vim command: `:%s/test_data\/cropped\//home\/ops\/input_dir\//g`)
+- For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, and `post_rtc_crosspol`), replace `test_data/cropped/` with `/home/ops/input_dir/` (vim command: `:%s/test_data\/cropped\//\/home\/ops\/input_dir\//g`)
 - Replace `dst_dir` path with `/home/ops/scratch_dir`
 - Replace `product_dst_dir` path with `/home/ops/output_dir`
 
