@@ -88,7 +88,33 @@ We're now ready to execute the DIST-S1 Interface delivery. Run the following the
       -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
       opera/dist-s1:$tag "/opt/miniforge/envs/dist-s1-env/bin/dist-s1 run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yaml"
 
+**NOTE**: For delivered 0.0.4 image, use `/opt/conda/envs/dist-s1-env/bin/dist-s1`
+
 You should see many progress bars filling your screen before the container exits.
+
+Currently, the output product is placed in the scratch_dir:
+
+```
+(base) [rileykk@opera-dev-pge dist-s1-beta]$ ll scratch_dir/
+total 8
+drwxr-xr-x  6 rileykk cloud-user   74 Feb 19 23:07 disturbance
+drwxr-xr-x  3 rileykk cloud-user   21 Feb 19 23:07 metrics
+drwxr-xr-x  5 rileykk cloud-user   51 Feb 19 23:07 normal_params
+drwxr-xr-x  2 rileykk cloud-user 4096 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1
+drwxr-xr-x  2 rileykk cloud-user  127 Feb 19 23:08 pre_product
+drwxr-xr-x 13 rileykk cloud-user 4096 Feb 19 23:07 tv_despeckle
+
+(base) [rileykk@opera-dev-pge dist-s1-beta]$ ll scratch_dir/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1/
+total 1192
+-rw-r--r-- 1 rileykk cloud-user 131741 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1_DIST-GEN-STATUS-ACQ.tif
+-rw-r--r-- 1 rileykk cloud-user 131835 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1_DIST-GEN-STATUS.tif
+-rw-r--r-- 1 rileykk cloud-user 918527 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1_GEN-METRIC.tif
+-rw-r--r-- 1 rileykk cloud-user  26844 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1.png
+```
+
+**NOTE**: The `20250219T230831Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file name should match.
+
+For this Acceptance Test, ensure the same set of expected files has been created on the local machine.
 
 # NOTE -- Below this line is an unedited duplicate of the I/F instructions - Will be updated soon
 
@@ -96,22 +122,6 @@ You should see many progress bars filling your screen before the container exits
 
 
 
-You should see the following almost instantaneously:
-
-    Writing to DIST-S1 product to directory: /home/ops/OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1
-
-**NOTE**: The `20241204T175000Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file name should match.
-
-The output results should also have been copied to `<DIST_S1_DIR>/output_dir`:
-
-     $ ls $(pwd)/output_dir/*
-    <DIST_S1_DIR>/output_dir/OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1:
-    OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1_DATE-FIRST.tif       OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1_GEN-METRIC.tif
-    OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1_DATE-LATEST.tif      OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1_N-DIST.tif
-    OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1_DIST-STATUS-ACQ.tif  OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1_N-OBS.tif
-    OPERA_L3_DIST-ALERT-S1_T10SGD_20241103T015902Z_20241204T175000Z_S1_30_v0.0.1_DIST-STATUS.tif
-
-For this Acceptance Test, ensure the same set of expected files has been created on the local machine.
 
 # Executing the unit test suite within the DIST-S1 container
 
