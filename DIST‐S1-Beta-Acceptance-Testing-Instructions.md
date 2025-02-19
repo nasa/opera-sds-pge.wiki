@@ -19,7 +19,7 @@ This should add the Docker image to your local repository with the name `opera/d
 
 # Preparing the test data
 
-For the current DIST-S1 Beta delivery, a partial copy of the test data is bundled into the SAS Docker image for use with the built-in unit test suite. This test data can be copied to the local filesystem so we can execute the `dist-s1` container in a production-like fashion. The location the files are copied to will be referred to throughout these instructions as `<DIST_S1_DIR>`. Before copying out of the container, we must run the provided preparation command to download the remaining test data and produce the runconfig file.
+For the current DIST-S1 Beta delivery, a copy of the test data is bundled into the SAS Docker image for use with the built-in unit test suite. This test data can be copied to the local filesystem so we can execute the `dist-s1` container in a production-like fashion. The location the files are copied to will be referred to throughout these instructions as `<DIST_S1_DIR>`.
 
 * Create the output directory:
 
@@ -33,61 +33,15 @@ For the current DIST-S1 Beta delivery, a partial copy of the test data is bundle
 
     `mkdir -p <DIST_S1_DIR>/scratch_dir`
 
-**NOTE**: Make sure you have a .netrc file with credentials for urs.earthdata.nasa.gov:
-```netrc
-machine urs.earthdata.nasa.gov
-    login <username>
-    password <password>
-```
-
 First start the `dist-s1` container with an infinite loop in detached mode (looping because it will exit immediately by default):
 
-    container_id=$(docker run -d --rm --name dist-s1 -v <NETRC_FILE_PATH>:/home/ops/.netrc opera/dist-s1:beta_0.0.4 "while true; do : ; done")
+    container_id=$(docker run -d --rm --name dist-s1 opera/dist-s1:beta_0.0.4 "while true; do : ; done")
 
-Then start an interactive shell in the container
-
-    docker exec -it dist-s1 bash
-    
 **NOTE**: We instruct the container to use the name "dist-s1" for easy reference in the following command. 
 
-**TEMPORARY**: Due to a bug, you will need to edit the script code and remove some lines:
-
-    vim dist-s1/src/dist_s1/__main__.py
-
-and delete the following lines around line number 95
-```python
-@click.option(
-    '--bucket',
-    type=str,
-    default=None,
-    required=False,
-    help='S3 bucket to upload the final products to.',
-)
-@click.option(
-    '--bucket_prefix',
-    type=str,
-    default='',
-    required=False,
-    help='S3 bucket prefix to upload the final products to.',
-)
-```
-
-then save and exit vim and rebuild
-
-    python -m pip install --no-cache-dir /home/ops/dist-s1
-
-**END TEMPORARY PATCH**
-
-Now run the following command to download the remaining test data and produce the runconfig and transfer it out of the container:
-
-    dist-s1 run_sas_prep --post_date '2025-01-02' --track_number 137 --dst_dir /home/ops/dist-s1/tests/test_data/cropped/  --memory_strategy high  --moderate_confidence_threshold 3.5 --high_confidence_threshold 5.5 --post_date_buffer_days 1 --apply_water_mask false --n_lookbacks 3 --product_dst_dir /home/ops/output_dir --mgrs_tile_id 10SGD
-
-Now exit the shell with Ctrl+D
-
-Next, to extract the test data and the runconfig:
+Next, to extract the test data:
 
     docker cp dist-s1:home/ops/dist-s1/tests/test_data <DIST_S1_DIR>
-    docker cp dist-s1:home/ops/run_config.yml <DIST_S1_DIR>/runconfig_dir/
 
 You should see something like `Successfully copied 1.62MB to <DIST_S1_DIR>/.`
 
@@ -95,9 +49,14 @@ Lastly, to terminate the running `dist-s1` container:
 
     docker kill $container_id
 
+Download the sample runconfig:
+
+    curl 'https://raw.githubusercontent.com/opera-adt/dist-s1/refs/heads/dev/tests/test_data/cropped/sample_runconfig_10SGD_cropped.yml' -o <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
+
 You will then need to edit <DIST_S1_DIR>/runconfig_dir/run_config.yml
-- For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, and `post_rtc_crosspol`), replace `/home/ops/dist-s1/tests/test_data/cropped/` with `/home/ops/input_dir` (vim command: `:%s/\/home\/ops\/dist-s1\/tests\/test_data\/cropped\//\/home\/ops\/input_dir\//g`)
+- For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, and `post_rtc_crosspol`), replace `test_data/cropped/` with `/home/ops/input_dir/` (vim command: `:%s/test_data\/cropped\//home\/ops\/input_dir\//g`)
 - Replace `dst_dir` path with `/home/ops/scratch_dir`
+- Replace `product_dst_dir` path with `/home/ops/output_dir`
 
 # Executing the DIST-S1 container on the sample test data
 
@@ -114,7 +73,7 @@ We're now ready to execute the DIST-S1 Interface delivery. Run the following the
       -v $(pwd)/runconfig_dir:/home/ops/runconfig_dir \
       -v $(pwd)/output_dir:/home/ops/output_dir \
       -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
-      opera/dist-s1:beta_0.0.4 "/opt/conda/envs/dist-s1-env/bin/dist-s1 run_sas --runconfig_yml_path /home/ops/runconfig_dir/run_config.yml"
+      opera/dist-s1:beta_0.0.4 "/opt/conda/envs/dist-s1-env/bin/dist-s1 run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yaml"
 
 # NOTE -- Below this line is an unedited duplicate of the I/F instructions - Will be updated soon
 
