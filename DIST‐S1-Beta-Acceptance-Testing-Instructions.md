@@ -2,6 +2,8 @@ This page contains instructions for performing Acceptance Testing for the DIST-S
 
 # Acquiring the DIST-S1 Beta Docker Image
 
+## For testing delivered images
+
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
 Once you have access, the container tarball delivery is available under
@@ -9,13 +11,24 @@ Once you have access, the container tarball delivery is available under
 
 Test inputs/golden dataset are bundled with the image.
 
-# Loading the image into Docker
+### Loading the image into Docker
 
 The first step in running the DIST-S1 image is to load it into Docker via the following command:
 
     docker load -i dockerimg_dist_s1_beta_0.0.4.tar
 
 This should add the Docker image to your local repository with the name `opera/dist-s1` and the tag `beta_0.0.4`. 
+
+    tag="beta_0.0.4"
+
+## For testing iterated images
+
+When errors are found, ADT will push test images to GHCR that we can then quickly evaluate for them to make a new delivery
+
+    docker pull ghcr.io/opera-adt/dist-s1:test
+    docker tag ghcr.io/opera-adt/dist-s1:test opera/dist-s1:test
+    docker rmi ghcr.io/opera-adt/dist-s1:test
+    tag="test"
 
 # Preparing the test data
 
@@ -35,7 +48,7 @@ For the current DIST-S1 Beta delivery, a copy of the test data is bundled into t
 
 First start the `dist-s1` container with an infinite loop in detached mode (looping because it will exit immediately by default):
 
-    container_id=$(docker run -d --rm --name dist-s1 opera/dist-s1:beta_0.0.4 "while true; do : ; done")
+    container_id=$(docker run -d --rm --name dist-s1 opera/dist-s1:$tag "while true; do : ; done")
 
 **NOTE**: We instruct the container to use the name "dist-s1" for easy reference in the following command. 
 
@@ -49,9 +62,9 @@ Lastly, to terminate the running `dist-s1` container:
 
     docker kill $container_id
 
-Download the sample runconfig:
+Move the golden dataset runconfig to the runconfig directory:
 
-    curl 'https://raw.githubusercontent.com/opera-adt/dist-s1/refs/heads/dev/tests/test_data/cropped/sample_runconfig_10SGD_cropped.yml' -o <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
+    mv <DIST_S1_DIR>/test_data/cropped/sample_runconfig_10SGD_cropped.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
 
 You will then need to edit <DIST_S1_DIR>/runconfig_dir/run_config.yml
 - For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, and `post_rtc_crosspol`), replace `test_data/cropped/` with `/home/ops/input_dir/` (vim command: `:%s/test_data\/cropped\//\/home\/ops\/input_dir\//g`)
@@ -73,7 +86,9 @@ We're now ready to execute the DIST-S1 Interface delivery. Run the following the
       -v $(pwd)/runconfig_dir:/home/ops/runconfig_dir \
       -v $(pwd)/output_dir:/home/ops/output_dir \
       -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
-      opera/dist-s1:beta_0.0.4 "/opt/conda/envs/dist-s1-env/bin/dist-s1 run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yaml"
+      opera/dist-s1:$tag "/opt/miniforge/envs/dist-s1-env/bin/dist-s1 run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yaml"
+
+You should see many progress bars filling your screen before the container exits.
 
 # NOTE -- Below this line is an unedited duplicate of the I/F instructions - Will be updated soon
 
