@@ -43,7 +43,7 @@ Next, to extract the test data:
 
     docker cp dist-s1:home/ops/dist-s1/tests/test_data <DIST_S1_DIR>
 
-You should see something like `Successfully copied 1.62MB to <DIST_S1_DIR>/.`
+You should see something like `Successfully copied 33.1MB to <DIST_S1_DIR>/.`
 
 Lastly, to terminate the running `dist-s1` container:
 
