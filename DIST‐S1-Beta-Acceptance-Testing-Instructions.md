@@ -45,6 +45,7 @@ First start the `dist-s1` container with an infinite loop in detached mode (loop
     container_id=$(docker run -d --rm --name dist-s1 -v <NETRC_FILE_PATH>:/home/ops/.netrc opera/dist-s1:beta_0.0.4 "while true; do : ; done")
 
 Then start an interactive shell in the container
+
     docker exec -it dist-s1 bash
     
 **NOTE**: We instruct the container to use the name "dist-s1" for easy reference in the following command. 
