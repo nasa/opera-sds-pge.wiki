@@ -123,7 +123,7 @@ First get the output and golden product names (for ease)
 GOLDEN_PRODUCT=$(find test_data/golden_datasets/10SGD/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
 OUTPUT_PRODUCT=$(find scratch_dir/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
 
-The comparison between DIST-S1 products is provided in the SAS Python module. Mount the products into a new, interactive container.
+The comparison between DIST-S1 products is provided in the SAS Python module. Mount the products into a new, interactive container started to a python interpreter in the DIST conda environment.
 
 If the product was placed in scratch_dir:
 
@@ -141,7 +141,7 @@ If the product was placed in output_dir:
       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
       opera/dist-s1:$tag 
 
-Then start a python interpreter and copy the following script into it:
+Copy the following script into it:
 
 ```python
 import os
@@ -192,7 +192,7 @@ Products match
 
 To ensure the `dist-s1` container is executing as expected, we can also run its built-in Python unit test suite from within the container:
 
-    docker run --rm ghcr.io/opera-adt/dist-s1:0.0.3 bash -l -c 'cd dist-s1 && pytest tests'
+    docker run --rm opera/dist-s1:$tag 'cd dist-s1 && pytest tests'
 
 For this Acceptance Test, all tests within the suite are expected to pass. A passing pytest report should match the following:
 
