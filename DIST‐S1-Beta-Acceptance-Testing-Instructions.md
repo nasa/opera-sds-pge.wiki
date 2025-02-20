@@ -95,7 +95,7 @@ You should see many progress bars filling your screen before the container exits
 Currently, the output product is placed in the scratch_dir:
 
 ```
-(base) [rileykk@opera-dev-pge dist-s1-beta]$ ll scratch_dir/
+$ ll scratch_dir/
 total 8
 drwxr-xr-x  6 rileykk cloud-user   74 Feb 19 23:07 disturbance
 drwxr-xr-x  3 rileykk cloud-user   21 Feb 19 23:07 metrics
@@ -104,7 +104,7 @@ drwxr-xr-x  2 rileykk cloud-user 4096 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD
 drwxr-xr-x  2 rileykk cloud-user  127 Feb 19 23:08 pre_product
 drwxr-xr-x 13 rileykk cloud-user 4096 Feb 19 23:07 tv_despeckle
 
-(base) [rileykk@opera-dev-pge dist-s1-beta]$ ll scratch_dir/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1/
+$ ll scratch_dir/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1/
 total 1192
 -rw-r--r-- 1 rileykk cloud-user 131741 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1_DIST-GEN-STATUS-ACQ.tif
 -rw-r--r-- 1 rileykk cloud-user 131835 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1_DIST-GEN-STATUS.tif
@@ -164,7 +164,7 @@ If `Products match` is printed, the test has passed.
 ## Sample output
 
 ```
-(base) [rileykk@opera-dev-pge dist-s1-beta]$ docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python       -v $(pwd)/test_data/golden_datasets/10SGD/$GOLDEN_PRODUCT:/home/ops/golden_product/$GOLDEN_PRODUCT       -v $(pwd)/scratch_dir/$OUTPUT_PRODUCT:/home/ops/test_product/$OUTPUT_PRODUCT       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT       opera/dist-s1:$tag
+$ docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python       -v $(pwd)/test_data/golden_datasets/10SGD/$GOLDEN_PRODUCT:/home/ops/golden_product/$GOLDEN_PRODUCT       -v $(pwd)/scratch_dir/$OUTPUT_PRODUCT:/home/ops/test_product/$OUTPUT_PRODUCT       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT       opera/dist-s1:$tag
 Python 3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>> import os
@@ -185,9 +185,6 @@ Products match
 >>>
 ```
 
-# NOTE -- Below this line is an unedited duplicate of the I/F instructions - Will be updated soon
-
-
 # Executing the unit test suite within the DIST-S1 container
 
 To ensure the `dist-s1` container is executing as expected, we can also run its built-in Python unit test suite from within the container:
@@ -197,17 +194,57 @@ To ensure the `dist-s1` container is executing as expected, we can also run its 
 For this Acceptance Test, all tests within the suite are expected to pass. A passing pytest report should match the following:
 
 ```
-$ docker run ghcr.io/opera-adt/dist-s1:0.0.3 bash -l -c 'cd dist-s1 && pytest tests'
+$ docker run --rm opera/dist-s1:$tag 'cd dist-s1 && pytest tests'
 ============================= test session starts ==============================
-platform linux -- Python 3.13.0, pytest-8.3.3, pluggy-1.5.0
+platform linux -- Python 3.13.2, pytest-8.3.4, pluggy-1.5.0
 rootdir: /home/ops/dist-s1
 configfile: pyproject.toml
-plugins: anyio-4.6.2.post1, cov-6.0.0
-collected 3 items
+plugins: anyio-4.8.0, cov-6.0.0, typeguard-4.4.2
+collected 29 items
 
-tests/test_main.py .                                                     [ 33%]
-tests/test_package.py .                                                  [ 66%]
-tests/test_runconfig_model.py .                                          [100%]
+tests/test_credentials.py ...                                            [ 10%]
+tests/test_main.py .                                                     [ 13%]
+tests/test_output_models.py .                                            [ 17%]
+tests/test_package.py .                                                  [ 20%]
+tests/test_proc.py ..........                                            [ 55%]
+tests/test_runconfig_model.py .                                          [ 58%]
+tests/test_workflows.py ............                                     [100%]
 
-============================== 3 passed in 1.44s ===============================
+=============================== warnings summary ===============================
+../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/botocore/utils.py:670
+  /opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/botocore/utils.py:670: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    current_time = datetime.datetime.utcnow()
+
+../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
+../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
+../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
+../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
+../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
+  /opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.10/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/test_main.py: 4 warnings
+tests/test_workflows.py: 8 warnings
+  /opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/multiprocess/popen_fork.py:67: DeprecationWarning: This process (pid=1) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_main.py: 40 warnings
+tests/test_workflows.py: 80 warnings
+  /opt/miniforge/envs/dist-s1-env/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=1) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_output_models.py::test_product_directory_data_from_product_path
+  /opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/dist_s1/data_models/output_models.py:200: UserWarning: Layer DIST-GEN-STATUS arrays do not match
+    warn(f'Layer {layer} arrays do not match', UserWarning)
+
+tests/test_runconfig_model.py::test_input_data_model_from_cropped_dataset
+  /home/ops/dist-s1/tests/test_runconfig_model.py:101: FutureWarning: The behavior of DatetimeProperties.to_pydatetime is deprecated, in a future version this will return a Series containing python datetime objects instead of an ndarray. To retain the old behavior, call `np.array` on the result
+    pre_acq_dts = np.array(df[ind_pre & ind_burst].acq_dt.dt.to_pydatetime())
+
+tests/test_runconfig_model.py::test_input_data_model_from_cropped_dataset
+  /home/ops/dist-s1/tests/test_runconfig_model.py:102: FutureWarning: The behavior of DatetimeProperties.to_pydatetime is deprecated, in a future version this will return a Series containing python datetime objects instead of an ndarray. To retain the old behavior, call `np.array` on the result
+    post_acq_dts = np.array(df[ind_post & ind_burst].acq_dt.dt.to_pydatetime())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 29 passed, 141 warnings in 137.08s (0:02:17) =================
 ```
