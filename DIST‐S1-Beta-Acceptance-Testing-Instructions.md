@@ -118,29 +118,40 @@ For this Acceptance Test, ensure the same set of expected files has been created
 
 # Comparing SAS output to golden dataset
 
+First get the output and golden product names (for ease)
+
+GOLDEN_PRODUCT=$(find test_data/golden_datasets/10SGD/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
+OUTPUT_PRODUCT=$(find scratch_dir/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
+
 The comparison between DIST-S1 products is provided in the SAS Python module. Mount the products into a new, interactive container.
 
 If the product was placed in scratch_dir:
 
     docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python \
-      -v $(pwd)/test_data/golden_datasets/10SGD/<PRODUCT_NAME>:/home/ops/golden_product/<PRODUCT_NAME> \
-      -v $(pwd)/scratch_dir/<PRODUCT_NAME>:/home/ops/test_product/<PRODUCT_NAME> \
+      -v $(pwd)/test_data/golden_datasets/10SGD/$GOLDEN_PRODUCT:/home/ops/golden_product/$GOLDEN_PRODUCT \
+      -v $(pwd)/scratch_dir/$OUTPUT_PRODUCT:/home/ops/test_product/$OUTPUT_PRODUCT \
+      -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
       opera/dist-s1:$tag 
 
 If the product was placed in output_dir:
 
     docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python \
-      -v $(pwd)/test_data/golden_datasets/10SGD/<PRODUCT_NAME>:/home/ops/golden_product/<PRODUCT_NAME> \
-      -v $(pwd)/output_dir/<PRODUCT_NAME>:/home/ops/test_product/<PRODUCT_NAME> \
+      -v $(pwd)/test_data/golden_datasets/10SGD/$GOLDEN_PRODUCT:/home/ops/golden_product/$GOLDEN_PRODUCT \
+      -v $(pwd)/output_dir/$OUTPUT_PRODUCT:/home/ops/test_product/$OUTPUT_PRODUCT \
+      -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
       opera/dist-s1:$tag 
 
 Then start a python interpreter and copy the following script into it:
 
 ```python
+import os
 from dist_s1.data_models.output_models import ProductDirectoryData
 
-golden_product = ProductDirectoryData.from_product_path('/home/ops/golden_product/<PRODUCT_NAME>')
-test_product = ProductDirectoryData.from_product_path('/home/ops/test_product/<PRODUCT_NAME>')
+golden_product_name = os.environ['GOLDEN_PRODUCT']
+test_product_name = os.environ['OUTPUT_PRODUCT']
+
+golden_product = ProductDirectoryData.from_product_path(f'/home/ops/golden_product/{golden_product_name}')
+test_product = ProductDirectoryData.from_product_path(f'/home/ops/test_product/{test_product_name}')
 
 if golden_product == test_product:
     print('Products match')
@@ -153,21 +164,24 @@ If `Products match` is printed, the test has passed.
 ## Sample output
 
 ```
-(base) [rileykk@opera-dev-pge dist-s1-beta]$ docker run --rm -i --tty  --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python       -v $(pwd)/test_data/golden_datasets/10SGD/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250211T180230Z_S1_30_v0.1:/home/ops/golden_product/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250211T180230Z_S1_30_v0.1       -v $(pwd)/scratch_dir/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1:/home/ops/test_product/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1       opera/dist-s1:$tag
+(base) [rileykk@opera-dev-pge dist-s1-beta]$ docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python       -v $(pwd)/test_data/golden_datasets/10SGD/$GOLDEN_PRODUCT:/home/ops/golden_product/$GOLDEN_PRODUCT       -v $(pwd)/scratch_dir/$OUTPUT_PRODUCT:/home/ops/test_product/$OUTPUT_PRODUCT       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT       opera/dist-s1:$tag
 Python 3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
->>> from dist_s1.data_models.output_models import ProductDirectoryData
->>>
->>> golden_product = ProductDirectoryData.from_product_path('/home/ops/golden_product/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250211T180230Z_S1_30_v0.1')
->>> test_product = ProductDirectoryData.from_product_path('/home/ops/test_product/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1')
->>>
->>> if golden_product == test_product:
+>>> import os
+... from dist_s1.data_models.output_models import ProductDirectoryData
+...
+... golden_product_name = os.environ['GOLDEN_PRODUCT']
+... test_product_name = os.environ['OUTPUT_PRODUCT']
+...
+... golden_product = ProductDirectoryData.from_product_path(f'/home/ops/golden_product/{golden_product_name}')
+... test_product = ProductDirectoryData.from_product_path(f'/home/ops/test_product/{test_product_name}')
+...
+... if golden_product == test_product:
 ...     print('Products match')
 ... else:
 ...     print('Products do not match')
 ...
 Products match
->>>
 >>>
 ```
 
