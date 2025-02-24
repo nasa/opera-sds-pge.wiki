@@ -7,7 +7,7 @@ This page contains instructions for performing Acceptance Testing for the DIST-S
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
 Once you have access, the container tarball delivery is available under
-`general/gov/nasa/jpl/opera/adt/dist_s1/r2/beta/dockerimg_dist_s1_beta_0.0.4.tar`
+`general/gov/nasa/jpl/opera/adt/dist_s1/r2.1/beta/dockerimg_dist_s1_beta_0.0.6.tar`
 
 Test inputs/golden dataset are bundled with the image.
 
@@ -15,11 +15,11 @@ Test inputs/golden dataset are bundled with the image.
 
 The first step in running the DIST-S1 image is to load it into Docker via the following command:
 
-    docker load -i dockerimg_dist_s1_beta_0.0.4.tar
+    docker load -i dockerimg_dist_s1_beta_0.0.6.tar
 
-This should add the Docker image to your local repository with the name `opera/dist-s1` and the tag `beta_0.0.4`. 
+This should add the Docker image to your local repository with the name `opera/dist-s1` and the tag `beta_0.0.6`. 
 
-    tag="beta_0.0.4"
+    tag="beta_0.0.6"
 
 ## For testing iterated images
 
