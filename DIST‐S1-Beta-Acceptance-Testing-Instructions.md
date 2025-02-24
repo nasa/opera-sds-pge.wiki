@@ -150,9 +150,15 @@ If `Products match` is printed, the test has passed.
 ## Sample output
 
 ```
-$ docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python       -v $(pwd)/test_data/golden_datasets/10SGD/$GOLDEN_PRODUCT:/home/ops/golden_product/$GOLDEN_PRODUCT       -v $(pwd)/scratch_dir/$OUTPUT_PRODUCT:/home/ops/test_product/$OUTPUT_PRODUCT       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT       opera/dist-s1:$tag
+$ docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python \
+>       -v $(pwd)/test_data/golden_datasets/10SGD:/home/ops/golden_product \
+>       -v $(pwd)/output_dir:/home/ops/test_product \
+>       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
+>       opera/dist-s1:$tag
 Python 3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
+>>>
+>>>
 >>> import os
 ... from dist_s1.data_models.output_models import ProductDirectoryData
 ...
