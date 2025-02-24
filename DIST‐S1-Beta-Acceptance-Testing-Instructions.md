@@ -207,24 +207,6 @@ tests/test_workflows.py ............                                     [100%]
   /opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/botocore/utils.py:670: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     current_time = datetime.datetime.utcnow()
 
-../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
-../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
-../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
-../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
-../../../opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295
-  /opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/pydantic/_internal/_config.py:295: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.10/migration/
-    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
-
-tests/test_main.py: 4 warnings
-tests/test_workflows.py: 8 warnings
-  /opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/multiprocess/popen_fork.py:67: DeprecationWarning: This process (pid=1) is multi-threaded, use of fork() may lead to deadlocks in the child.
-    self.pid = os.fork()
-
-tests/test_main.py: 40 warnings
-tests/test_workflows.py: 80 warnings
-  /opt/miniforge/envs/dist-s1-env/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=1) is multi-threaded, use of fork() may lead to deadlocks in the child.
-    self.pid = os.fork()
-
 tests/test_output_models.py::test_product_directory_data_from_product_path
   /opt/miniforge/envs/dist-s1-env/lib/python3.13/site-packages/dist_s1/data_models/output_models.py:200: UserWarning: Layer DIST-GEN-STATUS arrays do not match
     warn(f'Layer {layer} arrays do not match', UserWarning)
@@ -238,5 +220,5 @@ tests/test_runconfig_model.py::test_input_data_model_from_cropped_dataset
     post_acq_dts = np.array(df[ind_post & ind_burst].acq_dt.dt.to_pydatetime())
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================= 29 passed, 141 warnings in 137.08s (0:02:17) =================
+================== 29 passed, 4 warnings in 188.46s (0:03:08) ==================
 ```
