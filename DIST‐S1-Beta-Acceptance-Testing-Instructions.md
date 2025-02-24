@@ -68,7 +68,7 @@ Move the golden dataset runconfig to the runconfig directory:
 
     mv <DIST_S1_DIR>/test_data/cropped/sample_runconfig_10SGD_cropped.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
 
-You will then need to edit <DIST_S1_DIR>/runconfig_dir/run_config.yml
+You will then need to edit `<DIST_S1_DIR>/runconfig_dir/run_config.yml`
 - For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, and `post_rtc_crosspol`), replace `test_data/cropped/` with `/home/ops/input_dir/` (vim command: `:%s/test_data\/cropped\//\/home\/ops\/input_dir\//g`)
 - Replace `dst_dir` path with `/home/ops/scratch_dir`
 - Replace `product_dst_dir` path with `/home/ops/output_dir`
@@ -94,24 +94,18 @@ We're now ready to execute the DIST-S1 Interface delivery. Run the following the
 
 You should see many progress bars filling your screen before the container exits.
 
-Currently, the output product is placed in the scratch_dir:
+An output product of three GeoTIFFs and one PNG browse image should be created in the `output_dir`:
 
 ```
-$ ll scratch_dir/
-total 8
-drwxr-xr-x  6 rileykk cloud-user   74 Feb 19 23:07 disturbance
-drwxr-xr-x  3 rileykk cloud-user   21 Feb 19 23:07 metrics
-drwxr-xr-x  5 rileykk cloud-user   51 Feb 19 23:07 normal_params
-drwxr-xr-x  2 rileykk cloud-user 4096 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1
-drwxr-xr-x  2 rileykk cloud-user  127 Feb 19 23:08 pre_product
-drwxr-xr-x 13 rileykk cloud-user 4096 Feb 19 23:07 tv_despeckle
+$ tree output_dir/
+output_dir/
+└── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1
+    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1_DIST-GEN-STATUS-ACQ.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1_DIST-GEN-STATUS.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1_GEN-METRIC.tif
+    └── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1.png
 
-$ ll scratch_dir/OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1/
-total 1192
--rw-r--r-- 1 rileykk cloud-user 131741 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1_DIST-GEN-STATUS-ACQ.tif
--rw-r--r-- 1 rileykk cloud-user 131835 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1_DIST-GEN-STATUS.tif
--rw-r--r-- 1 rileykk cloud-user 918527 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1_GEN-METRIC.tif
--rw-r--r-- 1 rileykk cloud-user  26844 Feb 19 23:08 OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250219T230831Z_S1_30_v0.1.png
+1 directory, 4 files
 ```
 
 **NOTE**: The `20250219T230831Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file name should match.
