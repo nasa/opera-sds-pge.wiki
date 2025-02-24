@@ -9,6 +9,8 @@ The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN acce
 Once you have access, the container tarball delivery is available under
 `general/gov/nasa/jpl/opera/adt/dist_s1/r2.1/beta/dockerimg_dist_s1_beta_0.0.6.tar`
 
+**NOTE**: Current delivery's tarball size is very large (>17 GiB), so consider downloading to `/data/tmp/`
+
 Test inputs/golden dataset are bundled with the image.
 
 ### Loading the image into Docker
