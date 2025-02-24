@@ -121,19 +121,9 @@ First get the output and golden product names (for ease)
 
 The comparison between DIST-S1 products is provided in the SAS Python module. Mount the products into a new, interactive container started to a python interpreter in the DIST conda environment.
 
-If the product was placed in scratch_dir:
-
     docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python \
-      -v $(pwd)/test_data/golden_datasets/10SGD/$GOLDEN_PRODUCT:/home/ops/golden_product/$GOLDEN_PRODUCT \
-      -v $(pwd)/scratch_dir/$OUTPUT_PRODUCT:/home/ops/test_product/$OUTPUT_PRODUCT \
-      -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
-      opera/dist-s1:$tag 
-
-If the product was placed in output_dir:
-
-    docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python \
-      -v $(pwd)/test_data/golden_datasets/10SGD/$GOLDEN_PRODUCT:/home/ops/golden_product/$GOLDEN_PRODUCT \
-      -v $(pwd)/output_dir/$OUTPUT_PRODUCT:/home/ops/test_product/$OUTPUT_PRODUCT \
+      -v $(pwd)/test_data/golden_datasets/10SGD:/home/ops/golden_product \
+      -v $(pwd)/output_dir:/home/ops/test_product \
       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
       opera/dist-s1:$tag 
 
