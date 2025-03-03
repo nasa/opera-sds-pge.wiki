@@ -158,7 +158,7 @@ With miniforge installed, adding packages to your local Python environment is as
 conda install -c conda-forge numpy matplotlib pandas gdal pytest pyyaml yamale mgrs jinja2 jsonschema lxml
 ```
 
-See the documentation for the `conda` application for more info on updating the local environment. For packages that are unavailable from `conda`, `pip` can be used and will install automatically to the local miniconda environment.
+See the documentation for the `conda` application for more info on updating the local environment. For packages that are unavailable from `conda`, `pip` can be used and will install automatically to the local miniforge environment.
 
 ### Clone the OPERA PGE github repository
 
