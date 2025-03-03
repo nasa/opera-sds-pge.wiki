@@ -150,6 +150,8 @@ bash ~/miniforge/miniforge.sh -b -u -p ~/miniforge
 ~/miniforge/bin/conda init bash
 ```
 
+**Note**: after running `~/miniforge/bin/conda init bash`, you may need to exit the current shell and log back in for the miniforge environment to be activated automatically upon login.
+
 With miniforge installed, adding packages to your local Python environment is as simple as running `conda install`. Install the following packages to your environment to get started:
 
 ```
