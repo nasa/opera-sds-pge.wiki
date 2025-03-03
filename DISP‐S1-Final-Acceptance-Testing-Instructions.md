@@ -45,7 +45,7 @@ This will create the following directories within `<DISP_S1_DIR>`:
 * opera-disp-s1-algorithm-parameters-overrides-2025-02-21.json
 * static_ancillary_files/
    * opera-disp-s1-reference-dates-2025-02-13.json
-   * opera-s1-disp-0.9.0-frame-to-burst.json.zip:wq:
+   * opera-s1-disp-0.9.0-frame-to-burst.json.zip
 
 Note there are no runconfigs or golden outputs for the "forward" case in this delivery. There are also no troposphere files or DEM to be used with this release.
 
@@ -77,7 +77,7 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
 # Executing the DISP-S1 container on the sample datasets
 
-### Running the Forward case (*SKIP FOR DELIVERY 6.3*)
+### Running the Forward case (*SKIP FOR DELIVERY 6.4*)
 
 Change directory into the `<DISP_S1_DIR>` directory.  
 
