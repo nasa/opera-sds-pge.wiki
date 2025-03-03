@@ -155,7 +155,7 @@ bash ~/miniforge/miniforge.sh -b -u -p ~/miniforge
 With miniforge installed, adding packages to your local Python environment is as simple as running `conda install`. Install the following packages to your environment to get started:
 
 ```
-conda install -c conda-forge numpy matplotlib pandas gdal pytest pyyaml yamale mgrs jinja2 jsonschema lxml
+conda install -c conda-forge numpy matplotlib pandas gdal pytest pyyaml yamale mgrs jinja2 jsonschema lxml h5py
 ```
 
 See the documentation for the `conda` application for more info on updating the local environment. For packages that are unavailable from `conda`, `pip` can be used and will install automatically to the local miniforge environment.
