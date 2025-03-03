@@ -132,27 +132,28 @@ The primary development machine for OPERA PGE work is "opera-dev-pge", which can
 
 The following will outline the steps to create a personal development environment suitable for performing tasks such as Acceptance Testing or running the Integration Test scripts outside of Jenkins.
 
-### Install miniconda environment
+### Install Miniforge environment
 
-The first step should be to install [miniconda](https://docs.conda.io/projects/miniconda/en/latest/) to provide a light-weight, isolated Python environment where developers can install their own packages without affecting the system installation of Python.
+The first step should be to install [miniforge](https://github.com/conda-forge/miniforge) to provide a light-weight, isolated Python environment where developers can install their own packages without affecting the system installation of Python.
 
-The following commands can be used to download the miniconda installer for Linux to a developer's home directory:
-
-```
-mkdir -p ~/miniconda3
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
-```
-
-After downloading the installer script, install miniconda within your home directory:
+The following commands can be used to download the miniforge installer for Linux to a developer's home directory:
 
 ```
-bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
+mkdir -p ~/miniforge
+wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh" -O ~/miniforge/miniforge.sh
 ```
 
-With miniconda installed, adding packages to your local Python environment is as simple as running `conda install`. Install the following packages to your environment to get started:
+After downloading the installer script, install miniforge within your home directory:
 
 ```
-conda install numpy matplotlib pandas gdal
+bash ~/miniforge/miniforge.sh -b -u -p ~/miniforge
+~/miniforge/bin/conda init bash
+```
+
+With miniforge installed, adding packages to your local Python environment is as simple as running `conda install`. Install the following packages to your environment to get started:
+
+```
+conda install -c conda-forge numpy matplotlib pandas gdal pytest pyyaml yamale mgrs jinja2 jsonschema lxml
 ```
 
 See the documentation for the `conda` application for more info on updating the local environment. For packages that are unavailable from `conda`, `pip` can be used and will install automatically to the local miniconda environment.
