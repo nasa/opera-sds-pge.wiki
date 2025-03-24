@@ -72,11 +72,11 @@ The docker container will output progress messages as it runs, e.g.:
 ```
 ...
 
-Execution time for the small test case on opera-dev-pge (**r6i.4xlarge** at time of writing) was under 2 minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was under 2 minutes.
 
 When the docker run is finished, `scratch/` and `output/` directories will be created.
 
-The output/forward directory will contain the product files and a browse PNG:
+The `output/` directory will contain the product files and a browse PNG:
 
 ```
 output/
