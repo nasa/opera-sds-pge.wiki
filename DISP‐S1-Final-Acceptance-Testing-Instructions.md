@@ -64,7 +64,7 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 ```
      # REQUIRED: Path to file containing SAS algorithm parameters.
      #   Type: string.
-     algorithm_parameters_file: runconfig/algorithm_parameters_historical_20250227.yaml
+     algorithm_parameters_file: runconfig/algorithm_parameters_historical_20250327.yaml
 ```
 
  * ~Update the `algorithm_parameters_file` setting in `runconfig_forward.yaml` to point at the version we just copied:~
