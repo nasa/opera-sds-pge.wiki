@@ -11,7 +11,7 @@ The "golden dataset" is available under `general/gov/nasa/jpl/opera/adt/tropo/r2
 
 Optional documentation is available under `general/gov/nasa/jpl/opera/adt/tropo/r2/calval/documents/`.
 
-Download container tarball and sample data files to a location on your local machine. This location will be referred to throughout this instructions as `${TROPO_DIR}`.
+Download the container tarball and sample data files to a location on your local machine. This location will be referred to throughout this instructions as `${TROPO_DIR}`.
 
 # Loading the image into Docker
 
@@ -19,7 +19,7 @@ The first step in running the TROPO image is to load it into Docker via the foll
 
     docker load -i ${TROPO_DIR}/dockerimg_tropo_calval_0.2.tar
 
-This should add the Docker image to your local repository with the name `cae-artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/tropo` and the tag `calval_0.2`opera/tropo`. Retag the image as `opera/tropo:calval_0.2` for easier docker commands. 
+This should add the Docker image to your local repository with the name `cae-artifactory-fn.jpl.nasa.gov:16001/gov/nasa/jpl/opera/adt/opera/tropo` and the tag `calval_0.2`. Retag the image as `opera/tropo:calval_0.2` for easier docker commands. 
 
 # Preparing the test data
 
@@ -30,7 +30,7 @@ cd ${TROPO_DIR}
 tar xvf delivery_data_tropo_calval.tar
 ```
 
-This will create following directories within ${TROPO_DIR}/delivery_data_tropo:
+This will create following directories within `${TROPO_DIR}/delivery_data_tropo`:
 * input_data/
 * golden_output/
 * output/
