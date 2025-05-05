@@ -90,7 +90,16 @@ We're now ready to execute the DIST-S1 Interface delivery. Run the following the
       -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
       opera/dist-s1:$tag "/opt/miniforge/envs/dist-s1-env/bin/dist-s1 run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yaml"
 
-**NOTE**: For delivered 0.0.4 image, use `/opt/conda/envs/dist-s1-env/bin/dist-s1`
+**NOTE**: For delivered 0.0.8 image, use:
+
+    docker run --rm -i --tty -u $(id -u):$(id -g) \
+      -v $(pwd)/test_data/cropped:/home/ops/input_dir \
+      -v $(pwd)/runconfig_dir:/home/ops/runconfig_dir \
+      -v $(pwd)/output_dir:/home/ops/output_dir \
+      -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
+      --entrypoint /opt/miniforge/envs/dist-s1-env/bin/dist-s1 \
+      opera/dist-s1:$tag run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yaml
+
 
 You should see many progress bars filling your screen before the container exits.
 
@@ -99,16 +108,16 @@ An output product of three GeoTIFFs and one PNG browse image should be created i
 ```
 $ tree output_dir/
 output_dir/
-└── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1_DIST-GEN-STATUS-ACQ.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1_DIST-GEN-STATUS.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1_GEN-METRIC.tif
-    └── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250224T152115Z_S1_30_v0.1.png
+└── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250505T232447Z_S1_30_v0.1
+    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250505T232447Z_S1_30_v0.1_DIST-GEN-STATUS-ACQ.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250505T232447Z_S1_30_v0.1_DIST-GEN-STATUS.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250505T232447Z_S1_30_v0.1_GEN-METRIC.tif
+    └── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250505T232447Z_S1_30_v0.1.png
 
 1 directory, 4 files
 ```
 
-**NOTE**: The `20250219T230831Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file name should match.
+**NOTE**: The `20250505T232447Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file name should match.
 
 For this Acceptance Test, ensure the same set of expected files has been created on the local machine.
 
