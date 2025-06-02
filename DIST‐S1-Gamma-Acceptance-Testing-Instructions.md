@@ -111,9 +111,6 @@ output_dir/
 
 **NOTE**: The `20250602T145803Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file name should match.
 
-# WORK IN PROGRESS BELOW THIS POINT
-
-
 For this Acceptance Test, ensure the same set of expected files has been created on the local machine.
 
 # Comparing SAS output to golden dataset
