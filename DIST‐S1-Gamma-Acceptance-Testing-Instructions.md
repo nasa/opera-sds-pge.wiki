@@ -83,7 +83,7 @@ We're now ready to execute the DIST-S1 Gamma delivery. Run the following the com
       -v $(pwd)/output_dir:/home/ops/output_dir \
       -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
       -e DISABLE_PANDERA_IMPORT_WARNING=True \
-      --entrypoint /opt/miniforge/envs/dist-s1-env/bin/dist-s1 \
+      --entrypoint /opt/conda/envs/dist-s1-env/bin/dist-s1 \
       opera/dist-s1:$tag run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yaml
 
 You should see many progress bars filling your screen before the container exits.
@@ -122,7 +122,7 @@ First get the output and golden product names (for ease)
 
 The comparison between DIST-S1 products is provided in the SAS Python module. Mount the products into a new, interactive container started to a python interpreter in the DIST conda environment.
 
-    docker run --rm -i --tty --entrypoint /opt/miniforge/envs/dist-s1-env/bin/python \
+    docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
       -v $(pwd)/test_data/golden_datasets/10SGD:/home/ops/golden_product \
       -v $(pwd)/output_dir:/home/ops/test_product \
       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
