@@ -29,10 +29,10 @@ This should add the Docker image to your local repository with the name `opera/d
 
 When errors are found, ADT will push test images to GHCR that we can then quickly evaluate for them to make a new delivery
 
-    docker pull ghcr.io/opera-adt/dist-s1:test
-    docker tag ghcr.io/opera-adt/dist-s1:test opera/dist-s1:test
-    docker rmi ghcr.io/opera-adt/dist-s1:test
-    tag="test"
+    tag="<GHCR tag>"
+    docker pull ghcr.io/opera-adt/dist-s1:$tag
+    docker tag ghcr.io/opera-adt/dist-s1:$tag opera/dist-s1:$tag
+    docker rmi ghcr.io/opera-adt/dist-s1:$tag
 
 # Preparing the test data
 
@@ -43,7 +43,8 @@ First we must extract the provided test data:
 * Create the output directory and ensure it is writable:
 
     `mkdir -p <DIST_S1_DIR>/output_dir`
-    chmod ga+w <DIST_S1_DIR>/output_dir 
+
+    `chmod ga+w <DIST_S1_DIR>/output_dir`
 
 * Create the runconfig directory:
 
@@ -52,7 +53,8 @@ First we must extract the provided test data:
 * Create the scratch directory and ensure it is writable:
 
     `mkdir -p <DIST_S1_DIR>/scratch_dir`
-    chmod ga+w <DIST_S1_DIR>/scratch_dir
+
+    `chmod ga+w <DIST_S1_DIR>/scratch_dir`
 
 Move the golden dataset runconfig to the runconfig directory:
 
