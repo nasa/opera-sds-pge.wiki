@@ -1,6 +1,6 @@
 This page contains instructions for performing Acceptance Testing for the DIST-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently SAS **v2.0.1**. These instructions assume the user has Docker installed on their local machine.
 
-# Acquiring the DIST-S1 Gamma Docker Image
+# Acquiring the DIST-S1 CalVal Docker Image
 
 ## For testing delivered images
 
