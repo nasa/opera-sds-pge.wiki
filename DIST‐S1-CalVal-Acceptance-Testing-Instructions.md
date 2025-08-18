@@ -35,9 +35,6 @@ First we must extract the provided test data:
     unzip test_data.zip
 
 
-# PAGE IS WIP BELOW HERE
-
-
 * Create the output directory and ensure it is writable:
 
     `mkdir -p <DIST_S1_DIR>/output_dir`
@@ -58,32 +55,30 @@ Move the golden dataset runconfig to the runconfig directory:
 
     mv <DIST_S1_DIR>/test_data/cropped/sample_runconfig_10SGD_cropped.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
 
-You will then need to edit `<DIST_S1_DIR>/runconfig_dir/run_config.yml`
-- For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, and `post_rtc_crosspol`), replace `test_data/cropped/` with `/home/ops/input_dir/` (vim command: `:%s/test_data\/cropped\//\/home\/ops\/input_dir\//g`)
+You will then need to edit `<DIST_S1_DIR>/runconfig_dir/runconfig.yaml`
+- For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, `post_rtc_crosspol`, `prior_dist_s1_product` and `water_mask_path`), prepend with `/home/ops/input_dir/` 
+  - Most can be set with vim command: `:%s/out_1\//\/home\/ops\/input_dir\/out_1\//g`
 - Replace `dst_dir` path with `/home/ops/scratch_dir`
 - Replace `product_dst_dir` path with `/home/ops/output_dir`
-- Add the following key/value pairs into the runconfig:
-  - `runconfig.device`: `cpu`
-  - `runconfig.n_workers_for_despeckling`: `4`
-  - `runconfig.confirmation_strategy`: `use_prev_product`
-
+- Replace `input_data_dir` path with `/home/ops/input_dir/out_1`
+- Replace `algo_config_path` path with `/home/ops/runconfig_dir/algorithm_parameters.yaml`
 # Executing the DIST-S1 container on the sample test data
 
 Change directory into the `<DIST_S1_DIR>` directory.  
 
     cd <DIST_S1_DIR>/
 
-We're now ready to execute the DIST-S1 Gamma delivery. Run the following the command to kick off execution with the test assets and copy the output products to the mounted `output_dir` volume:
+We're now ready to execute the DIST-S1 CalVal delivery. Run the following the command to kick off execution with the test assets and copy the output products to the mounted `output_dir` volume:
 
 **NOTE**: Docker requires absolute paths for volume arguments, so assuming you are running from within `<DIST_S1_DIR>`, the `$(pwd)` command can be utilized as a shortcut.
 
     docker run --rm -i --tty -u $(id -u):$(id -g) \
-      -v $(pwd)/test_data/cropped:/home/ops/input_dir \
+      -v $(pwd)/test_data:/home/ops/input_dir \
       -v $(pwd)/runconfig_dir:/home/ops/runconfig_dir \
       -v $(pwd)/output_dir:/home/ops/output_dir \
       -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
       --entrypoint /opt/conda/envs/dist-s1-env/bin/dist-s1 \
-      opera/dist-s1:$tag run_sas --runconfig_yml_path /home/ops/runconfig_dir/runconfig.yaml
+      opera/dist-s1:$tag run_sas --run_config_path /home/ops/runconfig_dir/runconfig.yaml
 
 You should see many progress bars filling your screen before the container exits.
 
@@ -92,25 +87,28 @@ An output product of ten GeoTIFFs and one PNG browse image should be created in 
 ```
 $ tree output_dir/
 output_dir/
-└── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-DIST-CONF.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-DIST-COUNT.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-DIST-DATE.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-DIST-DUR.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-DIST-LAST-DATE.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-DIST-PERC.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-DIST-STATUS-ACQ.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-DIST-STATUS.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-METRIC-MAX.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1_GEN-METRIC.tif
-    └── OPERA_L3_DIST-ALERT-S1_T10SGD_20250102T015857Z_20250612T165547Z_S1_30_v0.1.png
+└── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-CONF.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-COUNT.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-DATE.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-DUR.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-LAST-DATE.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-PERC.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-STATUS-ACQ.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-STATUS.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-METRIC-MAX.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-METRIC.tif
+    └── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1.png
 
 1 directory, 11 files
 ```
 
-**NOTE**: The `20250612T165547Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file names should match.
+**NOTE**: The `20250818T184725Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file names should match.
 
 For this Acceptance Test, ensure the same set of expected files has been created on the local machine.
+
+
+# PAGE IS WIP BELOW HERE
 
 # Comparing SAS output to golden dataset
 
