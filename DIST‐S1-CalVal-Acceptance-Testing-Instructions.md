@@ -114,13 +114,13 @@ For this Acceptance Test, ensure the same set of expected files has been created
 
 First get the output and golden product names (for ease)
 
-    GOLDEN_PRODUCT=$(find test_data/golden_datasets/10SGD/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
+    GOLDEN_PRODUCT=$(find test_data/golden_dataset/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
     OUTPUT_PRODUCT=$(find output_dir/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
 
 The comparison between DIST-S1 products is provided in the SAS Python module. Mount the products into a new, interactive container started to a python interpreter in the DIST conda environment.
 
     docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
-      -v $(pwd)/test_data/golden_datasets/10SGD:/home/ops/golden_product \
+      -v $(pwd)/test_data/golden_dataset/:/home/ops/golden_product \
       -v $(pwd)/output_dir:/home/ops/test_product \
       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
       opera/dist-s1:$tag 
@@ -129,13 +129,13 @@ Copy the following script into it:
 
 ```python
 import os
-from dist_s1.data_models.output_models import ProductDirectoryData
+from dist_s1.data_models.output_models import DistS1ProductDirectory
 
 golden_product_name = os.environ['GOLDEN_PRODUCT']
 test_product_name = os.environ['OUTPUT_PRODUCT']
 
-golden_product = ProductDirectoryData.from_product_path(f'/home/ops/golden_product/{golden_product_name}')
-test_product = ProductDirectoryData.from_product_path(f'/home/ops/test_product/{test_product_name}')
+golden_product = DistS1ProductDirectory.from_product_path(f'/home/ops/golden_product/{golden_product_name}')
+test_product = DistS1ProductDirectory.from_product_path(f'/home/ops/test_product/{test_product_name}')
 
 if golden_product == test_product:
     print('Products match')
