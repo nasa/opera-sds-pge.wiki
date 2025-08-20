@@ -1,5 +1,7 @@
 This page contains instructions for performing Acceptance Testing for the DIST-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently SAS **v2.0.1**. These instructions assume the user has Docker installed on their local machine.
 
+**NOTE: For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.**
+
 # Acquiring the DIST-S1 CalVal Docker Image
 
 ## For testing delivered images
@@ -53,7 +55,8 @@ First we must extract the provided test data:
 
 Move the golden dataset runconfig to the runconfig directory:
 
-    mv <DIST_S1_DIR>/test_data/cropped/sample_runconfig_10SGD_cropped.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
+    mv <DIST_S1_DIR>/test_data/runconfig.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
+    mv <DIST_S1_DIR>/test_data/algo_params.yml <DIST_S1_DIR>/runconfig_dir/algorithm_parameters.yaml
 
 You will then need to edit `<DIST_S1_DIR>/runconfig_dir/runconfig.yaml`
 - For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, `post_rtc_crosspol`, `prior_dist_s1_product` and `water_mask_path`), prepend with `/home/ops/input_dir/` 
@@ -87,28 +90,25 @@ An output product of ten GeoTIFFs and one PNG browse image should be created in 
 ```
 $ tree output_dir/
 output_dir/
-└── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-CONF.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-COUNT.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-DATE.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-DUR.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-LAST-DATE.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-PERC.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-STATUS-ACQ.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-DIST-STATUS.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-METRIC-MAX.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1_GEN-METRIC.tif
-    └── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250818T184725Z_S1_30_v0.1.png
+└── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-DIST-CONF.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-DIST-COUNT.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-DIST-DATE.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-DIST-DUR.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-DIST-LAST-DATE.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-DIST-PERC.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-DIST-STATUS-ACQ.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-DIST-STATUS.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-METRIC-MAX.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1_GEN-METRIC.tif
+    └── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20250820T144503Z_S1_30_v0.1.png
 
 1 directory, 11 files
 ```
 
-**NOTE**: The `20250818T184725Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file names should match.
+**NOTE**: The `20250820T144503Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file names should match.
 
 For this Acceptance Test, ensure the same set of expected files has been created on the local machine.
-
-
-# PAGE IS WIP BELOW HERE
 
 # Comparing SAS output to golden dataset
 
@@ -122,56 +122,18 @@ The comparison between DIST-S1 products is provided in the SAS Python module. Mo
     docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
       -v $(pwd)/test_data/golden_dataset/:/home/ops/golden_product \
       -v $(pwd)/output_dir:/home/ops/test_product \
-      -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
-      opera/dist-s1:$tag 
-
-Copy the following script into it:
-
-```python
-import os
-from dist_s1.data_models.output_models import DistS1ProductDirectory
-
-golden_product_name = os.environ['GOLDEN_PRODUCT']
-test_product_name = os.environ['OUTPUT_PRODUCT']
-
-golden_product = DistS1ProductDirectory.from_product_path(f'/home/ops/golden_product/{golden_product_name}')
-test_product = DistS1ProductDirectory.from_product_path(f'/home/ops/test_product/{test_product_name}')
-
-if golden_product == test_product:
-    print('Products match')
-else:
-    print('Products do not match')
-```
+      --entrypoint /opt/conda/envs/dist-s1-env/bin/dist-s1 \
+      opera/dist-s1:$tag check_equality "/home/ops/golden_product/${GOLDEN_PRODUCT}" "/home/ops/test_product/${OUTPUT_PRODUCT}"
 
 If `Products match` is printed, the test has passed.
 
 ## Sample output
 
 ```
-$ docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
->       -v $(pwd)/test_data/golden_datasets/10SGD:/home/ops/golden_product \
->       -v $(pwd)/output_dir:/home/ops/test_product \
->       -e OUTPUT_PRODUCT=$OUTPUT_PRODUCT -e GOLDEN_PRODUCT=$GOLDEN_PRODUCT \
->       opera/dist-s1:$tag
-Python 3.13.3 | packaged by conda-forge | (main, Apr 14 2025, 20:44:03) [GCC 13.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import os
-... from dist_s1.data_models.output_models import ProductDirectoryData
-...
-... golden_product_name = os.environ['GOLDEN_PRODUCT']
-... test_product_name = os.environ['OUTPUT_PRODUCT']
-...
-... golden_product = ProductDirectoryData.from_product_path(f'/home/ops/golden_product/{golden_product_name}')
-... test_product = ProductDirectoryData.from_product_path(f'/home/ops/test_product/{test_product_name}')
-...
-... if golden_product == test_product:
-...     print('Products match')
-... else:
-...     print('Products do not match')
-...
-Products match
->>>
+TBA
 ```
+
+For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.
 
 # Executing the unit test suite within the DIST-S1 container
 
@@ -185,52 +147,5 @@ Below is the current test output:
 
 ````
 $ docker run --rm --entrypoint '/bin/bash' opera/dist-s1:$tag -c -l 'cd dist-s1 && pytest tests'
-============================= test session starts ==============================
-platform linux -- Python 3.13.3, pytest-8.4.0, pluggy-1.6.0
-rootdir: /home/ops/dist-s1
-configfile: pyproject.toml
-plugins: anyio-4.9.0, cov-6.1.1, mock-3.14.1, typeguard-4.4.3
-collected 36 items
-
-tests/test_credentials.py ...                                            [  8%]
-tests/test_main.py ...                                                   [ 16%]
-tests/test_output_models.py .                                            [ 19%]
-tests/test_package.py .                                                  [ 22%]
-tests/test_proc.py ..........                                            [ 50%]
-tests/test_runconfig_model.py .                                          [ 52%]
-tests/test_water_mask.py ....                                            [ 63%]
-tests/test_workflows.py .............                                    [100%]
-
-=============================== warnings summary ===============================
-../../../opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/botocore/utils.py:679
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/botocore/utils.py:679: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-    current_time = datetime.datetime.utcnow()
-
-tests/test_main.py::test_dist_s1_sas_main
-tests/test_workflows.py::test_dist_s1_sas_workflow
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/dist_s1/processing.py:217: RuntimeWarning: All-NaN slice encountered
-    np.nanmax(np.stack([mdist_copol, mdist_crosspol], axis=0), axis=0)
-
-tests/test_main.py::test_dist_s1_sas_main
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/dist_s1/processing.py:152: RuntimeWarning: All-NaN slice encountered
-    X_dist_min = np.nanmin(disturbance_stack, axis=0)
-
-tests/test_output_models.py::test_product_directory_data_from_product_path
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/dist_s1/data_models/output_models.py:321: UserWarning: Layer GEN-DIST-STATUS arrays do not match
-    warn(f'Layer {layer} arrays do not match', UserWarning)
-
-tests/test_runconfig_model.py::test_input_data_model_from_cropped_dataset
-  /home/ops/dist-s1/tests/test_runconfig_model.py:101: FutureWarning: The behavior of DatetimeProperties.to_pydatetime is deprecated, in a future version this will return a Series containing python datetime objects instead of an ndarray. To retain the old behavior, call `np.array` on the result
-    pre_acq_dts = np.array(df[ind_pre & ind_burst].acq_dt.dt.to_pydatetime())
-
-tests/test_runconfig_model.py::test_input_data_model_from_cropped_dataset
-  /home/ops/dist-s1/tests/test_runconfig_model.py:102: FutureWarning: The behavior of DatetimeProperties.to_pydatetime is deprecated, in a future version this will return a Series containing python datetime objects instead of an ndarray. To retain the old behavior, call `np.array` on the result
-    post_acq_dts = np.array(df[ind_post & ind_burst].acq_dt.dt.to_pydatetime())
-
-tests/test_water_mask.py::test_antimeridian_water_mask
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/dem_stitcher/rio_window.py:144: RuntimeWarning: Requesting extent beyond raster bounds of [-181.2105, 61.84075, -178.48, 63.36825]. Shrinking bounds in raster crs to (-178.78238793370625, 62.08806168410328, -178.48, 63.12101618031541).
-    warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 36 passed, 8 warnings in 284.37s (0:04:44) ==================
+TBA
 ````
