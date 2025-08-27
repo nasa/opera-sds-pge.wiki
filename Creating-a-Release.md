@@ -12,11 +12,11 @@ Next, checkout the "primary" release branch for the PGE(s) to be released. The b
     git rebase main  # Sync the primary release branch with main, if necessary
 
 From here, you can create a new branch off of the primary release branch, which is where all following updates should occur.
-Create and checkout a new branch named `release/<semantic version num>`, in this example we'll be using `release/1.0.0-rc.5.0` branch. `<semantic version num>` should follow proper semantic versioning rules (see [here](https://semver.org/)). 
+Create and checkout a new branch named `release/<pge name>/<semantic version num>`, in this example we'll be using `release/dswx-hls/1.0.0-rc.5.0` branch. `<semantic version num>` should follow proper semantic versioning rules (see [here](https://semver.org/)). 
 
-    git checkout -b release/1.0.0-rc.5.0
+    git checkout -b release/dswx-hls/1.0.0-rc.5.0
 
-Note that the branch **must** start with `release/` in order for the CI/CD system to pick up the branch and prepare the delivery.
+Note that the branch **must** start with `release/<pge name>/` in order for the CI/CD system to pick up the branch and prepare the delivery.
 
 ## Preparing the Release Branch
 At this point, the any modifications needed to tailor the release branch prior to deployment should be made. 
@@ -77,7 +77,7 @@ Once all updates have been made, commit the changes with a message summarizing t
 
 Once all required updates have been made to the release branch, push the branch to `origin`:
 
-    git push --set-upstream origin release/1.0.0-rc.5.0
+    git push --set-upstream origin release/dswx-hls/1.0.0-rc.5.0
 
 Once the branch is pushed to `origin`, the CI system should detect the new release branch and create a build-test-deploy pipeline for it within an hour. Instructions to actually invoke the pipeline follow.
 
@@ -95,7 +95,7 @@ From here you should see a list of the available release branches found in the l
 
 **NOTE**: Occasionally the repository scan can get hung up due to throttling on the number of API requests Jenkins is allowed to make on the github repository. When this occurs, it can sometimes take up to ~45 minutes before Jenkins is allowed to scan again.
 
-Once you've selected the pipeline for the appropriate release branch (1.0.0-rc.5.0 in this example), the next step is click the **Build Now** option from the left-hand menu to initialize the pipeline.
+Once you've selected the pipeline for the appropriate release branch (dswx-hls/1.0.0-rc.5.0 in this example), the next step is click the **Build Now** option from the left-hand menu to initialize the pipeline.
 
 <img width="1081" alt="Screen Shot 2022-10-18 at 2 21 26 PM" src="https://user-images.githubusercontent.com/72415379/196548369-017c0c26-125c-4bdd-a8cd-b862f92cd258.png">
 
@@ -128,6 +128,11 @@ With the release branch and its changed merged back into `main`, we can now crea
 
     git tag 1.0.0-rc.5.0
     git push origin refs/tags/1.0.0-rc.5.0
+
+If the tag already exists, deconflict it by appending the PGE name. For example:
+
+    git tag 1.0.0-rc.5.0-clsc-s1
+    git push origin refs/tags/1.0.0-rc.5.0-clsc-s1
 
 The tag must be pushed to `origin` in order to accomplish the next step.
 
