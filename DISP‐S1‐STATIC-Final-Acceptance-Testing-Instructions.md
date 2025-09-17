@@ -161,7 +161,7 @@ For example, if the SAS was run using the example command above and the result i
 
     docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work \
         opera/disp-s1:0.5.10 \
-        disp-s1 validate-static-layers golden_output/ output/
+        disp-s1 validate-static-layers golden_output/ output_dir/
 
 Sample output from comparison for current delivery: 
 
