@@ -1,4 +1,4 @@
-This page contains instructions for performing Acceptance Testing for the DISP-S1-STATIC Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently delivery **v6.10**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DISP-S1-STATIC Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.10**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
 
 **NOTE: For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.**
 
