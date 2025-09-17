@@ -16,7 +16,7 @@ The associated runconfig can be found on GitHub:
 
     curl 'https://raw.githubusercontent.com/nasa/opera-sds-pge/3d681d3c01dc8ab3db0853139183fb0c538acf1d/.ci/scripts/disp_s1/opera_pge_disp_s1_static_r6.6_calval_runconfig.yaml' -o runconfig_static.yaml
 
-**NOTE this runconfig is for the PGE. The SAS section (`RunConfig.Groups.SAS`) will need to be isolated```
+**NOTE this runconfig is for the PGE. The SAS section (`RunConfig.Groups.SAS`) will need to be isolated**
 
 Documentation for the current delivery is at `general/gov/nasa/jpl/opera/adt/disp_s1/r6.6/final/documents/`.
 
