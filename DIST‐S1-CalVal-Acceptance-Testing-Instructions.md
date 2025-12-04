@@ -1,4 +1,4 @@
-This page contains instructions for performing Acceptance Testing for the DIST-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently SAS **v2.0.7**. These instructions assume the user has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DIST-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently SAS **v2.0.8**. These instructions assume the user has Docker installed on their local machine.
 
 **NOTE: For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.**
 
@@ -9,23 +9,23 @@ This page contains instructions for performing Acceptance Testing for the DIST-S
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
 Once you have access, the container tarball delivery is available under
-`general/gov/nasa/jpl/opera/adt/dist_s1/r4.3/calval/dockerimg_dist_s1_calval_2.0.7.tar.gz` and sample data is available under `general/gov/nasa/jpl/opera/adt/dist_s1/r4.3/calval/testdata_dist_s1_calval_2.0.7.zip`
+`general/gov/nasa/jpl/opera/adt/dist_s1/r4.4/calval/dockerimg_dist_s1_calval_2.0.8.tar.gz` and sample data is available under `general/gov/nasa/jpl/opera/adt/dist_s1/r4.4/calval/testdata_dist_s1_calval_2.0.8.zip`
 
 ### Loading the image into Docker
 
 The first step in running the DIST-S1 image is to load it into Docker via the following command:
 
-    docker load -i dockerimg_dist_s1_calval_2.0.7.tar.gz
-    rm dockerimg_dist_s1_calval_2.0.7.tar.gz
+    docker load -i dockerimg_dist_s1_calval_2.0.8.tar.gz
+    rm dockerimg_dist_s1_calval_2.0.8.tar.gz
 
-Note: For the `2.0.7` delivery, the image is improperly tagged as `ghcr.io/opera-adt/dist-s1:latest`. Retag it with:
+Note: For the `2.0.8` delivery, the image is improperly tagged as `ghcr.io/opera-adt/dist-s1:latest`. Retag it with:
 
-    docker tag ghcr.io/opera-adt/dist-s1:latest opera/dist-s1:calval_2.0.7
+    docker tag ghcr.io/opera-adt/dist-s1:latest opera/dist-s1:calval_2.0.8
     docker rmi ghcr.io/opera-adt/dist-s1:latest
 
-This should add the Docker image to your local repository with the name `opera/dist-s1` and the tag `calval_2.0.7`. 
+This should add the Docker image to your local repository with the name `opera/dist-s1` and the tag `calval_2.0.8`. 
 
-    tag="calval_2.0.7"
+    tag="calval_2.0.8"
 
 ## For testing iterated images
 
@@ -40,7 +40,7 @@ When errors are found, ADT will push test images to GHCR that we can then quickl
 
 First we must extract the provided test data:
 
-    unzip testdata_dist_s1_calval_2.0.7.zip
+    unzip testdata_dist_s1_calval_2.0.8.zip
 
 
 * Create the output directory and ensure it is writable:
@@ -61,8 +61,8 @@ First we must extract the provided test data:
 
 Move the golden dataset runconfig & algorithm parameters files to the runconfig directory:
 
-    mv <DIST_S1_DIR>/testdata_dist_s1_calval_2.0.7/runconfig.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
-    mv <DIST_S1_DIR>/testdata_dist_s1_calval_2.0.7/algo_params.yml <DIST_S1_DIR>/runconfig_dir/algorithm_parameters.yaml
+    mv <DIST_S1_DIR>/testdata_dist_s1_calval_2.0.8/runconfig.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
+    mv <DIST_S1_DIR>/testdata_dist_s1_calval_2.0.8/algo_params.yml <DIST_S1_DIR>/runconfig_dir/algorithm_parameters.yaml
 
 You will then need to edit `<DIST_S1_DIR>/runconfig_dir/runconfig.yaml`
 - For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, `post_rtc_crosspol`, `prior_dist_s1_product` and `water_mask_path`), prepend with `/home/ops/input_dir/` 
@@ -84,7 +84,7 @@ We're now ready to execute the DIST-S1 CalVal delivery. Run the following the co
 **NOTE**: Before you run: ensure you're running on an AMD-family instance type
 
     docker run --rm -i --tty -u $(id -u):$(id -g) \
-      -v $(pwd)/testdata_dist_s1_calval_2.0.7:/home/ops/input_dir \
+      -v $(pwd)/testdata_dist_s1_calval_2.0.8:/home/ops/input_dir \
       -v $(pwd)/runconfig_dir:/home/ops/runconfig_dir \
       -v $(pwd)/output_dir:/home/ops/output_dir \
       -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
@@ -98,23 +98,23 @@ An output product of ten GeoTIFFs and one PNG browse image should be created in 
 ```
 $ tree output_dir/
 output_dir/
-└── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-DIST-CONF.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-DIST-COUNT.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-DIST-DATE.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-DIST-DUR.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-DIST-LAST-DATE.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-DIST-PERC.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-DIST-STATUS-ACQ.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-DIST-STATUS.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-METRIC-MAX.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1_GEN-METRIC.tif
-    └── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251029T144727Z_S1A_30_v0.1.png
+└── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-CONF.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-COUNT.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-DATE.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-DUR.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-LAST-DATE.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-PERC.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-STATUS-ACQ.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-STATUS.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-METRIC-MAX.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-METRIC.tif
+    └── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1.png
 
 1 directory, 11 files
 ```
 
-**NOTE**: The `20251029T144727Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file names should match.
+**NOTE**: The `20251204T223854Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file names should match.
 
 For this Acceptance Test, ensure the same set of expected files has been created on the local machine.
 
@@ -122,13 +122,13 @@ For this Acceptance Test, ensure the same set of expected files has been created
 
 First get the output and golden product names (for ease)
 
-    GOLDEN_PRODUCT=$(find testdata_dist_s1_calval_2.0.7/golden_dataset/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
+    GOLDEN_PRODUCT=$(find testdata_dist_s1_calval_2.0.8/golden_dataset/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
     OUTPUT_PRODUCT=$(find output_dir/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
 
 The comparison between DIST-S1 products is provided in the SAS Python module. Mount the products into a new, interactive container started to a python interpreter in the DIST conda environment.
 
     docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
-      -v $(pwd)/testdata_dist_s1_calval_2.0.7/golden_dataset/:/home/ops/golden_product \
+      -v $(pwd)/testdata_dist_s1_calval_2.0.8/golden_dataset/:/home/ops/golden_product \
       -v $(pwd)/output_dir:/home/ops/test_product \
       --entrypoint /opt/conda/envs/dist-s1-env/bin/dist-s1 \
       opera/dist-s1:$tag check_equality "/home/ops/golden_product/${GOLDEN_PRODUCT}" "/home/ops/test_product/${OUTPUT_PRODUCT}"
@@ -139,7 +139,7 @@ If `Products are equal` is printed, the test has passed.
 
 ```
 $ docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
->       -v $(pwd)/testdata_dist_s1_calval_2.0.7/golden_dataset/:/home/ops/golden_product \
+>       -v $(pwd)/testdata_dist_s1_calval_2.0.8/golden_dataset/:/home/ops/golden_product \
 >       -v $(pwd)/output_dir:/home/ops/test_product \
 >       --entrypoint /opt/conda/envs/dist-s1-env/bin/dist-s1 \
 >       opera/dist-s1:$tag check_equality "/home/ops/golden_product/${GOLDEN_PRODUCT}" "/home/ops/test_product/${OUTPUT_PRODUCT}"
@@ -157,23 +157,23 @@ To ensure the `dist-s1` container is executing as expected, we can also run its 
 Below is the current test output: 
 
 ````
-$ docker run --rm --entrypoint '/bin/bash' opera/dist-s1:$tag -c -l 'cd dist-s1 && pytest tests'
+$ $ docker run --rm --entrypoint '/bin/bash' opera/dist-s1:$tag -c -l 'cd dist-s1 && pytest tests'
 ============================= test session starts ==============================
-platform linux -- Python 3.13.9, pytest-8.4.2, pluggy-1.6.0
+platform linux -- Python 3.13.10, pytest-9.0.1, pluggy-1.6.0
 rootdir: /home/ops/dist-s1
 configfile: pyproject.toml
-plugins: anyio-4.11.0, cov-7.0.0, mock-3.15.1, typeguard-4.4.4
-collected 48 items
+plugins: anyio-4.12.0, cov-7.0.0, mock-3.15.1, typeguard-4.4.4
+collected 52 items
 
-tests/test_aws.py .                                                      [  2%]
-tests/test_confirmation.py .                                             [  4%]
-tests/test_constants.py .                                                [  6%]
-tests/test_credentials.py ...                                            [ 12%]
-tests/test_lib_packaging.py .                                            [ 14%]
-tests/test_main.py ......                                                [ 27%]
-tests/test_output_models.py ..                                           [ 31%]
-tests/test_runconfig_model.py ..................                         [ 68%]
-tests/test_water_mask.py ....                                            [ 77%]
+tests/test_aws.py .                                                      [  1%]
+tests/test_confirmation.py .                                             [  3%]
+tests/test_constants.py .                                                [  5%]
+tests/test_credentials.py ...                                            [ 11%]
+tests/test_lib_packaging.py .                                            [ 13%]
+tests/test_main.py ..........                                            [ 32%]
+tests/test_output_models.py ..                                           [ 36%]
+tests/test_runconfig_model.py ..................                         [ 71%]
+tests/test_water_mask.py ....                                            [ 78%]
 tests/test_workflows.py ...........                                      [100%]
 
 =============================== warnings summary ===============================
@@ -217,5 +217,5 @@ tests/test_runconfig_model.py::test_input_data_model_from_cropped_dataset
     post_acq_dts = np.array(df[ind_post & ind_burst].acq_dt.dt.to_pydatetime())
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================= 48 passed, 12 warnings in 153.25s (0:02:33) ==================
+================= 52 passed, 12 warnings in 175.92s (0:02:55) ==================
 ````
