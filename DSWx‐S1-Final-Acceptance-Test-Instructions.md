@@ -106,20 +106,17 @@ The QA output should look similar to the following, but for each pair of output 
     [OK]Comparing metadata
     ...
 
-# Known Issues with this version
-
-This acceptance test must be run on an Intel family instance, such as c6i.2xlarge. If an AMD family instance is utilized, the output products are not expected to match correctly with the set of expected products.
-
-Currently failing comparison:
+Full sample output:
 
 <details>
 
 ```
+$ python3 diff_dswx_files.py expected_output/ output_dir/  2>&1 | tee dswx_comparsion_results_amd.log
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Water classification (WTR)"
@@ -130,7 +127,7 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Binary Water classification (BWTR)"
@@ -141,7 +138,7 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Confidence values (CONF)"
@@ -152,7 +149,7 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Diagnostic layer (DIAG)"
@@ -161,15 +158,12 @@ Comparing DSWx bands...
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "1" in position (x: 2789, y: 366) whereas input 2 has value "3" in the same position.
+[OK]     Band 1 - Water classification (WTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -177,25 +171,21 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "1" in position (x: 2814, y: 432) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "31" in position (x: 2789, y: 366) whereas input 2 has value "35" in the same position.
+[OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -203,53 +193,43 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "14" in position (x: 2469, y: 0) whereas input 2 has value "13" in the same position.
+[OK]     Band 1 - Diagnostic layer (DIAG)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "0" in position (x: 2817, y: 58) whereas input 2 has value "3" in the same position.
+[OK]     Band 1 - Water classification (WTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "0" in position (x: 2817, y: 58) whereas input 2 has value "1" in the same position.
+[OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "0" in position (x: 2802, y: 58) whereas input 2 has value "5" in the same position.
+[OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -257,25 +237,21 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "10" in position (x: 970, y: 0) whereas input 2 has value "9" in the same position.
+[OK]     Band 1 - Diagnostic layer (DIAG)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "1" in position (x: 2777, y: 349) whereas input 2 has value "3" in the same position.
+[OK]     Band 1 - Water classification (WTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -283,11 +259,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "1" in position (x: 495, y: 949) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -295,11 +270,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "6" in position (x: 2642, y: 10) whereas input 2 has value "5" in the same position.
+[OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -307,11 +281,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "24" in position (x: 158, y: 0) whereas input 2 has value "23" in the same position.
+[OK]     Band 1 - Diagnostic layer (DIAG)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -319,11 +292,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "1" in position (x: 14, y: 188) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Water classification (WTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -331,11 +303,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "1" in position (x: 14, y: 188) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -343,11 +314,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "6" in position (x: 837, y: 0) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -355,11 +325,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "72" in position (x: 11, y: 0) whereas input 2 has value "71" in the same position.
+[OK]     Band 1 - Diagnostic layer (DIAG)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -367,11 +336,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "3" in position (x: 2550, y: 969) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Water classification (WTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -379,11 +347,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "1" in position (x: 2550, y: 969) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -391,11 +358,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "6" in position (x: 53, y: 5) whereas input 2 has value "5" in the same position.
+[OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -403,53 +369,43 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "30" in position (x: 32, y: 0) whereas input 2 has value "28" in the same position.
+[OK]     Band 1 - Diagnostic layer (DIAG)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "1" in position (x: 3649, y: 18) whereas input 2 has value "3" in the same position.
+[OK]     Band 1 - Water classification (WTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "0" in position (x: 3575, y: 1015) whereas input 2 has value "1" in the same position.
+[OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "31" in position (x: 3649, y: 18) whereas input 2 has value "35" in the same position.
+[OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -457,11 +413,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "18" in position (x: 611, y: 0) whereas input 2 has value "17" in the same position.
+[OK]     Band 1 - Diagnostic layer (DIAG)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -469,11 +424,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "3" in position (x: 1058, y: 590) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Water classification (WTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -481,11 +435,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "1" in position (x: 1058, y: 590) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -493,67 +446,54 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "5" in position (x: 728, y: 22) whereas input 2 has value "0" in the same position.
+[OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "21" in position (x: 652, y: 101) whereas input 2 has value "22" in the same position.
+[OK]     Band 1 - Diagnostic layer (DIAG)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Water classification (WTR)"
-            * input 1 has value "1" in position (x: 317, y: 18) whereas input 2 has value "3" in the same position.
+[OK]     Band 1 - Water classification (WTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Binary Water classification (BWTR)"
-            * input 1 has value "0" in position (x: 243, y: 1015) whereas input 2 has value "1" in the same position.
+[OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
 /home/rileykk/miniforge/lib/python3.12/site-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
   warnings.warn(
-/data/tmp/tmp.Bjzp4uxipm/dswx_comparison.py:63: RuntimeWarning: overflow encountered in scalar subtract
-  if (abs(image_1[i, j] - image_2[i, j]) >=
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Confidence values (CONF)"
-            * input 1 has value "31" in position (x: 317, y: 18) whereas input 2 has value "35" in the same position.
+[OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -561,11 +501,10 @@ Comparing DSWx bands...
   warnings.warn(
 Comparing files:
     file 1: expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif
-    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+    file 2: output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
-[FAIL]     Band 1 - Diagnostic layer (DIAG)"
-            * input 1 has value "39" in position (x: 464, y: 0) whereas input 2 has value "38" in the same position.
+[OK]     Band 1 - Diagnostic layer (DIAG)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
@@ -574,42 +513,46 @@ sys.argv[1] =  expected_output/
 sys.argv[2] =  output_dir/
 expected_file_count =  36
 output_file_count =  36
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B01_WTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B02_BWTR.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B03_CONF.tif
-python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T192240Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UNA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UPA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UPV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UQA_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T44UQV_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T45UUQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T45UUR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T45UVQ_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B01_WTR.tif output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B02_BWTR.tif output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B03_CONF.tif output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py expected_output/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251206T001549Z_S1A_30_v1.0_B04_DIAG.tif output_dir/OPERA_L3_DSWx-S1_T45UVR_20231213T121156Z_20251208T195945Z_S1A_30_v1.0_B04_DIAG.tif
 ```
 
 </details>
+
+# Known Issues with this version
+
+This acceptance test must be run on an AMD family instance, such as c6a.2xlarge. If an Intel family instance is utilized, the output products are not expected to match correctly with the set of expected products.
