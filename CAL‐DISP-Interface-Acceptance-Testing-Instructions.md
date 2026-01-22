@@ -1,5 +1,7 @@
 This page contains instructions for performing Acceptance Testing for the CAL-DISP Interface delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Interface release, currently **v0.1**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine.
 
+**For the current delivery, either Intel or AMD hardware may be used.**
+
 # Acquiring the CAL-DISP Interface Docker Image
 
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
