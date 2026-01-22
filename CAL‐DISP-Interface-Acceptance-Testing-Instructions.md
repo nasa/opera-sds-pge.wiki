@@ -47,7 +47,7 @@ We're ready to execute the SAS right away:
         --workdir /home/work \
         opera/cal-disp:interface_0.1 cal-disp run delivery_data_cal_disp/configs/runconfig.yaml
 
-The container run time is extremely quick, with the following output:
+The container run time is extremely quick (~30 seconds), with the following output:
 
 ```
 2026-01-22 17:49:30,321 - cal_disp - INFO - Output product: /home/work/delivery_data_cal_disp/output/OPERA_L4_CAL-DISP-S1_IW_F08882_VV_20220111T002651Z_20220722T002657Z_v0.1_20260122T174924Z.nc
