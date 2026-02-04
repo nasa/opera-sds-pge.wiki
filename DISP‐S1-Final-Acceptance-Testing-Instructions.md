@@ -1,4 +1,4 @@
-This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.12**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.11**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
 
 **NOTE: For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.**
 
@@ -56,6 +56,16 @@ This will create the following directories within `<DISP_S1_DIR>`:
 
 Note there no troposphere files or DEM to be used with this release.
 
+**IMPORTANT: For the 6.11 delivery, the delivery data archive contains outdated algorithm parameters and overrides for the historical case. Download the correct versions with the following commands: **
+
+```
+curl -o <DISP_S1_DIR>/config_files/algorithm_parameters_historical_20251202.yaml https://raw.githubusercontent.com/opera-adt/disp-s1/refs/heads/main/configs/algorithm_parameters_historical_20251202.yaml
+curl -o <DISP_S1_DIR>/opera-disp-s1-algorithm-parameters-overrides-2025-09-17.json https://raw.githubusercontent.com/opera-adt/disp-s1/refs/heads/main/configs/opera-disp-s1-algorithm-parameters-overrides-2025-09-17.json
+
+rm <DISP_S1_DIR>/config_files/algorithm_parameters_historical_20250701.yaml
+rm <DISP_S1_DIR>/opera-disp-s1-algorithm-parameters-overrides-2025-06-17.json
+```
+
 In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `<DISP_S1_DIR>` directory:
 
  * Create a directory named `runconfig` just under `<DISP_S1_DIR>`, and copy the existing runconfig YAML files into it:
@@ -68,15 +78,21 @@ NOTE:  There will be 2 sets of runconfig files one `historical` and one `forward
 
  * Update the `algorithm_parameters_file` setting in `<DISP_S1_DIR>/runconfig/runconfig_historical.yaml` to point at the version we just copied:
 
-```
+```yaml
      # REQUIRED: Path to file containing SAS algorithm parameters.
      #   Type: string.
-     algorithm_parameters_file: runconfig/algorithm_parameters_historical_20250701.yaml
+     algorithm_parameters_file: runconfig/algorithm_parameters_historical_20251202.yaml
+```
+ * Update the `static_ancillary_file_group.algorithm_parameters_overrides_json` setting in `<DISP_S1_DIR>/runconfig/runconfig_historical.yaml` to point at the version we just downloaded:
+
+```yaml
+static_ancillary_file_group:
+  algorithm_parameters_overrides_json: opera-disp-s1-algorithm-parameters-overrides-2025-09-17.json
 ```
 
  * Update the `algorithm_parameters_file` setting in `<DISP_S1_DIR>/runconfig/runconfig_forward.yaml` to point at the version we just copied:
 
-```
+```yaml
     # REQUIRED: Path to file containing SAS algorithm parameters.
     #   Type: string.
     algorithm_parameters_file: runconfig/algorithm_parameters_forward_20250701.yaml
