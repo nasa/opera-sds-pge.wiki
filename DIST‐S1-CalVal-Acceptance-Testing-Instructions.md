@@ -1,4 +1,4 @@
-This page contains instructions for performing Acceptance Testing for the DIST-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently SAS **v2.0.8**. These instructions assume the user has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DIST-S1 CalVal delivery from the OPERA-ADT team. These instructions pertain to the latest version of the CalVal release, currently SAS **v2.0.11**. These instructions assume the user has Docker installed on their local machine.
 
 **NOTE: For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.**
 
@@ -9,23 +9,23 @@ This page contains instructions for performing Acceptance Testing for the DIST-S
 The image is currently hosted on JPL FN-Artifactory, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
 Once you have access, the container tarball delivery is available under
-`general/gov/nasa/jpl/opera/adt/dist_s1/r4.4/calval/dockerimg_dist_s1_calval_2.0.8.tar.gz` and sample data is available under `general/gov/nasa/jpl/opera/adt/dist_s1/r4.4/calval/testdata_dist_s1_calval_2.0.8.zip`
+`general/gov/nasa/jpl/opera/adt/dist_s1/r4.7/calval/dockerimg_dist_s1_calval_2.0.11.tar.gz` and sample data is available under `general/gov/nasa/jpl/opera/adt/dist_s1/r4.7/calval/testdata_dist_s1_calval_2.0.11.zip`
 
 ### Loading the image into Docker
 
 The first step in running the DIST-S1 image is to load it into Docker via the following command:
 
-    docker load -i dockerimg_dist_s1_calval_2.0.8.tar.gz
-    rm dockerimg_dist_s1_calval_2.0.8.tar.gz
+    docker load -i dockerimg_dist_s1_calval_2.0.11.tar.gz
+    rm dockerimg_dist_s1_calval_2.0.11.tar.gz
 
 Note: For the `2.0.8` delivery, the image is improperly tagged as `ghcr.io/opera-adt/dist-s1:latest`. Retag it with:
 
-    docker tag ghcr.io/opera-adt/dist-s1:latest opera/dist-s1:calval_2.0.8
+    docker tag ghcr.io/opera-adt/dist-s1:latest opera/dist-s1:calval_2.0.11
     docker rmi ghcr.io/opera-adt/dist-s1:latest
 
-This should add the Docker image to your local repository with the name `opera/dist-s1` and the tag `calval_2.0.8`. 
+This should add the Docker image to your local repository with the name `opera/dist-s1` and the tag `calval_2.0.11`. 
 
-    tag="calval_2.0.8"
+    tag="calval_2.0.11"
 
 ## For testing iterated images
 
@@ -40,7 +40,24 @@ When errors are found, ADT will push test images to GHCR that we can then quickl
 
 First we must extract the provided test data:
 
-    unzip testdata_dist_s1_calval_2.0.8.zip
+    unzip testdata_dist_s1_calval_2.0.11.zip
+
+**NOTE: The current test data delivery has a slight bug wherein each file exists inside a directory of the same name (eg, example.tif/example.tif). The following script should correct it**
+
+```python
+import os
+import shutil
+
+for root, dirs, files in os.walk('testdata_dist_s1_calval_2.0.11'):
+    for file in files:
+            src = os.path.join(root, file)
+            dst = os.path.join(os.path.dirname(root), file)
+            tmp = os.path.join(os.path.dirname(root), 'temp')
+            shutil.move(src, tmp)
+            os.rmdir(dst)
+            shutil.move(tmp, dst)
+
+```
 
 
 * Create the output directory and ensure it is writable:
@@ -61,8 +78,8 @@ First we must extract the provided test data:
 
 Move the golden dataset runconfig & algorithm parameters files to the runconfig directory:
 
-    mv <DIST_S1_DIR>/testdata_dist_s1_calval_2.0.8/runconfig.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
-    mv <DIST_S1_DIR>/testdata_dist_s1_calval_2.0.8/algo_params.yml <DIST_S1_DIR>/runconfig_dir/algorithm_parameters.yaml
+    mv <DIST_S1_DIR>/testdata_dist_s1_calval_2.0.11/runconfig.yml <DIST_S1_DIR>/runconfig_dir/runconfig.yaml
+    mv <DIST_S1_DIR>/testdata_dist_s1_calval_2.0.11/algo_params.yml <DIST_S1_DIR>/runconfig_dir/algorithm_parameters.yaml
 
 You will then need to edit `<DIST_S1_DIR>/runconfig_dir/runconfig.yaml`
 - For all input paths (`pre_rtc_copol`, `pre_rtc_crosspol`, `post_rtc_copol`, `post_rtc_crosspol`, `prior_dist_s1_product` and `water_mask_path`), prepend with `/home/ops/input_dir/` 
@@ -84,7 +101,7 @@ We're now ready to execute the DIST-S1 CalVal delivery. Run the following the co
 **NOTE**: Before you run: ensure you're running on an AMD-family instance type
 
     docker run --rm -i --tty -u $(id -u):$(id -g) \
-      -v $(pwd)/testdata_dist_s1_calval_2.0.8:/home/ops/input_dir \
+      -v $(pwd)/testdata_dist_s1_calval_2.0.11:/home/ops/input_dir \
       -v $(pwd)/runconfig_dir:/home/ops/runconfig_dir \
       -v $(pwd)/output_dir:/home/ops/output_dir \
       -v $(pwd)/scratch_dir:/home/ops/scratch_dir \
