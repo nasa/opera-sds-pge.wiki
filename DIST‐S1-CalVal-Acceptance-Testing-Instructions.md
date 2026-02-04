@@ -41,24 +41,25 @@ When errors are found, ADT will push test images to GHCR that we can then quickl
 First we must extract the provided test data:
 
     unzip testdata_dist_s1_calval_2.0.11.zip
+    rm testdata_dist_s1_calval_2.0.11.zip
 
-**NOTE: The current test data delivery has a slight bug wherein each file exists inside a directory of the same name (eg, example.tif/example.tif). The following script should correct it**
+**NOTE: The current test data delivery has a slight bug wherein each file exists inside a directory of the same name (eg, example.tif/example.tif). Running the following script in an interactive Python shell should correct it**
 
 ```python
 import os
+from os.path import dirname, join
 import shutil
 
 for root, dirs, files in os.walk('testdata_dist_s1_calval_2.0.11'):
     for file in files:
-            src = os.path.join(root, file)
-            dst = os.path.join(os.path.dirname(root), file)
-            tmp = os.path.join(os.path.dirname(root), 'temp')
+            src = join(root, file)
+            dst = join(dirname(root), file)
+            tmp = join(dirname(root), 'temp')
             shutil.move(src, tmp)
             os.rmdir(dst)
             shutil.move(tmp, dst)
 
 ```
-
 
 * Create the output directory and ensure it is writable:
 
@@ -115,23 +116,23 @@ An output product of ten GeoTIFFs and one PNG browse image should be created in 
 ```
 $ tree output_dir/
 output_dir/
-└── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-CONF.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-COUNT.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-DATE.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-DUR.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-LAST-DATE.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-PERC.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-STATUS-ACQ.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-DIST-STATUS.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-METRIC-MAX.tif
-    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1_GEN-METRIC.tif
-    └── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20251204T223854Z_S1A_30_v0.1.png
+└── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_BROWSE.png
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-DIST-CONF.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-DIST-COUNT.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-DIST-DATE.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-DIST-DUR.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-DIST-LAST-DATE.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-DIST-PERC.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-DIST-STATUS-ACQ.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-DIST-STATUS.tif
+    ├── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-METRIC-MAX.tif
+    └── OPERA_L3_DIST-ALERT-S1_T11SLT_20250121T135246Z_20260204T211029Z_S1A_30_v0.1_GEN-METRIC.tif
 
 1 directory, 11 files
 ```
 
-**NOTE**: The `20251204T223854Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file names should match.
+**NOTE**: The `20260204T211029Z` portion of this sample product name is the production time, and will be different for each execution of the `dist-s1` container. All other portions of the file names should match.
 
 For this Acceptance Test, ensure the same set of expected files has been created on the local machine.
 
@@ -139,13 +140,13 @@ For this Acceptance Test, ensure the same set of expected files has been created
 
 First get the output and golden product names (for ease)
 
-    GOLDEN_PRODUCT=$(find testdata_dist_s1_calval_2.0.8/golden_dataset/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
+    GOLDEN_PRODUCT=$(find testdata_dist_s1_calval_2.0.11/golden_dataset/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
     OUTPUT_PRODUCT=$(find output_dir/ -maxdepth 1 -mindepth 1 -type d -name 'OPERA_L3_DIST-ALERT-S1_*' | rev | cut -d / -f 1 | rev | head -1)
 
 The comparison between DIST-S1 products is provided in the SAS Python module. Mount the products into a new, interactive container started to a python interpreter in the DIST conda environment.
 
     docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
-      -v $(pwd)/testdata_dist_s1_calval_2.0.8/golden_dataset/:/home/ops/golden_product \
+      -v $(pwd)/testdata_dist_s1_calval_2.0.11/golden_dataset/:/home/ops/golden_product \
       -v $(pwd)/output_dir:/home/ops/test_product \
       --entrypoint /opt/conda/envs/dist-s1-env/bin/dist-s1 \
       opera/dist-s1:$tag check_equality "/home/ops/golden_product/${GOLDEN_PRODUCT}" "/home/ops/test_product/${OUTPUT_PRODUCT}"
@@ -156,7 +157,7 @@ If `Products are equal` is printed, the test has passed.
 
 ```
 $ docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
->       -v $(pwd)/testdata_dist_s1_calval_2.0.8/golden_dataset/:/home/ops/golden_product \
+>       -v $(pwd)/testdata_dist_s1_calval_2.0.11/golden_dataset/:/home/ops/golden_product \
 >       -v $(pwd)/output_dir:/home/ops/test_product \
 >       --entrypoint /opt/conda/envs/dist-s1-env/bin/dist-s1 \
 >       opera/dist-s1:$tag check_equality "/home/ops/golden_product/${GOLDEN_PRODUCT}" "/home/ops/test_product/${OUTPUT_PRODUCT}"
@@ -174,12 +175,12 @@ To ensure the `dist-s1` container is executing as expected, we can also run its 
 Below is the current test output: 
 
 ````
-$ $ docker run --rm --entrypoint '/bin/bash' opera/dist-s1:$tag -c -l 'cd dist-s1 && pytest tests'
+$ docker run --rm --entrypoint '/bin/bash' opera/dist-s1:$tag -c -l 'cd dist-s1 && pytest tests'
 ============================= test session starts ==============================
-platform linux -- Python 3.13.10, pytest-9.0.1, pluggy-1.6.0
+platform linux -- Python 3.14.2, pytest-9.0.2, pluggy-1.6.0
 rootdir: /home/ops/dist-s1
 configfile: pyproject.toml
-plugins: anyio-4.12.0, cov-7.0.0, mock-3.15.1, typeguard-4.4.4
+plugins: anyio-4.12.1, cov-7.0.0, mock-3.15.1, typeguard-4.4.4
 collected 52 items
 
 tests/test_aws.py .                                                      [  1%]
@@ -194,45 +195,33 @@ tests/test_water_mask.py ....                                            [ 78%]
 tests/test_workflows.py ...........                                      [100%]
 
 =============================== warnings summary ===============================
-../../../opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/distmetrics/mahalanobis.py:14
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/distmetrics/mahalanobis.py:14: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+../../../opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/backoff/_decorator.py:201
+  /opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/backoff/_decorator.py:201: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(target):
+
+../../../opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/distmetrics/logratio.py:13
+  /opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/distmetrics/logratio.py:13: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
     @model_validator(mode='after')
 
-../../../opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/distmetrics/mahalanobis.py:32
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/distmetrics/mahalanobis.py:32: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
-    @model_validator(mode='after')
-
-../../../opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/distmetrics/logratio.py:13
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/distmetrics/logratio.py:13: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
-    @model_validator(mode='after')
-
-../../../opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/distmetrics/tf_metric.py:19
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/distmetrics/tf_metric.py:19: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+../../../opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/distmetrics/tf_metric.py:19
+  /opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/distmetrics/tf_metric.py:19: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
     @model_validator(mode='after')
 
 tests/test_main.py::test_dist_s1_sas_main
 tests/test_runconfig_model.py::test_validate_max_context_length
 tests/test_runconfig_model.py::test_duplicated_baseline_inputs
 tests/test_workflows.py::test_dist_s1_sas_workflow_no_confirmation[prior-None]
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/dem_stitcher/rio_window.py:144: RuntimeWarning: Requesting extent beyond raster bounds of [-130.0, 30.0, -120.0, 40.0]. Shrinking bounds in raster crs to (-120.828936525537, 34.2068165368965, -120.0, 35.2231329166311).
+  /opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/dem_stitcher/rio_window.py:144: RuntimeWarning: Requesting extent beyond raster bounds of [-130.0, 30.0, -120.0, 40.0]. Shrinking bounds in raster crs to (-120.828936525537, 34.2068165368965, -120.0, 35.2231329166311).
     warn(
 
 tests/test_output_models.py::test_product_directory_data_from_product_path
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/dist_s1/data_models/output_models.py:316: UserWarning: Layer GEN-DIST-STATUS: nodata masks are inconsistent between compared products
+  /opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/dist_s1/data_models/output_models.py:347: UserWarning: Layer GEN-DIST-STATUS: nodata masks are inconsistent between compared products
     warn(f'Layer {layer}: nodata masks are inconsistent between compared products', UserWarning)
 
 tests/test_output_models.py::test_product_directory_data_from_product_path
-  /opt/conda/envs/dist-s1-env/lib/python3.13/site-packages/dist_s1/data_models/output_models.py:401: UserWarning: Layer GEN-DIST-STATUS: Max diff 2.550000e+02 > tolerance 0.000000e+00 with max diff 2.550000e+02, 0.21% pixels mismatched, 99.36% nodata mismatched
+  /opt/conda/envs/dist-s1-env/lib/python3.14/site-packages/dist_s1/data_models/output_models.py:432: UserWarning: Layer GEN-DIST-STATUS: Max diff 2.550000e+02 > tolerance 0.000000e+00 with max diff 2.550000e+02, 0.21% pixels mismatched, 99.35% nodata mismatched
     warn(
 
-tests/test_runconfig_model.py::test_input_data_model_from_cropped_dataset
-  /home/ops/dist-s1/tests/test_runconfig_model.py:117: FutureWarning: The behavior of DatetimeProperties.to_pydatetime is deprecated, in a future version this will return a Series containing python datetime objects instead of an ndarray. To retain the old behavior, call `np.array` on the result
-    pre_acq_dts = np.array(df[ind_pre & ind_burst].acq_dt.dt.to_pydatetime())
-
-tests/test_runconfig_model.py::test_input_data_model_from_cropped_dataset
-  /home/ops/dist-s1/tests/test_runconfig_model.py:118: FutureWarning: The behavior of DatetimeProperties.to_pydatetime is deprecated, in a future version this will return a Series containing python datetime objects instead of an ndarray. To retain the old behavior, call `np.array` on the result
-    post_acq_dts = np.array(df[ind_post & ind_burst].acq_dt.dt.to_pydatetime())
-
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================= 52 passed, 12 warnings in 175.92s (0:02:55) ==================
+================== 52 passed, 9 warnings in 172.25s (0:02:52) ==================
 ````
