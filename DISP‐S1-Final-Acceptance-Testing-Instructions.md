@@ -30,8 +30,8 @@ Once the `delivery_data_small.tar` file is downloaded to your local machine, unp
 
 This will create the following directories within `<DISP_S1_DIR>`:
 * config_files/
-  * algorithm_parameters_historical_20250701.yaml
-  * algorithm_parameters_forward_20250701.yaml
+  * algorithm_parameters_forward_20260205.yaml
+  * algorithm_parameters_historical_20251202.yaml
   * runconfig_historical.yaml
   * runconfig_forward.yaml
 * dynamic_ancillary_files/
@@ -49,22 +49,12 @@ This will create the following directories within `<DISP_S1_DIR>`:
       * compressed_slcs/
 * input_slcs/
     * <expected input .h5 products>
-* opera-disp-s1-algorithm-parameters-overrides-2025-06-17.json
+* opera-disp-s1-algorithm-parameters-overrides-2025-09-17.json
 * static_ancillary_files/
-   * opera-disp-s1-reference-dates-2025-02-13.json
-   * opera-s1-disp-0.9.0-frame-to-burst.json.zip
+   * opera-disp-s1-reference-dates-2026-01-15.json
+   * opera-s1-disp-0.15.0-frame-to-burst.json.zip
 
 Note there no troposphere files or DEM to be used with this release.
-
-**IMPORTANT: For the 6.11 delivery, the delivery data archive contains outdated algorithm parameters and overrides for the historical case. Download the correct versions with the following commands: **
-
-```
-curl -o <DISP_S1_DIR>/config_files/algorithm_parameters_historical_20251202.yaml https://raw.githubusercontent.com/opera-adt/disp-s1/refs/heads/main/configs/algorithm_parameters_historical_20251202.yaml
-curl -o <DISP_S1_DIR>/opera-disp-s1-algorithm-parameters-overrides-2025-09-17.json https://raw.githubusercontent.com/opera-adt/disp-s1/refs/heads/main/configs/opera-disp-s1-algorithm-parameters-overrides-2025-09-17.json
-
-rm <DISP_S1_DIR>/config_files/algorithm_parameters_historical_20250701.yaml
-rm <DISP_S1_DIR>/opera-disp-s1-algorithm-parameters-overrides-2025-06-17.json
-```
 
 In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `<DISP_S1_DIR>` directory:
 
