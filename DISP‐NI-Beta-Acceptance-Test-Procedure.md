@@ -86,12 +86,9 @@ In order to execute the SAS, the input file directory, runconfig and an output l
      algorithm_parameters_file: runconfig/algorithm_parameters_forward.yaml
 ```
 
-# BELOW THIS POINT THE PAGE IS STILL BEING UPDATED
-
-
 # Executing the DISP-NI container on the sample datasets
 
-### Running the Forward case
+## Running the Forward case
 
 Change directory into the `DISP_NI_DIR` directory.  
 
@@ -114,15 +111,21 @@ The docker container will output progress messages as it runs, e.g.:
 [INFO|masking|L341] 2026-03-02T17:09:07+0000: Created /work/scratch/forward/phase_linking/bounds_mask.tif
 ```
 
-Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xxx minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 4 hours 50 minutes.
 
 When the docker run is finished, `scratch/forward/` and `output/forward/` directories will be created.
 
 The output/forward directory will contain the following product files:
 
 ```
-
+output/forward/
+├── [ 216M]  20260107_20260119.nc
+├── [ 986K]  20260107_20260119.short_wavelength_displacement.png
+└── [   54]  compressed_slcs
+    └── [ 6.0G]  compressed_20260119_20251108_20260119.h5
 ```
+
+# BELOW THIS POINT THE PAGE IS STILL BEING UPDATED
 
 ## Running the Historical case
 
