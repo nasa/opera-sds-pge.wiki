@@ -12,23 +12,24 @@ Documentation for the current delivery is at `general/gov/nasa/jpl/opera/adt/dis
 
 Download both images to a location on your local machine. This location will be referred to throughout this instructions as `<DISP_NI_DIR>`
 
-# BELOW THIS POINT THE PAGE IS STILL BEING UPDATED
-
 # Loading the image into Docker
 
 The first step in running the DISP-NI image is to load it into Docker via the following command:
 
-    docker load -i <DISP_NI_DIR>/dockerimg_disp_ni_interface.tar
+    docker load -i <DISP_NI_DIR>/dockerimg_disp_nisar_beta.tar
 
-This should add the Docker image to your local repository with the name `opera/disp-nisar` and the tag `0.1.1`. 
+This should add a Docker image to your local repository with the sha256 checksum `sha256:75b4b6e7cea9acaa42cb8ee153ca06c8793d79fc093cc834e0b2858a0c13a765`. In this delivery, it is untagged, so tag it as `opera/disp-nisar:0.2.0` with
+
+    docker tag 75b4b6e7cea9 opera/disp-nisar:0.2.0
 
 # Preparing the test data
 
 Once the `delivery_data_small.tar` file is downloaded to your local machine, unpack it to `<DISP_NI_DIR>`:
 
     tar -xvf delivery_data_small.tar
-    mv delivery_data_small/* .
-    rm -rf delivery_data_small/ delivery_data_small.tar
+    # Note: for delivery r2 v0.2.0, delivery_data_small.tar is extremely large, 
+    # you may not want to delete it here until the test is complete
+    rm delivery_data_small.tar
 
 This will create the following directories within `<DISP_NI_DIR>`:
 * config_files/
@@ -38,38 +39,55 @@ This will create the following directories within `<DISP_NI_DIR>`:
   * runconfig_historical.yaml
 * dynamic_ancillary_files/
    * gunw_files/
-      * NISAR_L2_PR_GUNW_001_005_A_219_220_4020_SH_*.h5
+      * NISAR_L2_PR_GUNW_*.h5
    * water_binary_mask.tif
    * water_mask.tif
-   * water
+   * water_mask.vrt
 * golden_output/
+   * forward/
+      * 20260107_20260119.nc
+      * 20260107_20260119.short_wavelength_displacement.png
+      * compressed_slcs/
+        * compressed_20260119_20251108_20260119.h5
    * historical/
       * <expected .nc and .png products>
       * compressed_slcs/
-        * compressed_20060630_20060630_20071118.h5
+        * compressed_20260119_20251108_20260119.h5
 * input_slcs/
-    * NISAR_L2_GSLC_NI_F150_*.h5
+    * NISAR_L2_PR_GSLC_*.h5
 * static_ancillary_files/
-   * Frame_to_bounds_DISP-NI_v0.1.json
+   * opera-disp-nisar-algorithm-parameters-overrides.json
    * opera-disp-nisar-reference-dates-dummy.json
+   * opera-nisar-disp-0.1.0-frame-to-bounds.json
 
+** TOO: Is the below note still valid? **
 **Note that even though there are runconfigs for the "forward" case in this delivery, only the "historical" mode is currently supported.**
 
 In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `<DISP_NI_DIR>` directory:
 
- * Create a directory named `runconfig` just under `<DISP_NI_DIR>`, and copy only the "historical" runconfig YAML files into it:
+ * Create a directory named `runconfig` just under `<DISP_NI_DIR>`, and copy only the runconfig YAML files into it:
 
     `mkdir -p <DISP_NI_DIR>/runconfig`
 
-    `cp <DISP_NI_DIR>/config_files/*historical.yaml <DISP_NI_DIR>/runconfig/`
+    `cp <DISP_NI_DIR>/config_files/* <DISP_NI_DIR>/runconfig/`
 
- * Update the `algorithm_parameters_file` setting in `<DISP_NI_DIR>/runconfig/runconfig_historical.yaml` to point at the version we just copied:
+ * Update the `dynamic_ancillary_file_group.algorithm_parameters_file` setting in `<DISP_NI_DIR>/runconfig/runconfig_historical.yaml` to point at the version we just copied:
 
 ```
      # REQUIRED: Path to file containing SAS algorithm parameters.
      #   Type: string.
      algorithm_parameters_file: runconfig/algorithm_parameters_historical.yaml
 ```
+ * Update the `dynamic_ancillary_file_group.algorithm_parameters_file` setting in `<DISP_NI_DIR>/runconfig/runconfig_forward.yaml` to point at the version we just copied:
+
+```
+     # REQUIRED: Path to file containing SAS algorithm parameters.
+     #   Type: string.
+     algorithm_parameters_file: runconfig/algorithm_parameters_forward.yaml
+```
+
+# BELOW THIS POINT THE PAGE IS STILL BEING UPDATED
+
 
 # Executing the DISP-NI container on the sample datasets
 
