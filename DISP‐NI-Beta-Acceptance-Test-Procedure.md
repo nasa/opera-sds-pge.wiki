@@ -91,7 +91,40 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 
 # Executing the DISP-NI container on the sample datasets
 
-### Running the Historical case
+### Running the Forward case
+
+Change directory into the `DISP_NI_DIR` directory.  
+
+    cd <DISP_NI_DIR>/
+
+We're now ready to execute the 'forward' DISP-NI Interface. 
+
+Note: the relative path to the runconfig file must be specified in the docker run command 
+
+    docker run --rm --user $(id -u):$(id -g) \
+       --volume $(pwd):/work \
+       opera/disp-nisar:0.2.0 disp-nisar run runconfig/runconfig_forward.yaml
+
+The docker container will output progress messages as it runs, e.g.:
+
+```
+[INFO|displacement|L117] 2026-03-02T17:06:25+0000: Found SLC files from 1 bursts
+[INFO|wrapped_phase|L103] 2026-03-02T17:06:25+0000: Running wrapped phase estimation in /work/scratch/forward/phase_linking
+[INFO|masking|L317] 2026-03-02T17:08:50+0000: Creating mask for bounds POLYGON ((-153.98542241810978 17.313278360026157, -154.00313734279445 20.3256784222768, -157.2543815521091 20.276802474040757, -157.17950492256563 17.272128348739386, -153.98542241810978 17.313278360026157))
+[INFO|masking|L341] 2026-03-02T17:09:07+0000: Created /work/scratch/forward/phase_linking/bounds_mask.tif
+```
+
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xxx minutes.
+
+When the docker run is finished, `scratch/forward/` and `output/forward/` directories will be created.
+
+The output/forward directory will contain the following product files:
+
+```
+
+```
+
+## Running the Historical case
 
 Change directory into the `DISP_NI_DIR` directory.  
 
