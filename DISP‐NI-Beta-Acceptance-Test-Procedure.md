@@ -136,19 +136,19 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 
     docker run --rm --user $(id -u):$(id -g) \
        --volume $(pwd):/work \
-       opera/disp-nisar:0.1.1 disp-nisar run runconfig/runconfig_historical.yaml
+       opera/disp-nisar:0.2.0 disp-nisar run runconfig/runconfig_historical.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
 ```
-[INFO|wrapped_phase|L63] 2025-03-31T18:44:27+0000: Running wrapped phase estimation in /work/scratch/historical
-[INFO|masking|L229] 2025-03-31T18:44:39+0000: Creating mask for bounds POLYGON ((-117.824535811717 34.2042782747881, -117.824535811717 35.1348562280527, -118.766279082582 35.1348562280527, -118.766279082582 34.2042782747881, -117.824535811717 34.2042782747881))
-[INFO|masking|L252] 2025-03-31T18:44:40+0000: Created /work/scratch/historical/bounds_mask.tif
-[INFO|wrapped_phase|L107] 2025-03-31T18:44:45+0000: Creating persistent scatterer file /work/scratch/historical/PS/ps_pixels.tif
+[INFO|displacement|L117] 2026-03-02T22:00:25+0000: Found SLC files from 1 bursts
+[INFO|wrapped_phase|L103] 2026-03-02T22:00:25+0000: Running wrapped phase estimation in /work/scratch/historical/phase_linking
+[INFO|masking|L317] 2026-03-02T22:02:57+0000: Creating mask for bounds POLYGON ((-153.98542241810978 17.313278360026157, -154.00313734279445 20.3256784222768, -157.2543815521091 20.276802474040757, -157.17950492256563 17.272128348739386, -153.98542241810978 17.313278360026157))
+[INFO|masking|L341] 2026-03-02T22:03:14+0000: Created /work/scratch/historical/phase_linking/bounds_mask.tif
 ```
 ...
 
-Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 20 minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xxx hours xxx minutes.
 
 **NOTE**: Due to the increased memory consumption used by DISP-NI when running in historical mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. **Also note that for the purpose of the Quality Assurance test, an AMD-based instance type should be utilized.**
 
@@ -157,29 +157,7 @@ When the docker run is finished, `scratch/historical/` and `output/historical/` 
 The output/historical directory will contain the following product files:
 
 ```
-output/historical/
-├── 20060630_20060815.nc
-├── 20060630_20060815.short_wavelength_displacement.png
-├── 20060630_20060930.nc
-├── 20060630_20060930.short_wavelength_displacement.png
-├── 20060630_20061115.nc
-├── 20060630_20061115.short_wavelength_displacement.png
-├── 20060630_20061231.nc
-├── 20060630_20061231.short_wavelength_displacement.png
-├── 20060630_20070215.nc
-├── 20060630_20070215.short_wavelength_displacement.png
-├── 20060630_20070518.nc
-├── 20060630_20070518.short_wavelength_displacement.png
-├── 20060630_20070703.nc
-├── 20060630_20070703.short_wavelength_displacement.png
-├── 20060630_20070818.nc
-├── 20060630_20070818.short_wavelength_displacement.png
-├── 20060630_20071003.nc
-├── 20060630_20071003.short_wavelength_displacement.png
-├── 20060630_20071118.nc
-├── 20060630_20071118.short_wavelength_displacement.png
-└── compressed_slcs
-    └── compressed_20060630_20060630_20071118.h5
+
 ```
 
 # Running the Quality Assurance test
