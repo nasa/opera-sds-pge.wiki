@@ -60,9 +60,6 @@ This will create the following directories within `<DISP_NI_DIR>`:
    * opera-disp-nisar-reference-dates-dummy.json
    * opera-nisar-disp-0.1.0-frame-to-bounds.json
 
-** TOO: Is the below note still valid? **
-**Note that even though there are runconfigs for the "forward" case in this delivery, only the "historical" mode is currently supported.**
-
 In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `<DISP_NI_DIR>` directory:
 
  * Create a directory named `runconfig` just under `<DISP_NI_DIR>`, and copy only the runconfig YAML files into it:
