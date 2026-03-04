@@ -6,7 +6,7 @@ This page contains instructions for performing Acceptance Testing for the DISP-N
 
 The image is currently hosted on JPL Artifactory-FN, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_ni/r2/beta/dockerimg_disp_nisar_beta.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_ni/r2/beta/delivery_data_small.tar`. 
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_ni/r2/beta/dockerimg_disp_nisar_beta.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_ni/r2.1/beta/delivery_data_small.tar`. 
 
 Documentation for the current delivery is at `general/gov/nasa/jpl/opera/adt/disp_ni/r2/beta/documents/`.
 
