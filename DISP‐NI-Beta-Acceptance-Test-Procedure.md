@@ -143,7 +143,12 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 The docker container will output progress messages as it runs, e.g.:
 
 ```
-
+Matplotlib created a temporary cache directory at /tmp/matplotlib-a4g41n1m because the default path (/home/mamba/.cache/matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|displacement|L117] 2026-03-05T17:54:27+0000: Found SLC files from 1 bursts
+[INFO|wrapped_phase|L103] 2026-03-05T17:54:27+0000: Running wrapped phase estimation in /work/scratch/historical/phase_linking
+[INFO|masking|L317] 2026-03-05T17:56:57+0000: Creating mask for bounds POLYGON ((-153.98542241810978 17.313278360026157, -154.00313734279445 20.3256784222768, -157.2543815521091 20.276802474040757, -157.17950492256563 17.272128348739386, -153.98542241810978 17.313278360026157))
+[INFO|masking|L341] 2026-03-05T17:57:14+0000: Created /work/scratch/historical/phase_linking/bounds_mask.tif
+[INFO|wrapped_phase|L149] 2026-03-05T17:58:03+0000: Creating persistent scatterer file /work/scratch/historical/phase_linking/PS/ps_pixels.tif
 ```
 
 Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about hh hours mm minutes.
