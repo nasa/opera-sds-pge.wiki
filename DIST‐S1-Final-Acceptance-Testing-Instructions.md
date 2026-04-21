@@ -2,7 +2,7 @@ This page contains instructions for performing Acceptance Testing for the DIST-S
 
 **NOTE: For the current delivery, all checks are expected pass when the AT has been run on an Intel-family instance type.**
 
-# Acquiring the DIST-S1 CalVal Docker Image
+# Acquiring the DIST-S1 Final Docker Image
 
 ## For testing delivered images
 
