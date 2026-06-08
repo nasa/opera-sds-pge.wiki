@@ -1,6 +1,6 @@
 This page contains instructions for performing Acceptance Testing for the CAL-DISP Beta delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Interface release, currently **v0.2**. These instructions assume the user has access to the JPL FN-Artifactory, and has Docker installed on their local machine.
 
-**For the current delivery, either Intel or AMD hardware may be used.**
+**For the current delivery, this procedure was only tested with AMD hardware. Intel may still be usable.**
 
 # Acquiring the CAL-DISP Beta Docker Image
 
