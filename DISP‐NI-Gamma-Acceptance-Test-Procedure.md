@@ -154,8 +154,6 @@ output/forward_optionA/
     └── [ 1.8G]  compressed_20260119_20251108_20260119.h5
 ```
 
-# WIP BEYOND THIS POINT
-
 ### Ionosphere option B
 
 Note: the relative path to the runconfig file must be specified in the docker run command 
@@ -169,21 +167,36 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 The docker container will output progress messages as it runs, e.g.:
 
 ```
-xxx
-[INFO|wrapped_phase|L149] 2026-03-05T15:18:24+0000: Creating persistent scatterer file /work/scratch/forward/phase_linking/PS/ps_pixels.tif
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-ijlvpt7h because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|main|L106] 2026-06-17T20:29:59+0000: Creating GSLC mask from /work/scratch/forward_optionB/gslc/NISAR_L2_PR_GSLC_004_151_A_011_4005_DHDH_A_20251108T155041_20251108T155058_X05009_N_P_J_001.h5
+[INFO|main|L125] 2026-06-17T20:30:03+0000: GSLC mask created at /work/scratch/forward_optionB/gslc_mask.tif in native CRS
+[INFO|main|L144] 2026-06-17T20:30:06+0000: Warping water mask to match GSLC native CRS
+[INFO|main|L158] 2026-06-17T20:30:07+0000: Combining water mask and GSLC mask for unwrapping
+[INFO|_geometry|L166] 2026-06-17T20:30:07+0000: Reading radar grid from /work/scratch/forward_optionB/gslc/NISAR_L2_PR_GSLC_004_151_A_011_4005_DHDH_A_20251108T155041_20251108T155058_X05009_N_P_J_001.h5
+[INFO|_geometry|L178] 2026-06-17T20:30:07+0000: Radar grid CRS: EPSG:32605
+[INFO|_geometry|L179] 2026-06-17T20:30:07+0000: Radar grid x: 52750 – 398250
+[INFO|_geometry|L180] 2026-06-17T20:30:07+0000: Radar grid y: 1911250 – 2250250
+[INFO|_geometry|L191] 2026-06-17T20:30:07+0000: Radar grid WGS84: lon -157.20–-153.97, lat 17.24–20.35
 ```
 
-Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx hours xx minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 2 hours 45 minutes.
 
 **NOTE**: Due to the increased memory consumption used by DISP-NI when running in forward mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. **Also note that for the purpose of the Quality Assurance test, an AMD-based instance type should be utilized.**
 
-When the docker run is finished, `scratch/forward/` and `output/forward/` directories will be created.
+When the docker run is finished, `scratch/forward_optionB/`, `scratch/forward_optionB_freqB/` and `output/forward_optionB/` directories will be created.
 
 The output/forward directory will contain the following product files:
 
 ```
-
+output/forward_optionB/
+├── [  24M]  20260107_20260119.nc
+├── [  32K]  20260107_20260119.short_wavelength_displacement.png
+└── [   54]  compressed_slcs
+    └── [ 1.8G]  compressed_20260119_20251108_20260119.h5
 ```
+
+# WIP BEYOND THIS POINT
 
 ## Running the Historical case
 
