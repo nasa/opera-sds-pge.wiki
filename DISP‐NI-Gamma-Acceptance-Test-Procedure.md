@@ -405,7 +405,203 @@ $ for f in `find golden_output/historical_optionA/ -type f -iname '*.nc' | sed '
 
 ```
 $ for f in `find golden_output/historical_optionB/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical_optionB/$f output/historical_optionB/$f; done
-
+++ find golden_output/historical_optionB/ -type f -iname '*.nc'
+++ sed 's|^.*/||'
++ for f in `find golden_output/historical_optionB/ -type f -iname '*.nc' | sed 's|^.*/||'`
+++ id -u
+++ id -g
+++ pwd
++ docker run --rm --user 77744:1000 --volume /data/tmp/tmp.5wiSmUToFS:/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical_optionB/20251108_20260107.nc output/historical_optionB/20251108_20260107.nc
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-xqg0ge56 because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|validate|L502] 2026-06-18T18:07:45+0000: Comparing HDF5 contents...
+[INFO|validate|L285] 2026-06-18T18:07:45+0000: Checking displacement...
+[INFO|validate|L336] 2026-06-18T18:07:47+0000: Test nan count: 2187536/2187536 (100.000%)
+[INFO|validate|L337] 2026-06-18T18:07:47+0000: Reference nan count: 2187536/2187536 (100.000%)
+Traceback (most recent call last):
+  File "/opt/conda/bin/disp-nisar", line 6, in <module>
+    sys.exit(cli_app())
+             ^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1524, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1445, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1912, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1308, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 877, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/cli/validate.py", line 15, in validate
+    compare(golden, test, data_dset)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 504, in compare
+    compare_groups(hf_g, hf_t)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 82, in compare_groups
+    _validate_displacement(
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 347, in _validate_displacement
+    raise ValidationError(errmsg)
+disp_nisar.validate.ValidationError: displacement dataset '/displacement' failed validation: too many nan values (1.0 > 0.01)
++ for f in `find golden_output/historical_optionB/ -type f -iname '*.nc' | sed 's|^.*/||'`
+++ id -u
+++ id -g
+++ pwd
++ docker run --rm --user 77744:1000 --volume /data/tmp/tmp.5wiSmUToFS:/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical_optionB/20251108_20251226.nc output/historical_optionB/20251108_20251226.nc
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-u5i8213p because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|validate|L502] 2026-06-18T18:07:51+0000: Comparing HDF5 contents...
+[INFO|validate|L285] 2026-06-18T18:07:51+0000: Checking displacement...
+[INFO|validate|L336] 2026-06-18T18:07:53+0000: Test nan count: 2236664/2236664 (100.000%)
+[INFO|validate|L337] 2026-06-18T18:07:53+0000: Reference nan count: 2236664/2236664 (100.000%)
+Traceback (most recent call last):
+  File "/opt/conda/bin/disp-nisar", line 6, in <module>
+    sys.exit(cli_app())
+             ^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1524, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1445, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1912, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1308, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 877, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/cli/validate.py", line 15, in validate
+    compare(golden, test, data_dset)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 504, in compare
+    compare_groups(hf_g, hf_t)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 82, in compare_groups
+    _validate_displacement(
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 347, in _validate_displacement
+    raise ValidationError(errmsg)
+disp_nisar.validate.ValidationError: displacement dataset '/displacement' failed validation: too many nan values (1.0 > 0.01)
++ for f in `find golden_output/historical_optionB/ -type f -iname '*.nc' | sed 's|^.*/||'`
+++ id -u
+++ id -g
+++ pwd
++ docker run --rm --user 77744:1000 --volume /data/tmp/tmp.5wiSmUToFS:/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical_optionB/20251108_20251202.nc output/historical_optionB/20251108_20251202.nc
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-6qb9t88p because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|validate|L502] 2026-06-18T18:07:57+0000: Comparing HDF5 contents...
+[INFO|validate|L285] 2026-06-18T18:07:57+0000: Checking displacement...
+[INFO|validate|L336] 2026-06-18T18:07:59+0000: Test nan count: 2248066/2248066 (100.000%)
+[INFO|validate|L337] 2026-06-18T18:07:59+0000: Reference nan count: 2248066/2248066 (100.000%)
+Traceback (most recent call last):
+  File "/opt/conda/bin/disp-nisar", line 6, in <module>
+    sys.exit(cli_app())
+             ^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1524, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1445, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1912, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1308, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 877, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/cli/validate.py", line 15, in validate
+    compare(golden, test, data_dset)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 504, in compare
+    compare_groups(hf_g, hf_t)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 82, in compare_groups
+    _validate_displacement(
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 347, in _validate_displacement
+    raise ValidationError(errmsg)
+disp_nisar.validate.ValidationError: displacement dataset '/displacement' failed validation: too many nan values (1.0 > 0.01)
++ for f in `find golden_output/historical_optionB/ -type f -iname '*.nc' | sed 's|^.*/||'`
+++ id -u
+++ id -g
+++ pwd
++ docker run --rm --user 77744:1000 --volume /data/tmp/tmp.5wiSmUToFS:/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical_optionB/20251108_20251120.nc output/historical_optionB/20251108_20251120.nc
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-c9gdobsg because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|validate|L502] 2026-06-18T18:08:03+0000: Comparing HDF5 contents...
+[INFO|validate|L285] 2026-06-18T18:08:03+0000: Checking displacement...
+[INFO|validate|L336] 2026-06-18T18:08:05+0000: Test nan count: 2239585/2239585 (100.000%)
+[INFO|validate|L337] 2026-06-18T18:08:05+0000: Reference nan count: 2239585/2239585 (100.000%)
+Traceback (most recent call last):
+  File "/opt/conda/bin/disp-nisar", line 6, in <module>
+    sys.exit(cli_app())
+             ^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1524, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1445, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1912, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1308, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 877, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/cli/validate.py", line 15, in validate
+    compare(golden, test, data_dset)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 504, in compare
+    compare_groups(hf_g, hf_t)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 82, in compare_groups
+    _validate_displacement(
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 347, in _validate_displacement
+    raise ValidationError(errmsg)
+disp_nisar.validate.ValidationError: displacement dataset '/displacement' failed validation: too many nan values (1.0 > 0.01)
++ for f in `find golden_output/historical_optionB/ -type f -iname '*.nc' | sed 's|^.*/||'`
+++ id -u
+++ id -g
+++ pwd
++ docker run --rm --user 77744:1000 --volume /data/tmp/tmp.5wiSmUToFS:/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical_optionB/20251108_20260119.nc output/historical_optionB/20251108_20260119.nc
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-xyjq8x78 because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|validate|L502] 2026-06-18T18:08:08+0000: Comparing HDF5 contents...
+[INFO|validate|L285] 2026-06-18T18:08:09+0000: Checking displacement...
+[INFO|validate|L336] 2026-06-18T18:08:11+0000: Test nan count: 2195905/2195905 (100.000%)
+[INFO|validate|L337] 2026-06-18T18:08:11+0000: Reference nan count: 2195905/2195905 (100.000%)
+Traceback (most recent call last):
+  File "/opt/conda/bin/disp-nisar", line 6, in <module>
+    sys.exit(cli_app())
+             ^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1524, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1445, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1912, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 1308, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/click/core.py", line 877, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/cli/validate.py", line 15, in validate
+    compare(golden, test, data_dset)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 504, in compare
+    compare_groups(hf_g, hf_t)
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 82, in compare_groups
+    _validate_displacement(
+  File "/opt/conda/lib/python3.12/site-packages/disp_nisar/validate.py", line 347, in _validate_displacement
+    raise ValidationError(errmsg)
+disp_nisar.validate.ValidationError: displacement dataset '/displacement' failed validation: too many nan values (1.0 > 0.01)
 ```
 
 </details>
