@@ -253,7 +253,17 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 The docker container will output progress messages as it runs, e.g.:
 
 ```
-
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-2mw17wwg because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|main|L106] 2026-06-18T14:59:43+0000: Creating GSLC mask from /work/scratch/historical_optionB/gslc/NISAR_L2_PR_GSLC_004_151_A_011_4005_DHDH_A_20251108T155041_20251108T155058_X05009_N_P_J_001.h5
+[INFO|main|L125] 2026-06-18T14:59:49+0000: GSLC mask created at /work/scratch/historical_optionB/gslc_mask.tif in native CRS
+[INFO|main|L144] 2026-06-18T14:59:51+0000: Warping water mask to match GSLC native CRS
+[INFO|main|L158] 2026-06-18T14:59:52+0000: Combining water mask and GSLC mask for unwrapping
+[INFO|_geometry|L166] 2026-06-18T14:59:52+0000: Reading radar grid from /work/scratch/historical_optionB/gslc/NISAR_L2_PR_GSLC_004_151_A_011_4005_DHDH_A_20251108T155041_20251108T155058_X05009_N_P_J_001.h5
+[INFO|_geometry|L178] 2026-06-18T14:59:52+0000: Radar grid CRS: EPSG:32605
+[INFO|_geometry|L179] 2026-06-18T14:59:52+0000: Radar grid x: 52750 – 398250
+[INFO|_geometry|L180] 2026-06-18T14:59:52+0000: Radar grid y: 1911250 – 2250250
+[INFO|_geometry|L191] 2026-06-18T14:59:52+0000: Radar grid WGS84: lon -157.20–-153.97, lat 17.24–20.35
 ```
 
 Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx hours xx minutes.
