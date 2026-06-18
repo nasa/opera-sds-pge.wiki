@@ -266,7 +266,7 @@ Matplotlib created a temporary cache directory at /tmp/matplotlib-2mw17wwg becau
 [INFO|_geometry|L191] 2026-06-18T14:59:52+0000: Radar grid WGS84: lon -157.20–-153.97, lat 17.24–20.35
 ```
 
-Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx hours xx minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 3 hours 10 minutes.
 
 **NOTE**: Due to the increased memory consumption used by DISP-NI when running in historical mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. **Also note that for the purpose of the Quality Assurance test, an AMD-based instance type should be utilized.**
 
@@ -275,7 +275,19 @@ When the docker run is finished, `scratch/historical_optionB/`, `scratch/histori
 The output/historical directory will contain the following product files:
 
 ```
-
+output/historical_optionB/
+├── [  24M]  20251108_20251120.nc
+├── [  34K]  20251108_20251120.short_wavelength_displacement.png
+├── [  24M]  20251108_20251202.nc
+├── [  31K]  20251108_20251202.short_wavelength_displacement.png
+├── [  24M]  20251108_20251226.nc
+├── [  34K]  20251108_20251226.short_wavelength_displacement.png
+├── [  24M]  20251108_20260107.nc
+├── [  43K]  20251108_20260107.short_wavelength_displacement.png
+├── [  24M]  20251108_20260119.nc
+├── [  41K]  20251108_20260119.short_wavelength_displacement.png
+└── [   54]  compressed_slcs
+    └── [ 1.8G]  compressed_20260119_20251108_20260119.h5
 ```
 
 # Running the Quality Assurance test
