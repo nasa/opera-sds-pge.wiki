@@ -200,6 +200,8 @@ output/forward_optionB/
 
 ## Running the Historical case
 
+### Ionosphere option A
+
 Change directory into the `DISP_NI_DIR` directory.  
 
     cd <DISP_NI_DIR>/
@@ -209,42 +211,61 @@ We're now ready to execute the 'historical' DISP-NI Interface.
 Note: the relative path to the runconfig file must be specified in the docker run command 
 
     docker run --rm --user $(id -u):$(id -g) \
+       --network host \
        --volume $(pwd):/work \
-       opera/disp-nisar:0.2.0 disp-nisar run runconfig/runconfig_historical.yaml
+       --volume $HOME/.netrc:/home/mamba/.netrc:ro \
+       opera-adt/disp-nisar:v0.3 disp-nisar run runconfig/runconfig_historical_optionA.yaml
 
 The docker container will output progress messages as it runs, e.g.:
 
 ```
-Matplotlib created a temporary cache directory at /tmp/matplotlib-a4g41n1m because the default path (/home/mamba/.cache/matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
-[INFO|displacement|L117] 2026-03-05T17:54:27+0000: Found SLC files from 1 bursts
-[INFO|wrapped_phase|L103] 2026-03-05T17:54:27+0000: Running wrapped phase estimation in /work/scratch/historical/phase_linking
-[INFO|masking|L317] 2026-03-05T17:56:57+0000: Creating mask for bounds POLYGON ((-153.98542241810978 17.313278360026157, -154.00313734279445 20.3256784222768, -157.2543815521091 20.276802474040757, -157.17950492256563 17.272128348739386, -153.98542241810978 17.313278360026157))
-[INFO|masking|L341] 2026-03-05T17:57:14+0000: Created /work/scratch/historical/phase_linking/bounds_mask.tif
-[INFO|wrapped_phase|L149] 2026-03-05T17:58:03+0000: Creating persistent scatterer file /work/scratch/historical/phase_linking/PS/ps_pixels.tif
+
 ```
 
-Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 2 hours 45 minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx hours xx minutes.
 
 **NOTE**: Due to the increased memory consumption used by DISP-NI when running in historical mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. **Also note that for the purpose of the Quality Assurance test, an AMD-based instance type should be utilized.**
 
-When the docker run is finished, `scratch/historical/` and `output/historical/` directories will be created.
+When the docker run is finished, `scratch/historical_optionA/` and `output/historical_optionA/` directories will be created.
 
 The output/historical directory will contain the following product files:
 
 ```
-output/historical
-├── [  60M]  20251108_20251120.nc
-├── [ 985K]  20251108_20251120.short_wavelength_displacement.png
-├── [  60M]  20251108_20251202.nc
-├── [ 926K]  20251108_20251202.short_wavelength_displacement.png
-├── [  60M]  20251108_20251226.nc
-├── [ 956K]  20251108_20251226.short_wavelength_displacement.png
-├── [  64M]  20251108_20260107.nc
-├── [1002K]  20251108_20260107.short_wavelength_displacement.png
-├── [  60M]  20251108_20260119.nc
-├── [ 963K]  20251108_20260119.short_wavelength_displacement.png
-└── [   54]  compressed_slcs
-    └── [ 6.0G]  compressed_20260119_20251108_20260119.h5
+
+```
+
+### Ionosphere option B
+
+Change directory into the `DISP_NI_DIR` directory.  
+
+    cd <DISP_NI_DIR>/
+
+We're now ready to execute the 'historical' DISP-NI Interface. 
+
+Note: the relative path to the runconfig file must be specified in the docker run command 
+
+    docker run --rm --user $(id -u):$(id -g) \
+       --network host \
+       --volume $(pwd):/work \
+       --volume $HOME/.netrc:/home/mamba/.netrc:ro \
+       opera-adt/disp-nisar:v0.3 disp-nisar run runconfig/runconfig_historical_optionB.yaml
+
+The docker container will output progress messages as it runs, e.g.:
+
+```
+
+```
+
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx hours xx minutes.
+
+**NOTE**: Due to the increased memory consumption used by DISP-NI when running in historical mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. **Also note that for the purpose of the Quality Assurance test, an AMD-based instance type should be utilized.**
+
+When the docker run is finished, `scratch/historical_optionB/`, `scratch/historical_optionB_freqB` and `output/historical_optionB/` directories will be created.
+
+The output/historical directory will contain the following product files:
+
+```
+
 ```
 
 # Running the Quality Assurance test
