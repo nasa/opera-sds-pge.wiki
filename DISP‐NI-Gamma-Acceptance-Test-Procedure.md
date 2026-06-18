@@ -338,7 +338,7 @@ Matplotlib created a temporary cache directory at /tmp/matplotlib-ez6gefaz becau
 ```
 $ docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work \
 >         opera-adt/disp-nisar:v0.3 \
->         disp-nisar validate golden_output/forward/20260107_20260119.nc output/forward/20260107_20260119.nc
+>         disp-nisar validate golden_output/forward_optionB/20260107_20260119.nc output/forward_optionB/20260107_20260119.nc
 
 ```
 
@@ -349,7 +349,7 @@ $ docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work \
 <summary>Historical mode product comparison - Option A</summary>
 
 ```
-$ for f in `find golden_output/historical/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical/$f output/historical/$f; done
+$ for f in `find golden_output/historical_optionA/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical_optionA/$f output/historical_optionA/$f; done
 
 ```
 
@@ -359,7 +359,7 @@ $ for f in `find golden_output/historical/ -type f -iname '*.nc' | sed 's|^.*/||
 <summary>Historical mode product comparison - Option B</summary>
 
 ```
-$ for f in `find golden_output/historical/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical/$f output/historical/$f; done
+$ for f in `find golden_output/historical_optionB/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work opera-adt/disp-nisar:v0.3 disp-nisar validate golden_output/historical_optionB/$f output/historical_optionB/$f; done
 
 ```
 
