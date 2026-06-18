@@ -735,4 +735,4 @@ disp_nisar.validate.ValidationError: displacement dataset '/displacement' failed
 </details>
 
 
-For the current delivery, all checks are passing when run on AMD.
+For the current delivery, all Option A checks are passing when run on AMD. Option B appears to be outputting `/displacement` layers that are  all NaNs, which seems to match what's coming from the corresponding golden dataset products, but the validation script doesn't like that. ADT was asked for input.
