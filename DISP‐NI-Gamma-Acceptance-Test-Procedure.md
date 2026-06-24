@@ -195,8 +195,6 @@ output/forward_optionB/
     └── [ 1.8G]  compressed_20260119_20251108_20260119.h5
 ```
 
-# WIP BELOW THIS POINT
-
 ## Running the Historical case
 
 ### Ionosphere option A
@@ -218,7 +216,17 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 The docker container will output progress messages as it runs, e.g.:
 
 ```
-
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-5bn_dfz1 because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|main|L106] 2026-06-24T15:34:39+0000: Creating GSLC mask from /work/scratch/historical_optionA/gslc/NISAR_L2_PR_GSLC_004_151_A_011_4005_DHDH_A_20251108T155041_20251108T155058_X05009_N_P_J_001.h5
+[INFO|main|L125] 2026-06-24T15:34:44+0000: GSLC mask created at /work/scratch/historical_optionA/gslc_mask.tif in native CRS
+[INFO|main|L144] 2026-06-24T15:34:46+0000: Warping water mask to match GSLC native CRS
+[INFO|main|L158] 2026-06-24T15:34:47+0000: Combining water mask and GSLC mask for unwrapping
+[INFO|_geometry|L166] 2026-06-24T15:34:47+0000: Reading radar grid from /work/scratch/historical_optionA/gslc/NISAR_L2_PR_GSLC_004_151_A_011_4005_DHDH_A_20251108T155041_20251108T155058_X05009_N_P_J_001.h5
+[INFO|_geometry|L178] 2026-06-24T15:34:47+0000: Radar grid CRS: EPSG:32605
+[INFO|_geometry|L179] 2026-06-24T15:34:47+0000: Radar grid x: 52750 – 398250
+[INFO|_geometry|L180] 2026-06-24T15:34:47+0000: Radar grid y: 1911250 – 2250250
+[INFO|_geometry|L191] 2026-06-24T15:34:47+0000: Radar grid WGS84: lon -157.20–-153.97, lat 17.24–20.35
 ```
 
 Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 1 hour 10 minutes.
@@ -231,8 +239,21 @@ The output/historical directory will contain the following product files:
 
 ```
 output/historical_optionA/
-
+├── [  36M]  20251108_20251120.nc
+├── [ 938K]  20251108_20251120.short_wavelength_displacement.png
+├── [  36M]  20251108_20251202.nc
+├── [ 869K]  20251108_20251202.short_wavelength_displacement.png
+├── [  36M]  20251108_20251226.nc
+├── [ 908K]  20251108_20251226.short_wavelength_displacement.png
+├── [  36M]  20251108_20260107.nc
+├── [ 960K]  20251108_20260107.short_wavelength_displacement.png
+├── [  36M]  20251108_20260119.nc
+├── [ 911K]  20251108_20260119.short_wavelength_displacement.png
+└── [   54]  compressed_slcs
+    └── [ 1.8G]  compressed_20260119_20251108_20260119.h5
 ```
+
+# WIP BELOW THIS POINT
 
 ### Ionosphere option B
 
