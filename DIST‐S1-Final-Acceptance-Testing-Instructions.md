@@ -1,6 +1,6 @@
 This page contains instructions for performing Acceptance Testing for the DIST-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently SAS **v2.0.18**. These instructions assume the user has Docker installed on their local machine.
 
-**NOTE: For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.**
+**NOTE: For the current delivery, all checks are expected pass when the AT has been run on an Intel- or AMD-family instance type.**
 
 # Acquiring the DIST-S1 Final Docker Image
 
@@ -147,7 +147,7 @@ $ docker run --rm -i --tty --entrypoint /opt/conda/envs/dist-s1-env/bin/python \
 Products are equal
 ```
 
-For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.
+For the current delivery, all checks are expected pass when the AT has been run on an Intel- or AMD-family instance type.
 
 # Executing the unit test suite within the DIST-S1 container
 
