@@ -76,7 +76,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 * Modify the copied runconfigs to point the input products to the location we will be mounting to within the container (**/home/rtc_user/input_dir**). The sections of the `input_file_group` should be modified to match the following:
 
-```
+```yaml
     input_file_group:
           safe_file_path: [/home/rtc_user/input_dir/S1B_IW_SLC__1SDV_20180504T104507_20180504T104535_010770_013AEE_919F.zip]
           orbit_file_path: [/home/rtc_user/input_dir/S1B_OPER_AUX_POEORB_OPOD_20180524T110543_V20180503T225942_20180505T005942.EOF]
@@ -93,7 +93,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 * Modify the copied runconfigs to point the `product_path` value under `product_group` to "rtc_s1_output_dir" (or "rtc_s1_static_output_dir" for rtc_s1_static.yaml). This is required since we will invoking the SAS image using a different working directory than its default. The `product_path` section of the RunConfig should be modified to match the following:
 
-```
+```yaml
     product_group:
         product_path: rtc_s1_output_dir  # <- update
         scratch_path: scratch_dir
@@ -104,7 +104,7 @@ In order to execute the SAS, the input file directory, runconfig, scratch and ou
 
 * Within the rtc_s1_static.yaml file, add the following setting within the `processing` section:
 
-```
+```yaml
     processing:
         ...
         num_workers: <desired num CPUs>
@@ -120,6 +120,7 @@ Where `<desired num CPUs>` is an integer >1 and less than the total number of av
 
 We're now ready to execute the RTC-S1 Final delivery. Run the following the command to kick off execution with the test assets:
 
+```shell
     docker run --rm -u $(id -u):$(id -g) \
       -w /home/rtc_user \
       -v $(pwd)/FINAL_POINT_250523/runconfig:/home/rtc_user/runconfig:ro \
@@ -127,11 +128,13 @@ We're now ready to execute the RTC-S1 Final delivery. Run the following the comm
       -v $(pwd)/FINAL_POINT_250523/rtc_s1_output_dir:/home/rtc_user/rtc_s1_output_dir \
       -v $(pwd)/FINAL_POINT_250523/scratch_dir:/home/rtc_user/scratch_dir \
       -i --tty opera/rtc:final_1.0.5 rtc_s1.py /home/rtc_user/runconfig/rtc_s1.yaml 2>&1 | tee $(pwd)/rtc_at.log
+```
 
 On a c6i.4xlarge instance, execution should take about 28 minutes.
 
 To run the container in static layer generation mode:
 
+```shell
     docker run --rm -u $(id -u):$(id -g) \
       -w /home/rtc_user \
       -v $(pwd)/FINAL_POINT_250523/runconfig:/home/rtc_user/runconfig:ro \
@@ -139,6 +142,7 @@ To run the container in static layer generation mode:
       -v $(pwd)/FINAL_POINT_250523/rtc_s1_static_output_dir:/home/rtc_user/rtc_s1_static_output_dir \
       -v $(pwd)/FINAL_POINT_250523/scratch_dir_static:/home/rtc_user/scratch_dir_static \
       -i --tty opera/rtc:final_1.0.5 rtc_s1.py /home/rtc_user/runconfig/rtc_s1_static.yaml 2>&1 | tee $(pwd)/rtc_static_at.log
+```
 
 On a c6i.4xlarge instance, execution should take about 26 minutes (using `<desired num CPUs> = 12`.
 
@@ -215,7 +219,7 @@ LIST_EXCLUDE_COMPARISON_PRODUCT = \
 
 The following shell script can be used to automated the comparisons across all burst-based products:
 
-```
+```bash
 #!/bin/bash
 
 declare -a burst_ids=("t069_147169_iw3"
