@@ -161,7 +161,42 @@ $ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_product/expected
 ```
 The QA output should look similar to the following, but for each pair of output products compared:
 ```
-
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260717T132054Z_LSAR_30_v0.4.1_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260722T154754Z_LSAR_30_v0.4_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260717T132054Z_LSAR_30_v0.4.1_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260722T154754Z_LSAR_30_v0.4_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260717T132054Z_LSAR_30_v0.4.1_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260722T154754Z_LSAR_30_v0.4_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260717T132054Z_LSAR_30_v0.4.1_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260722T154754Z_LSAR_30_v0.4_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
 ```
 
 # Known Issues with this version
