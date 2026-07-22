@@ -147,7 +147,7 @@ With this version a log file (`dswx_ni_0.4.1.log`) is also written to the scratc
 There are comparison scripts available within the OPERA PGE repository. From a cloned copy of the repo, copy the following files to `<DSWX-NI_DIR>`:
 ```
 cp <REPO DIR>/opera-sds-pge/.ci/scripts/dswx_s1/diff_dswx_files.py <DSWX-NI_DIR>
-cp <REPO DIR>/opera-sds-pge/.ci/scripts/dswx_s1/dswx_comparison.py <DSWX-NI_DIR>
+cp <REPO DIR>/opera-sds-pge/.ci/scripts/dswx_ni/dswx_comparison.py <DSWX-NI_DIR>
 ```
 Where `<REPO DIR>` is the location containing the cloned copy of the OPERA PGE repository.
 
