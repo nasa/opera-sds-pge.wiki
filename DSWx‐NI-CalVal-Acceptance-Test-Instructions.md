@@ -245,3 +245,4 @@ Comparing DSWx bands...
 # Known Issues with this version
 
 1. You should ensure you're running on AMD hardware/instance type. Otherwise, you might see failures in the QA script output.
+2. The expected_output_aws output set in the golden dataset delivery is NOT to be used in testing
