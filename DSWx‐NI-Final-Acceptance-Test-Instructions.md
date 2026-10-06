@@ -91,7 +91,7 @@ sample_product/
 4 directories, 52 files
 ```
 
-In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `calval_release` directory:
+In order to execute the SAS, the input file directory, runconfig, scratch and output locations will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `sample_product` directory:
 
 * Create a directory named `runconfig`, and copy the existing runconfig YAML file into it:
     ```
@@ -142,8 +142,6 @@ OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_BROWSE.pn
 
 With this version a log file (`dswx_ni_1.0.log`) is also written to the scratch_dir.  
 
-# WIP BELOW THIS POINT
-
 # Running the Quality Assurance Test
 There are comparison scripts available within the OPERA PGE repository. From a cloned copy of the repo, copy the following files to `<DSWX-NI_DIR>`:
 ```
@@ -154,48 +152,44 @@ Where `<REPO DIR>` is the location containing the cloned copy of the OPERA PGE r
 
 You can now perform the test by executing:
 ```
-$ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_product/expected_output <DSWX-N1_DIR>/calval_release/output_dir/
+$ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_product/expected_output <DSWX-N1_DIR>/sample_product/output_dir/
 ```             
 Or if you want the results written to a text file called dswx_ni_comparison.log:
 ```
-$ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_product/expected_output <DSWX-N1_DIR>/calval_release/output_dir 2>&1 | tee dswx_ni_comparison.log
+$ python3 <DSWX-NI_DIR>/diff_dswx_files.py <DSWX-NI_DIR>/sample_product/expected_output <DSWX-N1_DIR>/sample_product/output_dir 2>&1 | tee dswx_ni_comparison.log
 ```
 The QA output should look similar to the following, but for each pair of output products compared:
 ```
-python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260909T150045Z_LSAR_30_v0.4.1_B01_WTR.tif calval_release/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260910T171129Z_LSAR_30_v0.4.2_B01_WTR.tif
 Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260909T150045Z_LSAR_30_v0.4.1_B01_WTR.tif
-    file 2: calval_release/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260910T171129Z_LSAR_30_v0.4.2_B01_WTR.tif
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B01_WTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - "
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260909T150045Z_LSAR_30_v0.4.1_B02_BWTR.tif calval_release/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260910T171129Z_LSAR_30_v0.4.2_B02_BWTR.tif
 Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260909T150045Z_LSAR_30_v0.4.1_B02_BWTR.tif
-    file 2: calval_release/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260910T171129Z_LSAR_30_v0.4.2_B02_BWTR.tif
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B02_BWTR.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Binary Water classification (BWTR)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260909T150045Z_LSAR_30_v0.4.1_B03_CONF.tif calval_release/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260910T171129Z_LSAR_30_v0.4.2_B03_CONF.tif
 Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260909T150045Z_LSAR_30_v0.4.1_B03_CONF.tif
-    file 2: calval_release/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260910T171129Z_LSAR_30_v0.4.2_B03_CONF.tif
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B03_CONF.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Confidence values (CONF)"
 [OK]Comparing geotransform
 [OK]Comparing projection
 [OK]Comparing metadata
-python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260909T150045Z_LSAR_30_v0.4.1_B04_DIAG.tif calval_release/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260910T171129Z_LSAR_30_v0.4.2_B04_DIAG.tif
 Comparing files:
-    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260909T150045Z_LSAR_30_v0.4.1_B04_DIAG.tif
-    file 2: calval_release/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260329T111909Z_20260910T171129Z_LSAR_30_v0.4.2_B04_DIAG.tif
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B04_DIAG.tif
 [OK]Comparing number of bands
 Comparing DSWx bands...
 [OK]     Band 1 - Diagnostic layer (DIAG)"
@@ -204,7 +198,340 @@ Comparing DSWx bands...
 [OK]Comparing metadata
 ```
 
+<details>
+
+<summary>Complete QA Output</summary>
+
+```
+$ python3 diff_dswx_files.py sample_product/expected_output/ sample_product/output_dir/ 2>&1 | tee dswx_ni_comparison.log
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T020103Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T210244Z_LSAR_30_v1.0_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T020103Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T210244Z_LSAR_30_v1.0_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T020103Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T210244Z_LSAR_30_v1.0_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T020103Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T210244Z_LSAR_30_v1.0_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T020100Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T210245Z_LSAR_30_v1.0_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T020100Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T210245Z_LSAR_30_v1.0_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T020100Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T210245Z_LSAR_30_v1.0_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T020100Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T210245Z_LSAR_30_v1.0_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T020101Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T210247Z_LSAR_30_v1.0_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T020101Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T210247Z_LSAR_30_v1.0_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T020101Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T210247Z_LSAR_30_v1.0_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T020101Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T210247Z_LSAR_30_v1.0_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T020055Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T210243Z_LSAR_30_v1.0_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T020055Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T210243Z_LSAR_30_v1.0_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T020055Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T210243Z_LSAR_30_v1.0_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T020055Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T210243Z_LSAR_30_v1.0_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T020057Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T210240Z_LSAR_30_v1.0_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T020057Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T210240Z_LSAR_30_v1.0_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T020057Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T210240Z_LSAR_30_v1.0_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T020057Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T210240Z_LSAR_30_v1.0_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T020058Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T210237Z_LSAR_30_v1.0_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T020058Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T210237Z_LSAR_30_v1.0_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T020058Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T210237Z_LSAR_30_v1.0_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T020058Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T210237Z_LSAR_30_v1.0_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T020104Z_LSAR_30_v1.0_B01_WTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T210241Z_LSAR_30_v1.0_B01_WTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - "
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T020104Z_LSAR_30_v1.0_B02_BWTR.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T210241Z_LSAR_30_v1.0_B02_BWTR.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Binary Water classification (BWTR)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+Comparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T020104Z_LSAR_30_v1.0_B03_CONF.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T210241Z_LSAR_30_v1.0_B03_CONF.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Confidence values (CONF)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+len(sys.argv) =  3
+sys.argv[1] =  sample_product/expected_output/
+sys.argv[2] =  sample_product/output_dir/
+expected_file_count =  32
+output_file_count =  32
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B01_WTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B02_BWTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B03_CONF.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T020053Z_LSAR_30_v1.0_B04_DIAG.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RWQ_20260820T111903Z_20261006T210239Z_LSAR_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T020103Z_LSAR_30_v1.0_B01_WTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T210244Z_LSAR_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T020103Z_LSAR_30_v1.0_B02_BWTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T210244Z_LSAR_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T020103Z_LSAR_30_v1.0_B03_CONF.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T210244Z_LSAR_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T020103Z_LSAR_30_v1.0_B04_DIAG.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RXQ_20260820T111903Z_20261006T210244Z_LSAR_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T020100Z_LSAR_30_v1.0_B01_WTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T210245Z_LSAR_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T020100Z_LSAR_30_v1.0_B02_BWTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T210245Z_LSAR_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T020100Z_LSAR_30_v1.0_B03_CONF.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T210245Z_LSAR_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T020100Z_LSAR_30_v1.0_B04_DIAG.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15RYQ_20260820T111903Z_20261006T210245Z_LSAR_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T020101Z_LSAR_30_v1.0_B01_WTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T210247Z_LSAR_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T020101Z_LSAR_30_v1.0_B02_BWTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T210247Z_LSAR_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T020101Z_LSAR_30_v1.0_B03_CONF.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T210247Z_LSAR_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T020101Z_LSAR_30_v1.0_B04_DIAG.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SWR_20260820T111937Z_20261006T210247Z_LSAR_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T020055Z_LSAR_30_v1.0_B01_WTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T210243Z_LSAR_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T020055Z_LSAR_30_v1.0_B02_BWTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T210243Z_LSAR_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T020055Z_LSAR_30_v1.0_B03_CONF.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T210243Z_LSAR_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T020055Z_LSAR_30_v1.0_B04_DIAG.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SXR_20260820T111903Z_20261006T210243Z_LSAR_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T020057Z_LSAR_30_v1.0_B01_WTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T210240Z_LSAR_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T020057Z_LSAR_30_v1.0_B02_BWTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T210240Z_LSAR_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T020057Z_LSAR_30_v1.0_B03_CONF.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T210240Z_LSAR_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T020057Z_LSAR_30_v1.0_B04_DIAG.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T15SYR_20260820T111903Z_20261006T210240Z_LSAR_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T020058Z_LSAR_30_v1.0_B01_WTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T210237Z_LSAR_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T020058Z_LSAR_30_v1.0_B02_BWTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T210237Z_LSAR_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T020058Z_LSAR_30_v1.0_B03_CONF.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T210237Z_LSAR_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T020058Z_LSAR_30_v1.0_B04_DIAG.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T16RBV_20260820T111903Z_20261006T210237Z_LSAR_30_v1.0_B04_DIAG.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T020104Z_LSAR_30_v1.0_B01_WTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T210241Z_LSAR_30_v1.0_B01_WTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T020104Z_LSAR_30_v1.0_B02_BWTR.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T210241Z_LSAR_30_v1.0_B02_BWTR.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T020104Z_LSAR_30_v1.0_B03_CONF.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T210241Z_LSAR_30_v1.0_B03_CONF.tif
+python3 dswx_comparison.py sample_product/expected_output/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T020104Z_LSAR_30_v1.0_B04_DIAG.tif sample_product/output_dir/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T210241Z_LSAR_30_v1.0_B04_DIAG.tifComparing files:
+    file 1: sample_product/expected_output/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T020104Z_LSAR_30_v1.0_B04_DIAG.tif
+    file 2: sample_product/output_dir/OPERA_L3_DSWx-NI_T16SBA_20260820T111903Z_20261006T210241Z_LSAR_30_v1.0_B04_DIAG.tif
+[OK]Comparing number of bands
+Comparing DSWx bands...
+[OK]     Band 1 - Diagnostic layer (DIAG)"
+[OK]Comparing geotransform
+[OK]Comparing projection
+[OK]Comparing metadata
+```
+
+</details>
+
 # Known Issues with this version
 
-1. You should ensure you're running on AMD hardware/instance type. Otherwise, you might see failures in the QA script output.
-2. The expected_output_aws output set in the golden dataset delivery is NOT to be used in testing
+1. You should ensure you're running on AMD hardware/instance type. Otherwise, you might see failures in the QA script output. (Intel has NOT been checked)
