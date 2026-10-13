@@ -1,4 +1,4 @@
-This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.14**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
+This page contains instructions for performing Acceptance Testing for the DISP-S1 Final delivery from the OPERA-ADT team. These instructions pertain to the latest version of the Final release, currently delivery **v6.15**. These instructions assume the user has access to the JPL Artifactory-FN, and has Docker installed on their local machine.
 
 **NOTE: For the current delivery, all checks are expected pass when the AT has been run on an AMD-family instance type.**
 
@@ -6,7 +6,7 @@ This page contains instructions for performing Acceptance Testing for the DISP-S
 
 The image is currently hosted on JPL Artifactory-FN, which requires JPL VPN access and JPL credentials. You may also need to be added to the gov.nasa.jpl.opera.adt organization.
 
-Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r6.14/final/dockerimg_disp_s1_v0.5.14.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r6.14/final/delivery_data_v0.5.14.tar.gz`.
+Once you have access, the container tarball delivery is available under `general/gov/nasa/jpl/opera/adt/disp_s1/r6.15/final_patch/dockerimage_disp-s1_v0.5.15.tar`. Sample inputs and outputs are also available under `general/gov/nasa/jpl/opera/adt/disp_s1/r6.15/final_patch/delivery_data_official_v0.5.15.tar`.
 
 Documentation for the current delivery is at `general/gov/nasa/jpl/opera/adt/disp_s1/r6.6/final/documents/`.
 
@@ -16,17 +16,15 @@ Download both images to a location on your local machine. This location will be 
 
 The first step in running the DISP-S1 image is to load it into Docker via the following command:
 
-    docker load -i <DISP_S1_DIR>/dockerimg_disp_s1_v0.5.14.tar
+    docker load -i <DISP_S1_DIR>/dockerimage_disp-s1_v0.5.15.tar
 
-This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `v0.5.14`. 
+This should add the Docker image to your local repository with the name `opera/disp-s1` and the tag `0.5.15`. 
 
 # Preparing the test data
 
 Once the `delivery_data_small.tar` file is downloaded to your local machine, unpack it to `<DISP_S1_DIR>`:
 
-    tar -xvf delivery_data_v0.5.14.tar.gz
-    mv delivery_data_official/* .
-    rmdir delivery_data_official
+    tar -xvf delivery_data_official_v0.5.15.tar
 
 This will create the following directories within `<DISP_S1_DIR>`:
 * config_files/
@@ -56,6 +54,8 @@ This will create the following directories within `<DISP_S1_DIR>`:
    * opera-s1-disp-0.15.0-frame-to-burst.json.zip
 
 Note there no troposphere files or DEM to be used with this release.
+
+# WIP BELOW
 
 In order to execute the SAS, the input file directory, runconfig and an output location will be mounted into the container instance as Docker Volumes. To help streamline this process, we recommend making the following changes within the `<DISP_S1_DIR>` directory:
 
