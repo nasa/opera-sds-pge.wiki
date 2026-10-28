@@ -110,9 +110,7 @@ Matplotlib created a temporary cache directory at /tmp/matplotlib-vze6ooqg becau
 
 (do not worry about the errors in the first lines)
 
-# WIP BELOW HERE
-
-Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 38 minutes.
 
 When the docker run is finished, `scratch/forward/` and `output/forward/` directories will be created.
 
@@ -120,11 +118,11 @@ The output/forward directory will contain the following product files:
 
 ```
 output/forward/
-├── [  44M]  20170524_20170605.nc
-├── [ 444K]  20170524_20170605.short_wavelength_displacement.png
+├── [  40M]  20170325_20170605.nc
+├── [ 511K]  20170325_20170605.short_wavelength_displacement.png
 └── [  134]  compressed_slcs
-    ├── [ 180M]  compressed_t027_056725_iw1_20170605_20170325_20170605.h5
-    └── [ 180M]  compressed_t027_056726_iw1_20170605_20170325_20170605.h5
+    ├── [ 181M]  compressed_t027_056725_iw1_20170605_20170325_20170605.h5
+    └── [ 181M]  compressed_t027_056726_iw1_20170605_20170325_20170605.h5
 
 1 directory, 4 files
 ```
@@ -146,9 +144,15 @@ Note: the relative path to the runconfig file must be specified in the docker ru
 The docker container will output progress messages as it runs, e.g.:
 
 ```
-
+mkdir -p failed for path /home/mamba/.cache/matplotlib: [Errno 13] Permission denied: '/home/mamba/.cache/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-0urgj0cb because there was an issue with the default path (/home/mamba/.cache/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+[INFO|_masking|L157] 2026-10-28T14:15:16+0000: Extracting layover shadow mask from dynamic_ancillary_files/static_layers/OPERA_L2_CSLC-S1-STATIC_T027-056725-IW1_20140403_S1A_v1.0.h5 to /work/scratch/historical/layover_shadow_masks/layover_shadow_t027_056725_iw1.tif
+[INFO|_masking|L157] 2026-10-28T14:15:16+0000: Extracting layover shadow mask from dynamic_ancillary_files/static_layers/OPERA_L2_CSLC-S1-STATIC_T027-056726-IW1_20140403_S1A_v1.0.h5 to /work/scratch/historical/layover_shadow_masks/layover_shadow_t027_056726_iw1.tif
+[INFO|displacement|L238] 2026-10-28T14:15:17+0000: Found SLC files from 2 bursts/blocks
 ```
 (do not worry about the errors in the first lines)
+
+# WIP BELOW HERE
 
 Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx minutes.
 
