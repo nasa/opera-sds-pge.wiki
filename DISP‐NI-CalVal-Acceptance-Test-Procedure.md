@@ -170,7 +170,7 @@ Matplotlib created a temporary cache directory at /tmp/matplotlib-zsk3z_bg becau
 
 # WIP BELOW THIS POINT
 
-Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx hours yy minutes.
+Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about 1 hour 50 minutes.
 
 **NOTE**: Due to the increased memory consumption used by DISP-NI when running in historical mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. **Also note that for the purpose of the Quality Assurance test, an AMD-based instance type should be utilized.**
 
@@ -180,9 +180,20 @@ The output/historical directory will contain the following product files:
 
 ```
 output/historical_optionB/
-├── [  36M]  20251108_20251120.nc
+├── [ 140M]  20251230_20260111.nc
+├── [ 4.4M]  20251230_20260111.short_wavelength_displacement.png
+├── [ 144M]  20251230_20260123.nc
+├── [ 4.5M]  20251230_20260123.short_wavelength_displacement.png
+├── [ 144M]  20251230_20260204.nc
+├── [ 4.5M]  20251230_20260204.short_wavelength_displacement.png
+├── [ 140M]  20251230_20260216.nc
+├── [ 4.4M]  20251230_20260216.short_wavelength_displacement.png
+├── [ 144M]  20251230_20260312.nc
+├── [ 4.3M]  20251230_20260312.short_wavelength_displacement.png
+└── [   54]  compressed_slcs
+    └── [  14G]  compressed_20260312_20251230_20260312.h5
 
-    └── [ 1.8G]  compressed_20260119_20251108_20260119.h5
+1 directory, 11 files
 ```
 
 # Running the Quality Assurance test
@@ -202,7 +213,7 @@ For example, if the SAS was run using the example command above and the result i
         opera-adt/disp-nisar:0.4.0 \
         disp-nisar validate golden_output/forward_optionB/20260312_20260324.nc output/forward_optionB/20260312_20260324.nc
 
-    for f in `find golden_output/historical/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work opera-adt/disp-nisar:0.4.0 disp-nisar validate golden_output/historical/$f output/historical/$f; done
+    for f in `find golden_output/historical_optionB/ -type f -iname '*.nc' | sed 's|^.*/||'`; do docker run --rm --user $(id -u):$(id -g) --volume $(pwd):/work opera-adt/disp-nisar:0.4.0 disp-nisar validate golden_output/historical_optionB/$f output/historical_optionB/$f; done
 
 Sample outputs from comparisons: 
 
