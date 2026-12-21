@@ -94,7 +94,7 @@ In order to execute the SAS, the input file directory, runconfig and an output l
 # Executing the DISP-NI container on the sample datasets
 
 ** NOTE:: **
-With the dataset provided in the Gamma delivery, the GSLCs and GUNW inputs are absent from the archive for space concerns, using remote access instead. You must ensure a .netrc file is present with a valid Earthdata login.
+With the dataset provided in the CalVal delivery, the GSLCs inputs are absent from the archive for space concerns, using remote access instead. You must ensure a .netrc file is present with a valid Earthdata login.
 
 ## Running the Forward cases
 
