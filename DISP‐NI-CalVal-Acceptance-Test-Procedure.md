@@ -168,13 +168,13 @@ Matplotlib created a temporary cache directory at /tmp/matplotlib-zsk3z_bg becau
 [INFO|_geometry|L191] 2026-12-21T22:07:22+0000: Radar grid WGS84: lon -120.81–-117.03, lat 33.03–36.23
 ```
 
+# WIP BELOW THIS POINT
+
 Execution time for the small test case on opera-dev-pge (**r6a.4xlarge** at time of writing) was about xx hours yy minutes.
 
 **NOTE**: Due to the increased memory consumption used by DISP-NI when running in historical mode, R-family instances (such as r6[a|i].4xlarge) are recommended when running this portion of the Acceptance Test. If the test instance needs to be converted to an R-family instance, contact an OPERA PGE developer. **Also note that for the purpose of the Quality Assurance test, an AMD-based instance type should be utilized.**
 
 When the docker run is finished, `scratch/historical_optionB/`, `scratch/historical_optionB_freqB` and `output/historical_optionB/` directories will be created.
-
-# WIP BELOW THIS POINT
 
 The output/historical directory will contain the following product files:
 
